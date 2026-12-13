@@ -29,6 +29,7 @@ main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20
 </head>
 <body>
 <header class="top"><div class="brand"><div class="logo">✦ DAL <b>•</b> Eğitim Video Stüdyosu</div><span class="tag">TEK EKRAN · MOBİL</span></div></header>
+<div id="runtimeStatus" role="status" style="max-width:1040px;margin:8px auto;padding:7px 14px;font-size:12px;color:#8de4c4">DAL uygulaması yükleniyor…</div>
 <main>
   <section class="hero"><div class="eyebrow">Mobil eğitim içerik üretimi</div><h1>Görsel + Ses + Video.<br><span style="color:var(--gold)">Tek projede, tek akışta.</span></h1><p>Telefonundan görselleri yükle, anlatım metnini yapay zekâ ile seslendir veya kendi ses dosyanı ekle. Ardından sahneleri ve sesi birleştirip videonu oluştur.</p></section>
   <nav class="steps" aria-label="Üretim adımları"><button class="step active" data-step="1">① Görseller</button><button class="step" data-step="2">② Ses oluştur</button><button class="step" data-step="3">③ Video oluştur</button></nav>
@@ -251,6 +252,8 @@ demo.queue().launch(share=True, show_error=True)</textarea>
   <footer class="footer">DAL • Mobil Eğitim Video Stüdyosu · Proje medyası bu cihazda işlenir.</footer>
 </main>
 <script>
+window.addEventListener("error",e=>{const n=document.getElementById("runtimeStatus");if(n){n.textContent="Uygulama hatası: "+(e.message||"Bilinmeyen JavaScript hatası");n.style.color="#ff9eae"}});
+window.addEventListener("unhandledrejection",e=>{const n=document.getElementById("runtimeStatus");if(n){n.textContent="İşlem hatası: "+(e.reason?.message||String(e.reason||"Bilinmeyen hata"));n.style.color="#ff9eae"}});
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
@@ -537,6 +540,7 @@ $("deleteProject").addEventListener("click",async()=>{const id=$("savedProjects"
 $("exportProject").addEventListener("click",async()=>{try{const p=await collectProject(),blob=new Blob([JSON.stringify(p)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(p.name||"dal-proje").replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ_-]+/gi,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status("projectStatus","JSON yedeği indirilmeye başlandı. Medya ve ses dosyaları yedeğe dahil edildi.","ok")}catch(e){status("projectStatus","Yedek oluşturulamadı: "+e.message,"err")}});
 $("importProject").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const p=JSON.parse(await file.text());if(!p||p.version!==1||!Array.isArray(p.media)||!p.fields)throw Error("Bu dosya geçerli DAL proje yedeği değil.");p.id="dal-"+Date.now();p.name=p.name||file.name.replace(/\.json$/i,"");await dbRequest("readwrite","put",p);await refreshProjectList(p.id);await applyProject(p);status("projectStatus","Yedek geri yüklendi ve bu cihaza kaydedildi.","ok")}catch(err){status("projectStatus","Yedek yüklenemedi: "+err.message,"err")}finally{e.target.value=""}});
 refreshProjectList().catch(e=>status("projectStatus","Tarayıcı proje depolaması açılamadı: "+e.message,"err"));
+const runtimeStatus=$("runtimeStatus");if(runtimeStatus){runtimeStatus.textContent="DAL hazır · Senaryo ve medya işlemleri cihazda çalışır. MP3 üretimi için Colab / Gradio bağlantısı gerekir.";runtimeStatus.style.color="#8de4c4"}
 window.addEventListener("beforeunload",()=>{state.media.forEach(m=>URL.revokeObjectURL(m.url));state.objectUrls.forEach(URL.revokeObjectURL);if(state.audioUrl)URL.revokeObjectURL(state.audioUrl)});
 })();
 </script>
