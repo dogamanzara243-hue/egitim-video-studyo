@@ -2094,6 +2094,8 @@ demo.launch(share=True, debug=False)</code></pre>
         } catch (err) { showStatus("İçe aktarma hatası: " + err.message, true); }
         finally { fileEl.value = ""; }
       });
+      // İlk açılışta eski video-stüdyosu localStorage projelerini ortak arşive taşı.
+      writeProjects(readProjects());
       refreshList();
     })();
 
