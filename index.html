@@ -201,6 +201,7 @@ function makeStoryboard(){
   return {heading,narration,prompt,duration:sceneSeconds};
  });
  renderStoryboard();
+ if(state.media.length)refreshMedia();
  status("storyStatus",count+" sahnelik düzenlenebilir taslak oluşturuldu. Hedef süre yaklaşık "+minutes+" dakika.","ok");
  $("copyAllPrompts").disabled=false;$("sendStoryToAudio").disabled=false;
 }
