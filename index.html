@@ -1009,19 +1009,20 @@ demo.launch(share=True, debug=False)</code></pre>
 
 <script type="module">
 
+
     import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
-    const apiUrlEl = document.getElementById("${prefix}apiUrl");
-    const loadVoicesBtn = document.getElementById("${prefix}loadVoicesBtn");
-    const voiceCountInfo = document.getElementById("${prefix}voiceCountInfo");
-    const voiceSearch = document.getElementById("${prefix}voiceSearch");
-    const voiceSelect = document.getElementById("${prefix}voiceSelect");
-    const rateInput = document.getElementById("${prefix}rateInput");
-    const rateLabel = document.getElementById("${prefix}rateLabel");
-    const generateBtn = document.getElementById("${prefix}generateBtn");
-    const statusMsg = document.getElementById("${prefix}statusMsg");
-    const resultBox = document.getElementById("${prefix}resultBox");
-    const resultAudio = document.getElementById("${prefix}resultAudio");
-    const downloadLink = document.getElementById("${prefix}downloadLink");
+    const apiUrlEl = document.getElementById("voice-apiUrl");
+    const loadVoicesBtn = document.getElementById("voice-loadVoicesBtn");
+    const voiceCountInfo = document.getElementById("voice-voiceCountInfo");
+    const voiceSearch = document.getElementById("voice-voiceSearch");
+    const voiceSelect = document.getElementById("voice-voiceSelect");
+    const rateInput = document.getElementById("voice-rateInput");
+    const rateLabel = document.getElementById("voice-rateLabel");
+    const generateBtn = document.getElementById("voice-generateBtn");
+    const statusMsg = document.getElementById("voice-statusMsg");
+    const resultBox = document.getElementById("voice-resultBox");
+    const resultAudio = document.getElementById("voice-resultAudio");
+    const downloadLink = document.getElementById("voice-downloadLink");
 
     let allVoices = [
       { id: "tr-TR-AhmetNeural", ad: "tr-TR-AhmetNeural (Erkek - Türkçe Doğal)" },
@@ -1077,7 +1078,7 @@ demo.launch(share=True, debug=False)</code></pre>
 
     generateBtn.addEventListener("click", async () => {
       const baseUrl = apiUrlEl.value.trim().replace(/\/+$/, "");
-      const text = document.getElementById("${prefix}scriptText").value.trim();
+      const text = document.getElementById("voice-scriptText").value.trim();
       const voice = voiceSelect.value;
       const rateVal = Number(rateInput.value);
       const rateStr = rateVal >= 0 ? `+${rateVal}%` : `${rateVal}%`;
@@ -1103,10 +1104,10 @@ demo.launch(share=True, debug=False)</code></pre>
     });
   
     
-    const sendScriptBtn = document.getElementById("${prefix}sendScriptToVideoBtn");
+    const sendScriptBtn = document.getElementById("voice-sendScriptToVideoBtn");
     if (sendScriptBtn) {
       sendScriptBtn.addEventListener("click", () => {
-        const txt = document.getElementById("${prefix}scriptText")?.value.trim() || "";
+        const txt = document.getElementById("voice-scriptText")?.value.trim() || "";
         const audioUrl = resultAudio.currentSrc || resultAudio.src || "";
         if (!txt) return showStatus("Önce seslendirilecek metni yazın.", true);
         if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
@@ -1127,27 +1128,29 @@ demo.launch(share=True, debug=False)</code></pre>
     }
 
   
+
 </script>
 <script type="module">
 
+
     import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-    const scenesContainer = document.getElementById("${prefix}scenesContainer");
-    const addSceneBtn = document.getElementById("${prefix}addSceneBtn");
-    const sampleBtn = document.getElementById("${prefix}sampleBtn");
-    const sceneSummary = document.getElementById("${prefix}sceneSummary");
-    const renderApiUrlEl = document.getElementById("${prefix}renderApiUrl");
-    const voiceCodeEl = document.getElementById("${prefix}voiceCode");
-    const previewBtn = document.getElementById("${prefix}previewBtn");
-    const stopBtn = document.getElementById("${prefix}stopBtn");
-    const exportMp4Btn = document.getElementById("${prefix}exportMp4Btn");
-    const statusMsg = document.getElementById("${prefix}statusMsg");
-    const mp4ResultBox = document.getElementById("${prefix}mp4ResultBox");
-    const resultVideo = document.getElementById("${prefix}resultVideo");
-    const downloadMp4Link = document.getElementById("${prefix}downloadMp4Link");
-    const stageImg = document.getElementById("${prefix}stageImg");
-    const stageCaption = document.getElementById("${prefix}stageCaption");
-    const stageInfo = document.getElementById("${prefix}stageInfo");
+    const scenesContainer = document.getElementById("video-scenesContainer");
+    const addSceneBtn = document.getElementById("video-addSceneBtn");
+    const sampleBtn = document.getElementById("video-sampleBtn");
+    const sceneSummary = document.getElementById("video-sceneSummary");
+    const renderApiUrlEl = document.getElementById("video-renderApiUrl");
+    const voiceCodeEl = document.getElementById("video-voiceCode");
+    const previewBtn = document.getElementById("video-previewBtn");
+    const stopBtn = document.getElementById("video-stopBtn");
+    const exportMp4Btn = document.getElementById("video-exportMp4Btn");
+    const statusMsg = document.getElementById("video-statusMsg");
+    const mp4ResultBox = document.getElementById("video-mp4ResultBox");
+    const resultVideo = document.getElementById("video-resultVideo");
+    const downloadMp4Link = document.getElementById("video-downloadMp4Link");
+    const stageImg = document.getElementById("video-stageImg");
+    const stageCaption = document.getElementById("video-stageCaption");
+    const stageInfo = document.getElementById("video-stageInfo");
 
     let isPlaying = false;
     let playTimer = null;
@@ -1240,9 +1243,9 @@ demo.launch(share=True, debug=False)</code></pre>
     }
 
     // Görsel zaman çizelgesi: sürükle-bırak sahne sırası ve pay tabanlı süre düzenleme.
-    const dalTimelineTrack = document.getElementById("${prefix}dalTimelineTrack");
-    const dalTimelineDuration = document.getElementById("${prefix}dalTimelineDuration");
-    const dalTimelineHint = document.getElementById("${prefix}dalTimelineHint");
+    const dalTimelineTrack = document.getElementById("video-dalTimelineTrack");
+    const dalTimelineDuration = document.getElementById("video-dalTimelineDuration");
+    const dalTimelineHint = document.getElementById("video-dalTimelineHint");
     let dalDraggingScene = null;
 
     function refreshSceneTimeline() {
@@ -1425,7 +1428,7 @@ demo.launch(share=True, debug=False)</code></pre>
         downloadMp4Link.href = vidUrl;
         const srtData = res.data[1];
         const srtUrl = srtData && (srtData.url || srtData.path || srtData);
-        const downloadSrtLink = document.getElementById("${prefix}downloadSrtLink");
+        const downloadSrtLink = document.getElementById("video-downloadSrtLink");
         if (srtUrl && downloadSrtLink) {
           downloadSrtLink.href = srtUrl;
           downloadSrtLink.classList.remove("hidden");
@@ -1442,11 +1445,11 @@ demo.launch(share=True, debug=False)</code></pre>
     addScene("", "İlk sahne altyazısını buraya yazın", 4);
   
     
-    const subStyleSelect = document.getElementById("${prefix}subStyleSelect");
-    const transitionSelect = document.getElementById("${prefix}transitionSelect");
-    const musicFileInput = document.getElementById("${prefix}musicFileInput");
-    const musicUrlInput = document.getElementById("${prefix}musicUrlInput");
-    const narrationUrlInput = document.getElementById("${prefix}narrationUrlInput");
+    const subStyleSelect = document.getElementById("video-subStyleSelect");
+    const transitionSelect = document.getElementById("video-transitionSelect");
+    const musicFileInput = document.getElementById("video-musicFileInput");
+    const musicUrlInput = document.getElementById("video-musicUrlInput");
+    const narrationUrlInput = document.getElementById("video-narrationUrlInput");
     const bgAudioPlayer = new Audio();
     const narrationPlayer = new Audio();
     narrationPlayer.loop = false;
@@ -1542,11 +1545,11 @@ demo.launch(share=True, debug=False)</code></pre>
 
   
     
-    const tplStoryBtn = document.getElementById("${prefix}tplStoryBtn");
-    const tplMotivBtn = document.getElementById("${prefix}tplMotivBtn");
-    const importBridgeBtn = document.getElementById("${prefix}importBridgeBtn");
-    const clearDraftBtn = document.getElementById("${prefix}clearDraftBtn");
-    const colabStatusBadge = document.getElementById("${prefix}colabStatusBadge");
+    const tplStoryBtn = document.getElementById("video-tplStoryBtn");
+    const tplMotivBtn = document.getElementById("video-tplMotivBtn");
+    const importBridgeBtn = document.getElementById("video-importBridgeBtn");
+    const clearDraftBtn = document.getElementById("video-clearDraftBtn");
+    const colabStatusBadge = document.getElementById("video-colabStatusBadge");
 
     function updateColabBadge() {
       if (!colabStatusBadge || !renderApiUrlEl) return;
@@ -1685,14 +1688,14 @@ demo.launch(share=True, debug=False)</code></pre>
 
   
     
-    const videoFormatSelect = document.getElementById("${prefix}videoFormatSelect");
-    const captionPosSelect = document.getElementById("${prefix}captionPosSelect");
-    const captionSizeSelect = document.getElementById("${prefix}captionSizeSelect");
-    const musicVolRange = document.getElementById("${prefix}musicVolRange");
-    const musicVolLabel = document.getElementById("${prefix}musicVolLabel");
-    const hookSelect = document.getElementById("${prefix}hookSelect");
-    const applyHookBtn = document.getElementById("${prefix}applyHookBtn");
-    const sfxUrlInput = document.getElementById("${prefix}sfxUrlInput");
+    const videoFormatSelect = document.getElementById("video-videoFormatSelect");
+    const captionPosSelect = document.getElementById("video-captionPosSelect");
+    const captionSizeSelect = document.getElementById("video-captionSizeSelect");
+    const musicVolRange = document.getElementById("video-musicVolRange");
+    const musicVolLabel = document.getElementById("video-musicVolLabel");
+    const hookSelect = document.getElementById("video-hookSelect");
+    const applyHookBtn = document.getElementById("video-applyHookBtn");
+    const sfxUrlInput = document.getElementById("video-sfxUrlInput");
     const sfxPlayer = new Audio();
 
     function applyFormatAndCaptionStyle() {
@@ -1764,8 +1767,8 @@ demo.launch(share=True, debug=False)</code></pre>
 
   
     
-    const tplThinkerBtn = document.getElementById("${prefix}tplThinkerBtn");
-    const tplNightMotivBtn = document.getElementById("${prefix}tplNightMotivBtn");
+    const tplThinkerBtn = document.getElementById("video-tplThinkerBtn");
+    const tplNightMotivBtn = document.getElementById("video-tplNightMotivBtn");
 
     function applySpecialReelsTemplate(scenesList, styleVal = "classic", transVal = "zoom") {
       if (typeof loadTemplates === "function") {
@@ -1822,7 +1825,7 @@ demo.launch(share=True, debug=False)</code></pre>
   
     
     (function() {
-      const dlLink = document.getElementById("${prefix}downloadMp4Link");
+      const dlLink = document.getElementById("video-downloadMp4Link");
       if (!dlLink) return;
 
       const freshLink = dlLink.cloneNode(true);
@@ -1863,14 +1866,14 @@ demo.launch(share=True, debug=False)</code></pre>
     // DAL proje kayıt sistemi: mevcut video taslağını koruyarak ayrı proje arşivi oluşturur.
     (function initDalProjectManager() {
       const STORAGE_KEY = "dal_video_projects_v1";
-      const nameEl = document.getElementById("${prefix}dalProjectName");
-      const selectEl = document.getElementById("${prefix}dalProjectSelect");
-      const fileEl = document.getElementById("${prefix}dalProjectFileInput");
-      const saveBtn = document.getElementById("${prefix}dalSaveProjectBtn");
-      const loadBtn = document.getElementById("${prefix}dalLoadProjectBtn");
-      const deleteBtn = document.getElementById("${prefix}dalDeleteProjectBtn");
-      const exportBtn = document.getElementById("${prefix}dalExportProjectBtn");
-      const importBtn = document.getElementById("${prefix}dalImportProjectBtn");
+      const nameEl = document.getElementById("video-dalProjectName");
+      const selectEl = document.getElementById("video-dalProjectSelect");
+      const fileEl = document.getElementById("video-dalProjectFileInput");
+      const saveBtn = document.getElementById("video-dalSaveProjectBtn");
+      const loadBtn = document.getElementById("video-dalLoadProjectBtn");
+      const deleteBtn = document.getElementById("video-dalDeleteProjectBtn");
+      const exportBtn = document.getElementById("video-dalExportProjectBtn");
+      const importBtn = document.getElementById("video-dalImportProjectBtn");
       if (!nameEl || !selectEl || !saveBtn) return;
 
       function readProjects() {
@@ -2032,6 +2035,7 @@ demo.launch(share=True, debug=False)</code></pre>
     })();
 
   
+
 </script>
 <script type="module">
   import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
