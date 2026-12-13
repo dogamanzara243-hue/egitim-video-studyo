@@ -141,8 +141,12 @@
       const label=document.createElement("span"); label.className="text-xs font-bold text-amber-200"; label.textContent="SAHNE "+(index+1);
       const controls=document.createElement("div"); controls.className="flex gap-1";
       const makeBtn=(txt,title,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.title=title;b.className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-1 text-xs";b.addEventListener("click",fn);return b;};
-      controls.append(makeBtn("↑","Yukarı taşı",()=>moveScene(index,-1)),makeBtn("↓","Aşağı taşı",()=>moveScene(index,1)),makeBtn("✕","Sahneyi sil",()=>removeScene(index)));
+      controls.append(makeBtn("↑","Yukarı taşı",()=>moveScene(index,-1)),makeBtn("↓","Aşağı taşı",()=>moveScene(index,1)),makeBtn("⧉","Sahneyi çoğalt",()=>duplicateScene(index)),makeBtn("✕","Sahneyi sil",()=>removeScene(index)));
       top.append(label,controls);
+      card.draggable=true;card.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(index));card.classList.add("opacity-50");});
+      card.addEventListener("dragend",()=>card.classList.remove("opacity-50"));
+      card.addEventListener("dragover",e=>e.preventDefault());
+      card.addEventListener("drop",e=>{e.preventDefault();const from=Number(e.dataTransfer.getData("text/plain"));if(Number.isInteger(from)&&from!==index&&from>=0&&from<state.scenes.length){const [moved]=state.scenes.splice(from,1);state.scenes.splice(index,0,moved);renderScenes();}});
       const durationLabel=document.createElement("label");durationLabel.className="block text-[11px] text-slate-400";
       durationLabel.textContent="Ekranda kalma süresi: ";
       const value=document.createElement("strong");value.className="text-amber-200";value.textContent=scene.duration+" sn";
@@ -158,6 +162,13 @@
   function moveScene(index,delta) {
     const target=index+delta;if(target<0||target>=state.scenes.length)return;
     [state.scenes[index],state.scenes[target]]=[state.scenes[target],state.scenes[index]];renderScenes();
+  }
+  function duplicateScene(index) {
+    const original=state.scenes[index];if(!original)return;
+    const file=original.file;if(!file){setStatus("Bu sahne çoğaltılamadı.",true);return;}
+    const url=URL.createObjectURL(file);state.objectUrls.add(url);
+    state.scenes.splice(index+1,0,{...original,file,url,name:original.name+" (kopya)"});
+    renderScenes();setStatus("Sahne çoğaltıldı.");
   }
   function removeScene(index) {
     const [scene]=state.scenes.splice(index,1);safeRevoke(scene.url);renderScenes();
