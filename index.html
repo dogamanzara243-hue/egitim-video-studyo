@@ -33,6 +33,16 @@ main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20
   <section class="hero"><div class="eyebrow">Mobil eğitim içerik üretimi</div><h1>Görsel + Ses + Video.<br><span style="color:var(--gold)">Tek projede, tek akışta.</span></h1><p>Telefonundan görselleri yükle, anlatım metnini yapay zekâ ile seslendir veya kendi ses dosyanı ekle. Ardından sahneleri ve sesi birleştirip videonu oluştur.</p></section>
   <nav class="steps" aria-label="Üretim adımları"><button class="step active" data-step="1">① Görseller</button><button class="step" data-step="2">② Ses oluştur</button><button class="step" data-step="3">③ Video oluştur</button></nav>
 
+  <section class="panel" id="projectsPanel">
+ <h2>▣ Proje arşivi ve yedekleme</h2><p class="sub">Çalışmanı bu cihazda sakla, daha sonra aç veya tüm proje medyasıyla JSON yedeği oluştur. Büyük video dosyaları yerine eklediğin görseller, sesler, senaryo ve ayarlar saklanır.</p>
+ <div class="grid">
+  <div class="field"><label for="projectName">Proje adı</label><input class="input" id="projectName" placeholder="Örn. Ağır Seviye Arama Kurtarma Eğitimi"></div>
+  <div class="field"><label for="savedProjects">Bu cihazdaki kayıtlı projeler</label><select id="savedProjects"><option value="">Kayıtlı proje seç</option></select></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="btn primary" id="saveProject">Projeyi kaydet</button><button class="btn secondary" id="loadProject">Projeyi aç</button><button class="btn danger" id="deleteProject">Projeyi sil</button></div>
+ <div class="row" style="margin-top:9px"><button class="btn secondary" id="exportProject">JSON yedeği indir</button><label class="btn secondary" for="importProject" style="display:inline-flex;align-items:center">JSON yedeğini geri yükle<input id="importProject" type="file" accept=".json,application/json" style="display:none"></label></div>
+ <div class="status" id="projectStatus" role="status">Projeler yalnızca bu tarayıcıda saklanır. Önemli çalışmalar için JSON yedeği de indir.</div>
+</section>
   <section class="panel" id="storyPanel">
     <h2>✦ Eğitim senaryosu ve sahne planı</h2>
     <p class="sub">Eğitim konusunu gir; düzenlenebilir anlatım metni, sahne akışı ve her sahne için görsel üretim komutu hazırla. Görselleri bu stüdyoda üretmez; kendi görsel aracında üretip aşağıya yüklersin.</p>
@@ -235,7 +245,7 @@ demo.queue().launch(share=True, show_error=True)</textarea>
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={media:[],storyboard:[],audioBlob:null,audioUrl:null,audioName:"",videoBlob:null,videoUrl:null,previewTimer:null,objectUrls:[],lastMime:"",subtitleCues:[]};
+const state={media:[],storyboard:[],audioBlob:null,audioUrl:null,audioName:"",videoBlob:null,videoUrl:null,previewTimer:null,objectUrls:[],lastMime:"",subtitleCues:[],currentProjectId:null};
 const steps=[...document.querySelectorAll(".step")];
 function setStep(n){steps.forEach((b,i)=>{b.classList.toggle("active",i===n-1);b.classList.toggle("done",i<n-1)});document.querySelector(n===1?"#imagesPanel":n===2?"#audioPanel":"#videoPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 steps.forEach(b=>b.addEventListener("click",()=>setStep(Number(b.dataset.step))));
@@ -477,6 +487,33 @@ $("convertMp4").addEventListener("click",async()=>{
  catch(e){status("videoStatus","MP4 dönüştürme başarısız: "+e.message+" · WebM dosyasını kullanabilirsin.","err")}
  finally{b.disabled=false;b.textContent="WebM dosyasını MP4'e dönüştür"}
 });
+
+const DB_NAME="dal-video-studio",DB_STORE="projects";
+function openProjectDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE,{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function dbRequest(mode,action,value){return openProjectDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,mode),store=tx.objectStore(DB_STORE),req=action==="getAll"?store.getAll():action==="get"?store.get(value):action==="put"?store.put(value):store.delete(value);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();tx.onerror=()=>reject(tx.error)}))}
+function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
+function dataURLToBlob(url){const [meta,data]=url.split(",");const mime=(meta.match(/data:([^;]+)/)||[])[1]||"application/octet-stream";const bin=atob(data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:mime})}
+async function collectProject(){
+ const media=[];for(const m of state.media)media.push({name:m.file.name,type:m.type,data:await blobToDataURL(m.file),duration:m.duration,caption:m.caption||"",sceneIndex:m.sceneIndex||0,trimStart:m.trimStart||0,zoom:m.zoom||"none"});
+ return {version:1,id:state.currentProjectId||("dal-"+Date.now()),name:$("projectName").value.trim()||"Adsız proje",updatedAt:new Date().toISOString(),storyboard:state.storyboard,media,audio:state.audioBlob?{name:state.audioName||"anlatim",data:await blobToDataURL(state.audioBlob)}:null,fields:{storyTopic:$("storyTopic").value,storyAudience:$("storyAudience").value,storyLevel:$("storyLevel").value,storyScenes:$("storyScenes").value,storyDuration:$("storyDuration").value,storyStyle:$("storyStyle").value,storyGoals:$("storyGoals").value,narrationText:$("narrationText").value,voiceSelect:$("voiceSelect").value,voiceRate:$("voiceRate").value,voicePitch:$("voicePitch").value,voiceVolume:$("voiceVolume").value,ttsEndpoint:$("ttsEndpoint").value,whisperEndpoint:$("whisperEndpoint").value,videoFormat:$("videoFormat").value,videoTitle:$("videoTitle").value,transition:$("transition").value,sceneDefault:$("sceneDefault").value,subtitleText:$("subtitleText").value,srtText:$("srtText").value,subtitleSize:$("subtitleSize").value,subtitleColor:$("subtitleColor").value,musicVolume:$("musicVolume").value,includeNarration:$("includeNarration").checked}};
+}
+async function refreshProjectList(selectId){const projects=await dbRequest("readonly","getAll");const sel=$("savedProjects"),old=selectId||sel.value;sel.replaceChildren(new Option("Kayıtlı proje seç",""));projects.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).forEach(p=>sel.add(new Option(p.name+" · "+new Date(p.updatedAt).toLocaleString("tr-TR"),p.id)));if(old)sel.value=old}
+async function applyProject(p){
+ state.media.forEach(m=>{try{URL.revokeObjectURL(m.url)}catch(e){}});state.media=[];
+ for(const m of p.media||[]){const blob=dataURLToBlob(m.data),file=new File([blob],m.name,{type:m.type});state.media.push({file,url:URL.createObjectURL(file),type:m.type,duration:m.duration,caption:m.caption,sceneIndex:m.sceneIndex,trimStart:m.trimStart,zoom:m.zoom})}
+ state.storyboard=p.storyboard||[];const f=p.fields||{};Object.entries(f).forEach(([id,value])=>{const el=$(id);if(el){if(el.type==="checkbox")el.checked=!!value;else el.value=value}});
+ if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioBlob=p.audio?dataURLToBlob(p.audio.data):null;state.audioUrl=null;
+ if(state.audioBlob)setAudio(state.audioBlob,p.audio.name);else{$("audioPlayer").removeAttribute("src");$("audioPlayer").style.display="none";$("audioDownload").style.display="none";$("removeAudio").style.display="none";$("audioFileInfo").textContent="MP3, WAV, M4A veya AAC"}
+ state.currentProjectId=p.id; $("projectName").value=p.name||"";state.subtitleCues=parseSrt($("srtText").value);
+ renderStoryboard();refreshMedia();if(state.storyboard.length){$("copyAllPrompts").disabled=false;$("sendStoryToAudio").disabled=false}
+ status("projectStatus","“"+p.name+"” projesi açıldı. "+state.media.length+" medya dosyası geri yüklendi.","ok");
+}
+$("saveProject").addEventListener("click",async()=>{const b=$("saveProject");b.disabled=true;try{const p=await collectProject();await dbRequest("readwrite","put",p);state.currentProjectId=p.id;await refreshProjectList(p.id);status("projectStatus","Proje bu cihaza kaydedildi. Medya: "+p.media.length+" · "+(p.audio?"Ses dosyası dahil.":"Ses dosyası yok."),"ok")}catch(e){status("projectStatus","Kaydetme başarısız: "+e.message+" · Depolama alanı yetersiz olabilir.","err")}finally{b.disabled=false}});
+$("loadProject").addEventListener("click",async()=>{const id=$("savedProjects").value;if(!id){status("projectStatus","Önce açılacak projeyi seç.","err");return}try{const p=await dbRequest("readonly","get",id);if(!p)throw Error("Kayıt bulunamadı.");await applyProject(p)}catch(e){status("projectStatus","Proje açılamadı: "+e.message,"err")}});
+$("deleteProject").addEventListener("click",async()=>{const id=$("savedProjects").value;if(!id){status("projectStatus","Silinecek projeyi seç.","err");return}if(!confirm("Seçili proje bu cihazdan silinsin mi?"))return;try{await dbRequest("readwrite","delete",id);if(state.currentProjectId===id)state.currentProjectId=null;await refreshProjectList();status("projectStatus","Proje silindi.","ok")}catch(e){status("projectStatus","Silinemedi: "+e.message,"err")}});
+$("exportProject").addEventListener("click",async()=>{try{const p=await collectProject(),blob=new Blob([JSON.stringify(p)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(p.name||"dal-proje").replace(/[^a-z0-9ğüşöçıİĞÜŞÖÇ_-]+/gi,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status("projectStatus","JSON yedeği indirilmeye başlandı. Medya ve ses dosyaları yedeğe dahil edildi.","ok")}catch(e){status("projectStatus","Yedek oluşturulamadı: "+e.message,"err")}});
+$("importProject").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const p=JSON.parse(await file.text());if(!p||p.version!==1||!Array.isArray(p.media)||!p.fields)throw Error("Bu dosya geçerli DAL proje yedeği değil.");p.id="dal-"+Date.now();p.name=p.name||file.name.replace(/\.json$/i,"");await dbRequest("readwrite","put",p);await refreshProjectList(p.id);await applyProject(p);status("projectStatus","Yedek geri yüklendi ve bu cihaza kaydedildi.","ok")}catch(err){status("projectStatus","Yedek yüklenemedi: "+err.message,"err")}finally{e.target.value=""}});
+refreshProjectList().catch(e=>status("projectStatus","Tarayıcı proje depolaması açılamadı: "+e.message,"err"));
 window.addEventListener("beforeunload",()=>{state.media.forEach(m=>URL.revokeObjectURL(m.url));state.objectUrls.forEach(URL.revokeObjectURL);if(state.audioUrl)URL.revokeObjectURL(state.audioUrl)});
 })();
 </script>
