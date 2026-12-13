@@ -54,7 +54,7 @@
       $("pdf-status").textContent = "Ders notu yazdırma penceresinde açıldı. Yazdır menüsünden PDF olarak kaydedebilirsiniz.";
     } catch(e) { $("pdf-status").textContent = e.message; }
   });
-  $("pdf-preview-source")?.addEventListener("click", async () => {
+  $("pdf-preview-current")?.addEventListener("click", async () => {
     const e=education();const pre=$("pdf-source-preview");
     pre.textContent=[e.title,e.objectives,e.content].filter(Boolean).join("\n\n");
     pre.classList.toggle("hidden");
