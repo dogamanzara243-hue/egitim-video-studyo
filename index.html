@@ -1621,14 +1621,21 @@ demo.launch(share=True, debug=False)</code></pre>
         timingWeight: Number(c.querySelector(".scene-time-weight")?.value) || "",
         subtitle: c.querySelector(".scene-subtitle")?.value.trim() || ""
       }));
-      localStorage.setItem("video_studyo_draft_v1", JSON.stringify({
+      const draft = {
         scenes: items,
         voice: voiceCodeEl?.value || "tr-TR-AhmetNeural",
         style: subStyleSelect?.value || "classic",
         transition: transitionSelect?.value || "zoom",
         musicUrl: musicUrlInput?.value || "",
         narrationUrl: narrationUrlInput?.value || ""
-      }));
+      };
+      localStorage.setItem("video_studyo_draft_v1", JSON.stringify(draft));
+      if (window.DALProjectStore) {
+        const activeId = localStorage.getItem("dal_active_project_id") || "active";
+        window.DALProjectStore.getProject(activeId).then(current =>
+          window.DALProjectStore.saveProject({id:activeId,name:current?.name||"Video Eğitim Projesi",data:{...(current?.data||{}),videoStudio:draft}})
+        ).then(() => window.dispatchEvent(new Event("dal:project-updated"))).catch(err => console.warn("Ortak video arşivine kaydedilemedi",err));
+      }
     }
 
     function loadTemplates(list) {
@@ -1928,6 +1935,12 @@ demo.launch(share=True, debug=False)</code></pre>
       }
       function writeProjects(items) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        if (window.DALProjectStore) items.forEach(item => {
+          if (!item?.id || !item?.data) return;
+          window.DALProjectStore.saveProject({id:item.id,name:item.name||"Video Projesi",updatedAt:item.updatedAt,data:{videoStudio:item.data}})
+            .then(() => window.dispatchEvent(new Event("dal:project-updated")))
+            .catch(err => console.warn("Video projesi ortak arşive aktarılamadı",err));
+        });
       }
       function collectProject(name) {
         const scenes = [...scenesContainer.querySelectorAll(".scene-card")].map(card => ({
