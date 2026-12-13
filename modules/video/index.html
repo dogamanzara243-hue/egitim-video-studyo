@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ücretsiz AI Video Birleştirici ve MP4 Oluşturucu | AI Stüdyo</title>
+  <meta name="description" content="Yapay zeka görsellerinizi, seslendirmelerinizi ve altyazılarınızı sahne sahne birleştirerek 9:16 dikey MP4 videolar üretin." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dogamanzara243-hue.github.io/video-studyo/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Bu araçlar ücretsiz mi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Tarayıcı arayüzü ve açık kaynaklı araçlar ücretsiz olarak kullanılabilir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Google Colab neden kullanılıyor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Seslendirme, görsel üretimi ve MP4 render işlemlerini kendi oturumunuzda çalıştırabilmeniz için Colab bağlantısı sunulur." }
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="https://dogamanzara243-hue.github.io/ses-klonlama-studyo/" class="font-extrabold text-lg bg-gradient-to-r from-indigo-400 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
+        ✨ AI İçerik Stüdyosu
+      </a>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
+        <a href="https://dogamanzara243-hue.github.io/ses-klonlama-studyo/" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">🎙️ Seslendirme</a>
+        <a href="https://dogamanzara243-hue.github.io/gorsel-studyo/" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">🎨 Görsel Üretim</a>
+        <a href="https://dogamanzara243-hue.github.io/video-studyo/" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">🎬 Video Birleştirici</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <!-- ÜST REKLAM ALANI -->
+  <div id="ust-reklam-alani" class="max-w-4xl mx-auto mt-6 px-4">
+    <div class="w-full min-h-[90px] rounded-xl border border-dashed border-slate-700/80 bg-slate-900/50 flex flex-col items-center justify-center p-3 text-center">
+      <span class="text-[10px] uppercase tracking-widest text-slate-500">Reklam Alanı (728x90 / Responsive AdSense)</span>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto mt-6 px-4 space-y-6">
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl space-y-6">
+      <div class="border-b border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">Modül 3 • Pratik Sahne Kurgu & MP4 Çıktı</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white">🎬 Çok Sahneli AI Video Birleştirici</h1>
+          <p class="text-sm text-slate-400 mt-1">Sahneleri kolayca sıralayın, önizleyin veya Colab Gradio motoru üzerinden doğrudan MP4 video indirin.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="sampleBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
+            ⚡ Örnek Doldur
+          </button>
+          <button id="addSceneBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition shadow-lg shadow-emerald-500/20">
+            + Sahne Ekle
+          </button>
+        </div>
+      </div>
+
+      <!-- Colab Render Bağlantısı & Ses Ayarı -->
+      <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Colab MP4 Render API Linki (MP4 çıktısı için)</label>
+          <input id="renderApiUrl" type="url" placeholder="https://xxxx.gradio.live" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Anlatıcı Ses Kodu</label>
+          <input id="voiceCode" type="text" value="tr-TR-AhmetNeural" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Sahne Listesi ve Süre Özeti -->
+      <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+        <span id="sceneSummary">Toplam: 1 sahne • Tahmini süre: 4 sn</span>
+        <span>İpucu: Görsel Stüdyosu'ndan kopyaladığınız linki yapıştırabilirsiniz</span>
+      </div>
+
+      
+      <!-- MÜZİK + ALTYAZI STİLİ + GEÇİŞ AYARLARI -->
+      
+      <!-- HAZIR ŞABLONLAR + TASLAK YÖNETİMİ + COLAB DURUMU -->
+      <div id="studio-extras-bar" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-400 font-semibold">Şablonlar:</span>
+          <button id="tplStoryBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold transition">📖 Kısa Hikaye (3 Sahne)</button>
+          <button id="tplThinkerBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/30 font-semibold transition">🏛️ Düşünür Sözü</button>
+          <button id="tplNightMotivBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-200 border border-purple-500/30 font-semibold transition">🌙 Gece Motivasyonu</button>
+          <button id="tplMotivBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold transition">🔥 Motivasyon (3 Sahne)</button>
+          <button id="importBridgeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 font-semibold transition">📥 Stüdyolardan Al</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="colabStatusBadge" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">🟡 Colab Linki Girilmedi</span>
+          <button id="clearDraftBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 text-rose-300 border border-rose-500/30 font-semibold transition">🗑️ Taslağı Sıfırla</button>
+        </div>
+      </div>
+
+      
+      
+      <!-- PROJE KAYDET / YÜKLE: mevcut taslak ve kurgu alanlarına dokunmadan ek modül -->
+      <div id="dal-project-manager" class="bg-slate-950/80 border border-indigo-500/30 rounded-xl p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-indigo-300">🗂️ Proje Yönetimi</span>
+          <input id="dalProjectName" type="text" maxlength="80" placeholder="Proje adı (örn. İlk Yardım Eğitimi)" class="flex-1 min-w-[180px] rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+          <button id="dalSaveProjectBtn" type="button" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">💾 Projeyi Kaydet</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="dalProjectSelect" class="flex-1 min-w-[180px] rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white">
+            <option value="">Kayıtlı proje seçin</option>
+          </select>
+          <button id="dalLoadProjectBtn" type="button" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-bold">📂 Aç</button>
+          <button id="dalDeleteProjectBtn" type="button" class="px-3 py-2 rounded-lg bg-rose-700/70 hover:bg-rose-600 text-xs font-bold">Sil</button>
+          <button id="dalExportProjectBtn" type="button" class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">⬇️ JSON Yedekle</button>
+          <button id="dalImportProjectBtn" type="button" class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">⬆️ JSON İçe Aktar</button>
+          <input id="dalProjectFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+        <p class="text-[10px] text-slate-500">Projeler bu tarayıcıda saklanır. JSON yedeği ile başka cihazlara aktarabilirsiniz. Müzik dosyası seçimi yerine müzik bağlantısı proje içine kaydedilir.</p>
+      </div>
+
+      <!-- FORMAT + KANAL KANCA (HOOK) + ALTYAZI KONUM/BOYUT + MÜZİK SES & SFX -->
+      <div id="pro-kurgu-panel" class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-emerald-300 mb-1">📐 Video Formatı</label>
+            <select id="videoFormatSelect" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-2 text-xs text-white">
+              <option value="9:16">📱 9:16 Dikey (Reels/Shorts)</option>
+              <option value="16:9">🖥️ 16:9 Yatay (YouTube)</option>
+              <option value="1:1">🟦 1:1 Kare (Sosyal)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emerald-300 mb-1">📍 Altyazı Konumu</label>
+            <select id="captionPosSelect" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-2 text-xs text-white">
+              <option value="bottom">⬇️ Alt Bant</option>
+              <option value="center">⏺️ Orta Odak</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emerald-300 mb-1">🔤 Altyazı Boyutu</label>
+            <select id="captionSizeSelect" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-2 text-xs text-white">
+              <option value="normal">Normal</option>
+              <option value="large">Büyük &amp; Vurgulu</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emerald-300 mb-1">🎚️ Müzik Sesi: <span id="musicVolLabel">25%</span></label>
+            <input id="musicVolRange" type="range" min="5" max="50" step="5" value="25" class="w-full mt-2 accent-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-800/80">
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1">🎣 Hazır Açılış Kancası (Hook) Ekle</label>
+            <div class="flex gap-2">
+              <select id="hookSelect" class="flex-1 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-2 text-xs text-white">
+                <option value="Çoğu kişinin bilmediği 3 kritik detayı kaçırmayın!">Merak: Çoğu kişinin bilmediği 3 detay...</option>
+                <option value="Bu hatayı yapıyorsanız hemen durun ve bunu izleyin!">Uyarı: Bu hatayı yapıyorsanız durun...</option>
+                <option value="60 saniyede hayatınızı kolaylaştıracak pratik yöntem!">Hızlı Değer: 60 saniyede pratik yöntem...</option>
+              </select>
+              <button id="applyHookBtn" type="button" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                Ekle
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-indigo-300 mb-1">🔊 Geçiş Ses Efekti (SFX MP3 URL - İsteğe Bağlı)</label>
+            <input id="sfxUrlInput" type="url" placeholder="https://.../whoosh.mp3" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div id="kurgu-ayarlari" class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-emerald-300 mb-1">🎵 Altyazı Stili</label>
+          <select id="subStyleSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
+            <option value="classic">✨ Klasik Kutu (Sarı Metin)</option>
+            <option value="cinema">🎬 Sinematik Şerit (Beyaz)</option>
+            <option value="neon">🌃 Neon Vurgulu (Camgöbeği)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-emerald-300 mb-1">🎞️ Resim Geçiş Efekti</label>
+          <select id="transitionSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
+            <option value="zoom">🔍 Yumuşak Yakınlaşma (Zoom)</option>
+            <option value="pan">↔️ Yatay Kaydırma (Pan)</option>
+            <option value="none">⏹️ Sabit / Geçişsiz</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-emerald-300 mb-1">🎶 Arka Plan Müziği</label>
+          <div class="space-y-1.5">
+            <input id="musicFileInput" type="file" accept="audio/*" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-semibold" />
+            <input id="musicUrlInput" type="url" placeholder="Müzik MP3 bağlantısı..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-indigo-300 mb-1">🎙️ Seslendirme MP3 (URL)</label>
+          <input id="narrationUrlInput" type="url" placeholder="Ses stüdyosundan aktarılan konuşma..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-white" />
+          <p class="text-[10px] text-slate-500 mt-1">Konuşma tam ses seviyesinde çalar. Altyazı sahne süreleri metin uzunluğuna göre yaklaşık eşleştirilir; kelime düzeyinde zaman kodu değildir.</p>
+        </div>
+      </div>
+
+      <div id="dal-scene-timeline" class="bg-slate-950/80 border border-cyan-500/25 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><div class="text-xs font-bold text-cyan-300">🎞️ Görsel Sahne Zaman Çizelgesi</div><p class="text-[10px] text-slate-500 mt-1">Sahneleri sürükleyerek sıralayın; pay çubuğunu değiştirerek seslendirme içindeki süresini ayarlayın.</p></div>
+          <span id="dalTimelineDuration" class="text-[10px] text-slate-400">Süre hesaplanıyor…</span>
+        </div>
+        <div id="dalTimelineTrack" class="flex gap-2 overflow-x-auto pb-2 min-h-[94px]"></div>
+        <p id="dalTimelineHint" class="text-[10px] text-slate-500">Seslendirme MP3 süresi yüklendiğinde sahne başlangıç ve bitişleri gerçek toplam süreye göre yaklaşık gösterilir.</p>
+      </div>
+      <div id="scenesContainer" class="space-y-3"></div>
+
+      <!-- Aksiyon Butonları -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <button id="previewBtn" type="button" class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm transition">
+          ▶️ Önizle
+        </button>
+        <button id="stopBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition">
+          ⏹️ Durdur
+        </button>
+        <button id="recordBrowserVideoBtn" type="button" class="py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/20">
+          ⏺️ Colab'siz Kaydet &amp; İndir
+        </button>
+        <button id="exportMp4Btn" type="button" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+          🎥 MP4 Video Üret
+        </button>
+      </div>
+
+      <div id="statusMsg" class="text-center text-sm text-amber-300 hidden"></div>
+
+      <!-- MP4 Sonuç Alanı -->
+      <div id="mp4ResultBox" class="hidden bg-slate-800/90 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
+        <div class="text-sm font-bold text-emerald-400">✅ MP4 Videonuz Hazır!</div>
+        <video id="resultVideo" controls class="w-full max-w-xs mx-auto rounded-xl border border-slate-700"></video>
+        <div class="text-center flex flex-wrap justify-center gap-2">
+          <a id="downloadMp4Link" download="ai_video.mp4" class="inline-block px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">
+            ⬇️ MP4 Dosyasını İndir
+          </a>
+          <a id="downloadSrtLink" download="altyazilar_kelime_zamanli.srt" class="hidden inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition">
+            📝 SRT Altyazıyı İndir
+          </a>
+        </div>
+      </div>
+
+      <!-- Hızlı Canlı Önizleme Ekranı -->
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col items-center space-y-3">
+        <div class="relative w-64 aspect-[9/16] rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl flex items-center justify-center">
+          <img id="stageImg" src="" alt="Sahne Önizleme" class="w-full h-full object-cover transition-transform duration-1000" />
+          <div id="stageCaption" class="absolute bottom-6 inset-x-3 text-center text-sm font-extrabold text-white bg-black/75 px-3 py-2 rounded-lg backdrop-blur-sm">
+            Sahne önizlemesi burada görünür
+          </div>
+        </div>
+        <p id="stageInfo" class="text-xs text-slate-400">Hazır • Sahne ekleyin, Önizle'ye basın veya MP4 üretin</p>
+      </div>
+
+  <!-- ORTA REKLAM ALANI -->
+  <div id="orta-reklam-alani" class="my-6">
+    <div class="w-full min-h-[100px] rounded-xl border border-dashed border-slate-700/80 bg-slate-900/40 flex flex-col items-center justify-center p-3 text-center">
+      <span class="text-[10px] uppercase tracking-widest text-slate-500">Sponsorlu Bağlantı / Reklam Alanı (Responsive)</span>
+    </div>
+  </div>
+
+  <!-- NASIL YAPILIR & COLAB MP4 REHBERİ -->
+  <section id="nasil-yapilir" class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 md:p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg md:text-xl font-bold text-emerald-400">📖 Nasıl Yapılır? (Sahne Kurgu &amp; MP4 Render)</h2>
+      <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shadow">
+        🚀 Google Colab'i Aç
+      </a>
+    </div>
+    <ol class="list-decimal list-inside text-sm text-slate-300 space-y-2 leading-relaxed">
+      <li><strong>+ Sahne Ekle</strong> veya <strong>⚡ Örnek Doldur</strong> ile sahnelerinizi oluşturun; görsel linki, altyazı metni ve süreyi girin.</li>
+      <li><strong>↑ / ↓ / Kopyala</strong> butonlarıyla sahne sırasını düzenleyin ve <strong>▶️ Önizle</strong> ile 9:16 görünümü kontrol edin.</li>
+      <li>Gerçek <strong>MP4</strong> dosyası almak için <strong>Google Colab'i Aç</strong> butonuna tıklayıp MP4 render kodunu çalıştırın; oluşan <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">https://xxxx.gradio.live</code> adresini yukarıdaki <strong>Colab MP4 Render API Linki</strong> kutusuna yapıştırıp <strong>🎥 MP4 Video Üret</strong>'e basın.</li>
+    </ol>
+  
+    <!-- MP4 RENDER KODU KOPYALAMA ALANI -->
+    <div id="render-kod-kutusu" class="mt-4 space-y-2">
+      <div class="text-xs font-semibold text-emerald-300">Colab MP4 Render Kodu:</div>
+      <div class="relative">
+        <button id="copyRenderCodeBtn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('colabRenderCode').innerText); this.innerText='✅ Kopyalandı!'; setTimeout(()=>this.innerText='📋 Kodu Kopyala', 2000);" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition z-10">
+          📋 Kodu Kopyala
+        </button>
+        <pre id="colabRenderCode" class="bg-slate-900 border border-slate-800 rounded-xl p-4 pt-11 text-xs text-slate-300 overflow-x-auto max-h-80"><code>!pip install -q edge-tts moviepy pillow gradio requests numpy faster-whisper
+
+import asyncio
+import json
+import os
+import uuid
+import edge_tts
+import gradio as gr
+import numpy as np
+import requests
+import subprocess
+from PIL import Image, ImageDraw, ImageFont
+from faster_whisper import WhisperModel
+
+alignment_model = None
+
+def seconds_to_srt(value):
+  value = max(0, float(value))
+  hours = int(value // 3600)
+  minutes = int((value % 3600) // 60)
+  seconds = int(value % 60)
+  millis = int(round((value - int(value)) * 1000))
+  if millis >= 1000:
+    seconds += 1
+    millis = 0
+  return f"{hours:02d}:{minutes:02d}:{seconds:02d},{millis:03d}"
+
+def seconds_to_ass(value):
+  value = max(0, float(value))
+  hours = int(value // 3600)
+  minutes = int((value % 3600) // 60)
+  seconds = int(value % 60)
+  centis = int(round((value - int(value)) * 100))
+  if centis >= 100:
+    seconds += 1
+    centis = 0
+  return f"{hours}:{minutes:02d}:{seconds:02d}.{centis:02d}"
+
+def ass_escape(value):
+  return str(value).replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
+
+def create_word_subtitles(audio_path, work_dir, scenes=None, scene_durations=None):
+  global alignment_model
+  if alignment_model is None:
+    alignment_model = WhisperModel("small", device="auto", compute_type="default")
+  segments, info = alignment_model.transcribe(
+    audio_path, language="tr", word_timestamps=True, vad_filter=True
+  )
+  words = []
+  for segment in segments:
+    if segment.words:
+      for word in segment.words:
+        token = (word.word or "").strip()
+        if token:
+          words.append({"start": float(word.start), "end": float(word.end), "text": token})
+  if not words:
+    raise RuntimeError("Ses kaydından kelime zamanları çıkarılamadı.")
+
+  # Kullanıcının sahne bazında düzelttiği altyazı metnini, ilgili sahnenin
+  # zaman aralığına dağıt; boş bırakılan sahnelerde Whisper metnini koru.
+  if scenes and scene_durations:
+    corrected_words = []
+    cursor = 0.0
+    for scene, scene_duration in zip(scenes, scene_durations):
+      scene_start = cursor
+      scene_end = cursor + max(0.05, float(scene_duration))
+      correction = (scene.get("subtitle") or "").strip()
+      scene_words = [w for w in words if scene_start <= ((w["start"] + w["end"]) / 2) < scene_end]
+      if correction:
+        tokens = correction.split()
+        span_start = max(scene_start, scene_words[0]["start"]) if scene_words else scene_start
+        span_end = min(scene_end, scene_words[-1]["end"]) if scene_words else scene_end
+        span_end = max(span_end, span_start + 0.08)
+        weights = [max(1, len(token)) for token in tokens]
+        total_chars = sum(weights) or len(tokens)
+        elapsed = span_start
+        for token, weight in zip(tokens, weights):
+          token_end = elapsed + (span_end - span_start) * weight / total_chars
+          corrected_words.append({"start": elapsed, "end": max(elapsed + 0.04, token_end), "text": token})
+          elapsed = token_end
+      else:
+        corrected_words.extend(scene_words)
+      cursor = scene_end
+    if corrected_words:
+      words = sorted(corrected_words, key=lambda item: item["start"])
+
+  srt_path = os.path.join(work_dir, "altyazilar_kelime_zamanli.srt")
+  ass_path = os.path.join(work_dir, "altyazilar_vurgulu.ass")
+  groups = [words[i:i + 6] for i in range(0, len(words), 6)]
+
+  with open(srt_path, "w", encoding="utf-8-sig") as srt:
+    for index, group in enumerate(groups, 1):
+      start = group[0]["start"]
+      end = max(group[-1]["end"], start + 0.12)
+      text = " ".join(item["text"] for item in group)
+      srt.write(f"{index}\n{seconds_to_srt(start)} --> {seconds_to_srt(end)}\n{text}\n\n")
+
+  header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Arial,54,&H0000FFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,1,3,1,2,90,90,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+  with open(ass_path, "w", encoding="utf-8-sig") as ass:
+    ass.write(header)
+    for group in groups:
+      start = group[0]["start"]
+      end = max(group[-1]["end"], start + 0.12)
+      karaoke = []
+      for item_index, item in enumerate(group):
+        next_start = group[item_index + 1]["start"] if item_index + 1 < len(group) else item["end"]
+        duration_cs = max(1, int(round((next_start - item["start"]) * 100)))
+        karaoke.append(f"{{\\k{duration_cs}}}{ass_escape(item['text'])}")
+      ass.write(
+        f"Dialogue: 0,{seconds_to_ass(start)},{seconds_to_ass(end)},Karaoke,,0,0,0,,"
+        + " ".join(karaoke) + "\n"
+      )
+  return srt_path, ass_path
+
+try:
+  from moviepy.editor import AudioFileClip, CompositeAudioClip, CompositeVideoClip, ImageClip, concatenate_videoclips, concatenate_audioclips
+except Exception:
+  from moviepy import AudioFileClip, CompositeAudioClip, CompositeVideoClip, ImageClip, concatenate_videoclips, concatenate_audioclips
+
+
+def prepare_frame(img_path, text, out_path, size=(1080, 1920), style="classic"):
+  im = Image.open(img_path).convert("RGB")
+  target_w, target_h = size
+  src_w, src_h = im.size
+  scale = max(target_w / max(src_w, 1), target_h / max(src_h, 1))
+  new_w, new_h = int(src_w * scale), int(src_h * scale)
+  im = im.resize((new_w, new_h), Image.Resampling.LANCZOS)
+  left = max(0, (new_w - target_w) // 2)
+  top = max(0, (new_h - target_h) // 2)
+  im = im.crop((left, top, left + target_w, top + target_h))
+
+  draw = ImageDraw.Draw(im)
+  box_top = int(target_h * 0.74)
+  box_bottom = int(target_h * 0.87)
+
+  if style == "neon":
+    fill_col, border_col, text_col = (15, 10, 32), (34, 211, 238), (103, 232, 249)
+  elif style == "cinema":
+    fill_col, border_col, text_col = (0, 0, 0), (120, 120, 120), (255, 255, 255)
+  else:
+    fill_col, border_col, text_col = (10, 15, 28), (250, 204, 21), (255, 225, 90)
+
+  draw.rounded_rectangle(
+      [(60, box_top), (target_w - 60, box_bottom)],
+      radius=28,
+      fill=fill_col,
+      outline=border_col,
+      width=3,
+  )
+
+  words = (text or "").strip().split()
+  lines, current = [], ""
+  for w in words:
+    test = f"{current} {w}".strip()
+    if len(test) <= 34:
+      current = test
+    else:
+      if current:
+        lines.append(current)
+      current = w
+  if current:
+    lines.append(current)
+  lines = lines[:3]
+
+  try:
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 44)
+  except Exception:
+    font = ImageFont.load_default()
+
+  y = box_top + 28
+  for line in lines:
+    bbox = draw.textbbox((0, 0), line, font=font)
+    tw = bbox[2] - bbox[0]
+    x = (target_w - tw) // 2
+    draw.text((x + 2, y + 2), line, font=font, fill=(0, 0, 0))
+    draw.text((x, y), line, font=font, fill=text_col)
+    y += 58
+
+  im.save(out_path, quality=90)
+
+
+async def render_coklu_mp4(scenes_json, voice="tr-TR-AhmetNeural", rate="+5%", sub_style="classic", transition="zoom", music_url="", narration_url="", music_volume=0.25):
+  try:
+    scenes = json.loads(scenes_json)
+  except Exception as e:
+    raise gr.Error(f"Sahne JSON hatası: {e}")
+
+  if not isinstance(scenes, list) or len(scenes) == 0:
+    raise gr.Error("En az bir sahne göndermelisiniz.")
+
+  work_dir = f"/tmp/render_{uuid.uuid4().hex[:8]}"
+  os.makedirs(work_dir, exist_ok=True)
+  clips = []
+
+  # Harici seslendirmeyi baştan yükle; sahne sürelerini kullanıcı payı veya metin ağırlığına göre dağıt.
+  narration = None
+  scene_weights = [
+    max(1.0, float(item.get("timingWeight") or max(1, len((item.get("cap") or "").split()))))
+    for item in scenes
+  ]
+  planned_scene_durations = None
+  actual_scene_durations = []
+  if narration_url and narration_url.strip():
+    try:
+      n_path = os.path.join(work_dir, "narration.mp3")
+      nr = requests.get(narration_url.strip(), timeout=60)
+      nr.raise_for_status()
+      with open(n_path, "wb") as f:
+        f.write(nr.content)
+      narration = AudioFileClip(n_path)
+      total_weight = max(1, sum(scene_weights))
+      planned_scene_durations = [float(narration.duration) * weight / total_weight for weight in scene_weights]
+    except Exception as e:
+      raise gr.Error(f"Seslendirme MP3 yüklenemedi: {e}")
+
+  for idx, s in enumerate(scenes):
+    img_url = (s.get("img") or "").strip()
+    caption = (s.get("cap") or f"Sahne {idx + 1}").strip()
+    min_dur = max(1.5, float(s.get("dur") or 4))
+
+    img_raw = os.path.join(work_dir, f"raw_{idx}.jpg")
+    img_styled = os.path.join(work_dir, f"frame_{idx}.jpg")
+    audio_mp3 = os.path.join(work_dir, f"voice_{idx}.mp3")
+
+    try:
+      if img_url:
+        resp = requests.get(img_url, timeout=20)
+        resp.raise_for_status()
+        with open(img_raw, "wb") as f:
+          f.write(resp.content)
+      else:
+        Image.new("RGB", (1080, 1920), (20, 28, 48)).save(img_raw)
+    except Exception:
+      Image.new("RGB", (1080, 1920), (20, 28, 48)).save(img_raw)
+
+    prepare_frame(img_raw, caption, img_styled, size=(1080, 1920), style=sub_style)
+
+    if narration is None:
+      try:
+        await edge_tts.Communicate(caption, voice, rate=rate).save(audio_mp3)
+        audio_clip = AudioFileClip(audio_mp3)
+        dur = max(min_dur, float(audio_clip.duration) + 0.3)
+        clip = ImageClip(img_styled).set_duration(dur).set_audio(audio_clip)
+      except Exception:
+        dur = min_dur
+        clip = ImageClip(img_styled).set_duration(dur)
+    else:
+      # Her sahne, birleşik seslendirme süresinden metin uzunluğuna göre pay alır.
+      dur = max(0.1, planned_scene_durations[idx])
+      clip = ImageClip(img_styled).set_duration(dur)
+
+    actual_scene_durations.append(float(dur))
+    clips.append(clip)
+
+  final_video = concatenate_videoclips(clips, method="compose")
+
+  # Konuşma kaydını görüntüyle aynı toplam süreye yerleştir.
+  if narration is not None:
+    narration = narration.volumex(1.0).subclip(0, final_video.duration)
+    final_video = final_video.set_audio(narration)
+
+  if music_url and music_url.strip():
+    try:
+      m_path = os.path.join(work_dir, "bgm.mp3")
+      mr = requests.get(music_url.strip(), timeout=20)
+      mr.raise_for_status()
+      with open(m_path, "wb") as f:
+        f.write(mr.content)
+      bgm = AudioFileClip(m_path).volumex(max(0.0, min(1.0, float(music_volume))))
+      if bgm.duration < final_video.duration:
+        loops = int(final_video.duration // max(bgm.duration, 1)) + 1
+        bgm = concatenate_audioclips([bgm] * loops).subclip(0, final_video.duration)
+      else:
+        bgm = bgm.subclip(0, final_video.duration)
+      if final_video.audio is not None:
+        final_video = final_video.set_audio(CompositeAudioClip([final_video.audio, bgm]))
+      else:
+        final_video = final_video.set_audio(bgm)
+    except Exception as e:
+      raise gr.Error(f"Arka plan müziği yüklenemedi: {e}")
+
+  # Gerçek konuşma zamanlarını ses kaydından çıkar ve kelime vurgulu altyazı üret.
+  srt_path = None
+  if final_video.audio is not None:
+    try:
+      alignment_audio = os.path.join(work_dir, "alignment_audio.mp3")
+      final_video.audio.write_audiofile(
+        alignment_audio, fps=16000, nbytes=2, codec="mp3", logger=None
+      )
+      subtitle_scene_durations = planned_scene_durations or actual_scene_durations
+      srt_path, ass_path = create_word_subtitles(alignment_audio, work_dir, scenes, subtitle_scene_durations)
+    except Exception as e:
+      raise gr.Error(f"Kelime zamanlı altyazı oluşturulamadı: {e}")
+
+  out_mp4 = os.path.join(work_dir, "final_video.mp4")
+  final_video.write_videofile(
+      out_mp4,
+      fps=24,
+      codec="libx264",
+      audio_codec="aac",
+      logger=None,
+  )
+
+  # ASS karaoke altyazılarını videoya göm; konuşulan kelime zamanında sarı renkle vurgulanır.
+  if srt_path:
+    subtitled_mp4 = os.path.join(work_dir, "final_video_altyazili.mp4")
+    burn = subprocess.run(
+      ["ffmpeg", "-y", "-i", out_mp4, "-vf", f"ass={ass_path}",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+       "-c:a", "copy", subtitled_mp4],
+      capture_output=True, text=True
+    )
+    if burn.returncode != 0:
+      raise gr.Error("Altyazı videoya gömülemedi. Colab FFmpeg çıktısı: " + burn.stderr[-900:])
+    out_mp4 = subtitled_mp4
+
+  return out_mp4, srt_path
+
+
+with gr.Blocks(title="AI Çok Sahneli MP4 Render") as demo:
+  scenes_in = gr.Textbox(label="Sahneler JSON")
+  voice_in = gr.Textbox(value="tr-TR-AhmetNeural", label="Ses")
+  rate_in = gr.Textbox(value="+5%", label="Hız")
+  style_in = gr.Textbox(value="classic", label="Altyazı Stili")
+  trans_in = gr.Textbox(value="zoom", label="Geçiş")
+  music_in = gr.Textbox(value="", label="Arka Plan Müziği URL")
+  narration_in = gr.Textbox(value="", label="Seslendirme MP3 URL")
+  music_volume_in = gr.Slider(minimum=0.05, maximum=0.50, value=0.25, step=0.05, label="Arka plan müziği seviyesi")
+  btn = gr.Button("MP4 Üret", variant="primary")
+  vid_out = gr.Video(label="Hazır MP4")
+  subtitle_out = gr.File(label="Kelime zamanlı altyazı (SRT)")
+  btn.click(
+      fn=render_coklu_mp4,
+      inputs=[scenes_in, voice_in, rate_in, style_in, trans_in, music_in, narration_in, music_volume_in],
+      outputs=[vid_out, subtitle_out],
+      api_name="mp4_uret",
+  )
+
+demo.launch(share=True, debug=False)</code></pre>
+      </div>
+    </div>
+</section>
+
+    </div>
+  </main>
+
+  
+  <!-- BİZE DESTEK OLUN & ALT BİLGİ -->
+  
+  <!-- HIZLI PAYLAŞIM ÇUBUĞU -->
+  <section id="hizli-paylasim" class="max-w-4xl mx-auto mt-8 px-4">
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm font-semibold text-slate-300">
+        🔗 Video Birleştirici Stüdyosu sayfasını paylaşın:
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" onclick="navigator.clipboard.writeText(window.location.href); this.innerText='✅ Link Kopyalandı'; setTimeout(()=>this.innerText='📋 Linki Kopyala', 2000);" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold transition">
+          📋 Linki Kopyala
+        </button>
+        <a href="https://twitter.com/intent/tweet?url=" onclick="this.href='https://twitter.com/intent/tweet?url='+encodeURIComponent(window.location.href)+'&text='+encodeURIComponent(document.title);" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 text-sky-300 border border-sky-500/30 font-semibold transition">
+          𝕏 Paylaş
+        </a>
+        <a href="https://wa.me/?text=" onclick="this.href='https://wa.me/?text='+encodeURIComponent(document.title+' - '+window.location.href);" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/30 font-semibold transition">
+          💬 WhatsApp
+        </a>
+        <a href="https://t.me/share/url?url=" onclick="this.href='https://t.me/share/url?url='+encodeURIComponent(window.location.href)+'&text='+encodeURIComponent(document.title);" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 font-semibold transition">
+          ✈️ Telegram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIK SORULAN SORULAR (SSS) -->
+  <section id="sss" class="max-w-4xl mx-auto mt-8 px-4">
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <h2 class="text-lg font-bold text-white">❓ Sık Sorulan Sorular</h2>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-indigo-300 mb-1">Bu araçlar ücretsiz mi?</div>
+          <p class="text-slate-400">Evet. Tarayıcı arayüzü ve açık kaynaklı Colab/bulut araçları ücretsiz olarak kullanılabilir.</p>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-amber-300 mb-1">Google Colab neden kullanılıyor?</div>
+          <p class="text-slate-400">Seslendirme, görsel üretimi ve MP4 video render işlemlerini kendi ücretsiz oturumunuzda kesintisiz çalıştırabilmeniz için Colab bağlantısı sunulur.</p>
+        </div>
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-emerald-300 mb-1">Verilerim güvende mi ve kaybolur mu?</div>
+          <p class="text-slate-400">Taslak ve ayarlar tarayıcınızdaki localStorage üzerinde tutulur; istediğiniz zaman sıfırlayabilirsiniz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="destek-ol" class="max-w-4xl mx-auto mt-8 px-4">
+    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950/30 border border-rose-500/30 rounded-2xl p-6 text-center space-y-2">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">☕ Projeye Destek Ol</span>
+      <h2 class="text-xl font-bold text-white">Ücretsiz Araçların Gelişmesine Katkıda Bulunun</h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+        Seslendirme, görsel üretim ve video birleştirici araçlarını herkes için ücretsiz ve erişilebilir tutmamıza destek verebilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <footer class="max-w-4xl mx-auto mt-10 mb-8 px-4 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 space-y-2">
+    <p>© 2026 AI İçerik Stüdyosu • Ücretsiz Yapay Zeka Seslendirme, Görsel ve Video Araçları</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="https://dogamanzara243-hue.github.io/ses-klonlama-studyo/" class="hover:text-slate-300">🎙️ Türkçe AI Seslendirme</a>
+      <span>•</span>
+      <a href="https://dogamanzara243-hue.github.io/gorsel-studyo/" class="hover:text-slate-300">🎨 AI Görsel Üretici</a>
+      <span>•</span>
+      <a href="https://dogamanzara243-hue.github.io/video-studyo/" class="hover:text-slate-300">🎬 AI Video Birleştirici</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+
+    const scenesContainer = document.getElementById("scenesContainer");
+    const addSceneBtn = document.getElementById("addSceneBtn");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const sceneSummary = document.getElementById("sceneSummary");
+    const renderApiUrlEl = document.getElementById("renderApiUrl");
+    const voiceCodeEl = document.getElementById("voiceCode");
+    const previewBtn = document.getElementById("previewBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const exportMp4Btn = document.getElementById("exportMp4Btn");
+    const statusMsg = document.getElementById("statusMsg");
+    const mp4ResultBox = document.getElementById("mp4ResultBox");
+    const resultVideo = document.getElementById("resultVideo");
+    const downloadMp4Link = document.getElementById("downloadMp4Link");
+    const stageImg = document.getElementById("stageImg");
+    const stageCaption = document.getElementById("stageCaption");
+    const stageInfo = document.getElementById("stageInfo");
+
+    let isPlaying = false;
+    let playTimer = null;
+
+    renderApiUrlEl.value = localStorage.getItem("video_render_api_url") || "";
+    renderApiUrlEl.addEventListener("change", () => localStorage.setItem("video_render_api_url", renderApiUrlEl.value.trim()));
+
+    function showStatus(msg, isError = false) {
+      statusMsg.textContent = msg;
+      statusMsg.className = `text-center text-sm ${isError ? "text-rose-400" : "text-amber-300"}`;
+      statusMsg.classList.remove("hidden");
+    }
+
+    function refreshSceneNumbers() {
+      const cards = [...scenesContainer.querySelectorAll(".scene-card")];
+      let totalSec = 0;
+      cards.forEach((card, i) => {
+        card.querySelector(".scene-title").textContent = `Sahne #${i + 1}`;
+        const d = Math.max(1, Number(card.querySelector(".scene-dur").value) || 4);
+        totalSec += d;
+      });
+      sceneSummary.textContent = `Toplam: ${cards.length} sahne • Tahmini süre: ${totalSec} sn`;
+      if (typeof refreshSceneTimeline === "function") refreshSceneTimeline();
+    }
+
+    function addScene(imgUrl = "", caption = "", duration = 4, timingWeight = "", subtitleCorrection = "") {
+      const card = document.createElement("div");
+      card.className = "scene-card bg-slate-800/60 border border-slate-700 rounded-xl p-4 space-y-3";
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="scene-title text-xs font-bold uppercase tracking-wider text-emerald-400">Sahne</span>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" class="move-up px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">↑</button>
+            <button type="button" class="move-down px-2 py-1 rounded bg-slate-700 hover:bg-slate-600">↓</button>
+            <button type="button" class="dup-scene px-2 py-1 rounded bg-indigo-600/30 text-indigo-300 hover:bg-indigo-600/50">Kopyala</button>
+            <button type="button" class="remove-scene px-2 py-1 rounded bg-rose-600/20 text-rose-300 hover:bg-rose-600/40">Sil</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="url" value="${imgUrl}" placeholder="Görsel linki (URL)..." class="scene-img sm:col-span-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" />
+          <input type="number" min="1" max="30" value="${duration}" placeholder="Süre (sn)" class="scene-dur rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div><label class="block text-[10px] text-indigo-300 mb-1">⏱️ Seslendirme payı (isteğe bağlı)</label><input type="number" min="1" max="300" step="1" value="${timingWeight}" placeholder="Boş: metin uzunluğuna göre" class="scene-time-weight w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-[10px] text-amber-300 mb-1">✍️ Altyazı düzeltmesi (isteğe bağlı)</label><input type="text" value="${subtitleCorrection}" placeholder="Boş: ses otomatik yazıya çevrilir" class="scene-subtitle w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" /></div>
+        </div>
+        <input type="text" value="${caption}" placeholder="Sahne metni / seslendirilecek metin..." class="scene-cap w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm" />
+      `;
+
+      card.querySelector(".scene-dur").addEventListener("input", refreshSceneNumbers);
+      card.querySelector(".remove-scene").addEventListener("click", () => {
+        card.remove();
+        refreshSceneNumbers();
+      });
+      card.querySelector(".move-up").addEventListener("click", () => {
+        if (card.previousElementSibling) {
+          scenesContainer.insertBefore(card, card.previousElementSibling);
+          refreshSceneNumbers();
+        }
+      });
+      card.querySelector(".move-down").addEventListener("click", () => {
+        if (card.nextElementSibling) {
+          scenesContainer.insertBefore(card.nextElementSibling, card);
+          refreshSceneNumbers();
+        }
+      });
+      card.querySelector(".dup-scene").addEventListener("click", () => {
+        addScene(
+          card.querySelector(".scene-img").value.trim(),
+          card.querySelector(".scene-cap").value.trim(),
+          card.querySelector(".scene-dur").value
+        );
+        refreshSceneNumbers();
+      });
+
+      scenesContainer.appendChild(card);
+      refreshSceneNumbers();
+      refreshSceneTimeline();
+    }
+
+    function collectScenes() {
+      return [...document.querySelectorAll(".scene-card")].map((c, i) => ({
+        num: i + 1,
+        img: c.querySelector(".scene-img").value.trim(),
+        cap: c.querySelector(".scene-cap").value.trim() || `Sahne ${i + 1}`,
+        dur: Math.max(1, Number(c.querySelector(".scene-dur").value) || 4),
+        timingWeight: Math.max(0, Number(c.querySelector(".scene-time-weight")?.value) || 0),
+        subtitle: c.querySelector(".scene-subtitle")?.value.trim() || ""
+      }));
+    }
+
+    // Görsel zaman çizelgesi: sürükle-bırak sahne sırası ve pay tabanlı süre düzenleme.
+    const dalTimelineTrack = document.getElementById("dalTimelineTrack");
+    const dalTimelineDuration = document.getElementById("dalTimelineDuration");
+    const dalTimelineHint = document.getElementById("dalTimelineHint");
+    let dalDraggingScene = null;
+
+    function refreshSceneTimeline() {
+      if (!dalTimelineTrack || !scenesContainer) return;
+      const cards = [...scenesContainer.querySelectorAll(".scene-card")];
+      dalTimelineTrack.innerHTML = "";
+      if (!cards.length) {
+        dalTimelineTrack.innerHTML = '<div class="text-xs text-slate-500 py-4">Henüz sahne eklenmedi.</div>';
+        if (dalTimelineDuration) dalTimelineDuration.textContent = "0 sahne";
+        return;
+      }
+      const weights = cards.map(card => {
+        const explicit = Number(card.querySelector(".scene-time-weight")?.value) || 0;
+        const caption = card.querySelector(".scene-cap")?.value || "";
+        return Math.max(1, explicit || caption.trim().split(/\\s+/).filter(Boolean).length || 1);
+      });
+      const weightSum = weights.reduce((sum, value) => sum + value, 0) || 1;
+      const narrationDuration = Number.isFinite(narrationPlayer.duration) && narrationPlayer.duration > 0
+        ? narrationPlayer.duration : 0;
+      const totalDuration = narrationDuration || cards.reduce((sum, card) => sum + Math.max(1, Number(card.querySelector(".scene-dur")?.value) || 4), 0);
+      let cursor = 0;
+      cards.forEach((card, index) => {
+        const share = weights[index] / weightSum;
+        const segmentDuration = totalDuration * share;
+        const start = cursor;
+        const end = cursor + segmentDuration;
+        cursor = end;
+        const item = document.createElement("div");
+        item.className = "shrink-0 rounded-lg border border-cyan-500/30 bg-slate-900 p-2 space-y-2";
+        item.style.width = Math.max(150, Math.min(260, 150 + share * 260)) + "px";
+        item.draggable = true;
+        item.dataset.sceneIndex = String(index);
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-cyan-300">☷ SAHNE ${index + 1}</span>
+            <span class="text-[10px] text-slate-400">${start.toFixed(1)}–${end.toFixed(1)} sn</span>
+          </div>
+          <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" style="width:100%"></div></div>
+          <div class="flex items-center gap-2">
+            <label class="text-[9px] text-slate-400 whitespace-nowrap">Süre payı</label>
+            <input type="range" min="1" max="100" step="1" value="${Math.max(1, Math.min(100, Math.round(share * 100)))}" class="dal-timeline-weight w-full accent-cyan-400" aria-label="Sahne ${index + 1} süre payı" />
+          </div>
+          <div class="text-[10px] text-slate-300 truncate">${(card.querySelector(".scene-cap")?.value || "İsimsiz sahne").replace(/[<>]/g, "")}</div>
+          <div class="text-[9px] text-slate-500">Sürükleyerek sırala</div>
+        `;
+        item.addEventListener("dragstart", event => {
+          dalDraggingScene = card;
+          item.classList.add("opacity-40");
+          if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+        });
+        item.addEventListener("dragend", () => {
+          item.classList.remove("opacity-40");
+          dalDraggingScene = null;
+          [...dalTimelineTrack.children].forEach(child => child.classList.remove("ring-2", "ring-cyan-400"));
+        });
+        item.addEventListener("dragover", event => {
+          event.preventDefault();
+          item.classList.add("ring-2", "ring-cyan-400");
+        });
+        item.addEventListener("dragleave", () => item.classList.remove("ring-2", "ring-cyan-400"));
+        item.addEventListener("drop", event => {
+          event.preventDefault();
+          item.classList.remove("ring-2", "ring-cyan-400");
+          if (!dalDraggingScene || dalDraggingScene === card) return;
+          const rect = item.getBoundingClientRect();
+          const insertAfter = event.clientX > rect.left + rect.width / 2;
+          if (insertAfter) scenesContainer.insertBefore(dalDraggingScene, card.nextElementSibling);
+          else scenesContainer.insertBefore(dalDraggingScene, card);
+          refreshSceneNumbers();
+          refreshSceneTimeline();
+          saveDraftNow();
+        });
+        item.querySelector(".dal-timeline-weight").addEventListener("input", event => {
+          const weightInput = card.querySelector(".scene-time-weight");
+          if (weightInput) weightInput.value = event.target.value;
+          refreshSceneTimeline();
+          saveDraftNow();
+        });
+        dalTimelineTrack.appendChild(item);
+      });
+      if (dalTimelineDuration) dalTimelineDuration.textContent = `${cards.length} sahne • ${totalDuration.toFixed(1)} sn toplam`;
+      if (dalTimelineHint) dalTimelineHint.textContent = narrationDuration
+        ? "Seslendirme süresi yüklendi. Başlangıç/bitiş değerleri, sahne paylarına göre yaklaşık hesaplanır."
+        : "Seslendirme süresi henüz yüklenmedi; süreler sahne sürelerinden tahmin edilir. MP3 yüklendiğinde çizelge otomatik güncellenir.";
+    }
+
+    if (narrationPlayer) {
+      narrationPlayer.addEventListener("loadedmetadata", refreshSceneTimeline);
+      narrationPlayer.addEventListener("durationchange", refreshSceneTimeline);
+    }
+
+    addSceneBtn.addEventListener("click", () => addScene("", "", 4));
+
+    sampleBtn.addEventListener("click", () => {
+      scenesContainer.innerHTML = "";
+      addScene(
+        "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20illustration%20of%20a%20cozy%20workshop%20at%20night%208k?width=768&height=1344&nologo=true",
+        "Büyük hayaller küçük adımlarla başlar.",
+        4
+      );
+      addScene(
+        "https://image.pollinations.ai/prompt/cinematic%20sunrise%20over%20mountains%20golden%20light%208k?width=768&height=1344&nologo=true",
+        "Her yeni sabah yeni bir başlangıçtır.",
+        4
+      );
+    });
+
+    function stopPlayback() {
+      isPlaying = false;
+      if (playTimer) clearTimeout(playTimer);
+      stageImg.style.transform = "scale(1)";
+      stageInfo.textContent = "Durduruldu.";
+    }
+
+    stopBtn.addEventListener("click", stopPlayback);
+
+    previewBtn.addEventListener("click", () => {
+      stopPlayback();
+      const scenes = collectScenes();
+      if (!scenes.length) return showStatus("Önce en az bir sahne ekleyin.", true);
+
+      // Seslendirme varsa önizleme sürelerini metin uzunluğuna göre yaklaşık eşleştir.
+      const totalVoiceSeconds = narrationPlayer.src && Number.isFinite(narrationPlayer.duration) && narrationPlayer.duration > 0
+        ? narrationPlayer.duration : 0;
+      const weights = scenes.map(x => Math.max(1, Number(x.timingWeight) || (x.cap || "").trim().split(/\\s+/).filter(Boolean).length));
+      const weightSum = weights.reduce((a, b) => a + b, 0) || 1;
+      const previewDurations = totalVoiceSeconds
+        ? weights.map(w => totalVoiceSeconds * w / weightSum)
+        : scenes.map(x => x.dur);
+
+      isPlaying = true;
+      let i = 0;
+
+      function runStep() {
+        if (!isPlaying || i >= scenes.length) {
+          isPlaying = false;
+          stageImg.style.transform = "scale(1)";
+          stageInfo.textContent = "Önizleme tamamlandı.";
+          return;
+        }
+        const s = scenes[i];
+        if (s.img) stageImg.src = s.img;
+        stageCaption.textContent = s.subtitle || s.cap;
+        stageInfo.textContent = `Oynatılıyor: Sahne ${s.num} / ${scenes.length} (${(previewDurations[i] || s.dur).toFixed(1)} sn)`;
+        stageImg.style.transform = "scale(1.08)";
+        const ms = (previewDurations[i] || s.dur) * 1000;
+        i++;
+        playTimer = setTimeout(runStep, ms);
+      }
+      runStep();
+    });
+
+    exportMp4Btn.addEventListener("click", async () => {
+      const baseUrl = renderApiUrlEl.value.trim().replace(/\/+$/, "");
+      const scenes = collectScenes();
+      const voice = voiceCodeEl.value.trim() || "tr-TR-AhmetNeural";
+
+      if (!baseUrl) return showStatus("MP4 üretmek için Colab MP4 Render API linkini girin.", true);
+      if (!scenes.length) return showStatus("En az bir sahne ekleyin.", true);
+
+      exportMp4Btn.disabled = true;
+      mp4ResultBox.classList.add("hidden");
+      showStatus("⏳ Sahneler seslendirilip MP4 videoya dönüştürülüyor...");
+
+      try {
+        const client = await Client.connect(baseUrl);
+        const res = await client.predict("/mp4_uret", {
+          scenes_json: JSON.stringify(scenes),
+          voice: voice,
+          rate: "+5%",
+          sub_style: subStyleSelect ? subStyleSelect.value : "classic",
+          transition: transitionSelect ? transitionSelect.value : "zoom",
+          music_url: musicUrlInput ? musicUrlInput.value.trim() : "",
+          narration_url: narrationUrlInput ? narrationUrlInput.value.trim() : "",
+          music_volume: musicVolRange ? Number(musicVolRange.value) / 100 : 0.25
+        });
+        const vidData = res.data[0];
+        const vidUrl = vidData.url || vidData;
+        resultVideo.src = vidUrl;
+        downloadMp4Link.href = vidUrl;
+        const srtData = res.data[1];
+        const srtUrl = srtData && (srtData.url || srtData.path || srtData);
+        const downloadSrtLink = document.getElementById("downloadSrtLink");
+        if (srtUrl && downloadSrtLink) {
+          downloadSrtLink.href = srtUrl;
+          downloadSrtLink.classList.remove("hidden");
+        }
+        mp4ResultBox.classList.remove("hidden");
+        statusMsg.classList.add("hidden");
+      } catch (err) {
+        showStatus(`❌ MP4 hatası: ${err.message}`, true);
+      } finally {
+        exportMp4Btn.disabled = false;
+      }
+    });
+
+    addScene("", "İlk sahne altyazısını buraya yazın", 4);
+  
+    
+    const subStyleSelect = document.getElementById("subStyleSelect");
+    const transitionSelect = document.getElementById("transitionSelect");
+    const musicFileInput = document.getElementById("musicFileInput");
+    const musicUrlInput = document.getElementById("musicUrlInput");
+    const narrationUrlInput = document.getElementById("narrationUrlInput");
+    const bgAudioPlayer = new Audio();
+    const narrationPlayer = new Audio();
+    narrationPlayer.loop = false;
+    narrationPlayer.volume = 1.0;
+    bgAudioPlayer.loop = true;
+    bgAudioPlayer.volume = 0.25;
+
+    function applySubStyle() {
+      if (!stageCaption) return;
+      const st = subStyleSelect ? subStyleSelect.value : "classic";
+      stageCaption.className = "absolute bottom-6 inset-x-3 text-center text-sm font-extrabold px-3 py-2 rounded-lg backdrop-blur-sm transition-all";
+      if (st === "neon") {
+        stageCaption.classList.add("bg-indigo-950/85", "text-cyan-300", "border", "border-cyan-400/60");
+      } else if (st === "cinema") {
+        stageCaption.classList.add("bg-black/85", "text-white", "border", "border-slate-500/50");
+      } else {
+        stageCaption.classList.add("bg-slate-950/85", "text-amber-300", "border", "border-amber-400/50");
+      }
+    }
+
+    if (subStyleSelect) subStyleSelect.addEventListener("change", applySubStyle);
+    applySubStyle();
+
+    if (musicFileInput) {
+      musicFileInput.addEventListener("change", () => {
+        const f = musicFileInput.files && musicFileInput.files[0];
+        if (f) {
+          bgAudioPlayer.src = URL.createObjectURL(f);
+        }
+      });
+    }
+    if (musicUrlInput) {
+      musicUrlInput.addEventListener("change", () => {
+        if (musicUrlInput.value.trim()) bgAudioPlayer.src = musicUrlInput.value.trim();
+        saveDraftNow();
+      });
+    }
+    if (narrationUrlInput) {
+      narrationUrlInput.addEventListener("change", () => {
+        const url = narrationUrlInput.value.trim();
+        if (url && /^https?:\/\//i.test(url)) narrationPlayer.src = url;
+        saveDraftNow();
+      });
+    }
+
+    // Ses Klonlama Stüdyosu'ndan gelen MP3 ve metni mevcut video projesine al.
+    function importPendingStudioAudio() {
+      const raw = localStorage.getItem("pending_video_audio");
+      if (!raw) return;
+      try {
+        const item = JSON.parse(raw);
+        const url = String(item.url || "").trim();
+        if (!/^https?:\/\//i.test(url)) throw new Error("Geçerli MP3 bağlantısı bulunamadı.");
+        narrationUrlInput.value = url;
+        narrationPlayer.src = url;
+        if (item.voice && voiceCodeEl) voiceCodeEl.value = item.voice;
+        if (item.text && !scenesContainer.querySelector(".scene-card")) {
+          const lines = item.text.split(/[.!?\\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
+          lines.forEach(line => addScene("", line, 4));
+        }
+        localStorage.removeItem("pending_video_audio");
+        saveDraftNow();
+        showStatus("🎙️ Ses stüdyosundan gelen konuşma ve metin aktarıldı. Konuşma ayrı kanalda tam ses seviyesinde işlenecek.");
+      } catch (err) {
+        showStatus("MP3 aktarımı okunamadı: " + err.message, true);
+      }
+    }
+    importPendingStudioAudio();
+
+    if (previewBtn && stageImg) {
+      previewBtn.addEventListener("click", () => {
+        applySubStyle();
+        const tr = transitionSelect ? transitionSelect.value : "zoom";
+        stageImg.style.transform = tr === "zoom" ? "scale(1.08)" : tr === "pan" ? "scale(1.08) translateX(-12px)" : "scale(1)";
+        if (bgAudioPlayer.src) bgAudioPlayer.play().catch(() => {});
+        if (narrationPlayer.src) {
+          narrationPlayer.pause();
+          narrationPlayer.currentTime = 0;
+          narrationPlayer.play().catch(() => {});
+        }
+      });
+    }
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
+        bgAudioPlayer.pause();
+        bgAudioPlayer.currentTime = 0;
+        narrationPlayer.pause();
+        narrationPlayer.currentTime = 0;
+        if (stageImg) stageImg.style.transform = "scale(1)";
+      });
+    }
+
+  
+    
+    const tplStoryBtn = document.getElementById("tplStoryBtn");
+    const tplMotivBtn = document.getElementById("tplMotivBtn");
+    const importBridgeBtn = document.getElementById("importBridgeBtn");
+    const clearDraftBtn = document.getElementById("clearDraftBtn");
+    const colabStatusBadge = document.getElementById("colabStatusBadge");
+
+    function updateColabBadge() {
+      if (!colabStatusBadge || !renderApiUrlEl) return;
+      const val = renderApiUrlEl.value.trim();
+      if (val.startsWith("http")) {
+        colabStatusBadge.textContent = "🟢 Colab API Bağlı";
+        colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold";
+      } else {
+        colabStatusBadge.textContent = "🟡 Colab Linki Girilmedi";
+        colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold";
+      }
+    }
+
+    if (renderApiUrlEl) {
+      renderApiUrlEl.addEventListener("input", updateColabBadge);
+      updateColabBadge();
+    }
+
+    function saveDraftNow() {
+      if (!scenesContainer) return;
+      const items = [...scenesContainer.querySelectorAll(".scene-card")].map(c => ({
+        img: c.querySelector(".scene-img")?.value.trim() || "",
+        cap: c.querySelector(".scene-cap")?.value.trim() || "",
+        dur: Number(c.querySelector(".scene-dur")?.value) || 4,
+        timingWeight: Number(c.querySelector(".scene-time-weight")?.value) || "",
+        subtitle: c.querySelector(".scene-subtitle")?.value.trim() || ""
+      }));
+      localStorage.setItem("video_studyo_draft_v1", JSON.stringify({
+        scenes: items,
+        voice: voiceCodeEl?.value || "tr-TR-AhmetNeural",
+        style: subStyleSelect?.value || "classic",
+        transition: transitionSelect?.value || "zoom",
+        musicUrl: musicUrlInput?.value || "",
+        narrationUrl: narrationUrlInput?.value || ""
+      }));
+    }
+
+    function loadTemplates(list) {
+      if (!scenesContainer || typeof addScene !== "function") return;
+      scenesContainer.innerHTML = "";
+      list.forEach(s => addScene(s.img, s.cap, s.dur));
+      saveDraftNow();
+      if (typeof showStatus === "function") showStatus("✅ Hazır şablon sahneleri yüklendi.");
+    }
+
+    if (tplStoryBtn) {
+      tplStoryBtn.addEventListener("click", () => loadTemplates([
+        { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20mysterious%20key%20on%20wooden%20table%20night%208k?width=768&height=1344&nologo=true", cap: "Eski sandığın içinden parlayan bir anahtar çıktı.", dur: 4 },
+        { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20ancient%20door%20glowing%20light%208k?width=768&height=1344&nologo=true", cap: "Kapı açıldığında kimsenin bilmediği bir yol göründü.", dur: 4 },
+        { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20hero%20stepping%20into%20sunrise%208k?width=768&height=1344&nologo=true", cap: "Cesaret edenler yeni bir dünyanın kapısını aralar.", dur: 4 }
+      ]));
+    }
+
+    if (tplMotivBtn) {
+      tplMotivBtn.addEventListener("click", () => loadTemplates([
+        { img: "https://image.pollinations.ai/prompt/cinematic%20athlete%20training%20at%20dawn%208k?width=768&height=1344&nologo=true", cap: "Kimse görmezken attığın adımlar geleceğini kurar.", dur: 4 },
+        { img: "https://image.pollinations.ai/prompt/stoic%20marble%20sculpture%20golden%20light%208k?width=768&height=1344&nologo=true", cap: "Disiplin, geçici heveslerden çok daha güçlüdür.", dur: 4 },
+        { img: "https://image.pollinations.ai/prompt/cinematic%20city%20lights%20at%20night%20success%208k?width=768&height=1344&nologo=true", cap: "Bugün vazgeçmezsen yarın teşekkür edeceksin.", dur: 4 }
+      ]));
+    }
+
+    function consumeBridgeData(manual = false) {
+      if (!scenesContainer || typeof addScene !== "function") return;
+      let imported = false;
+      const singleRaw = localStorage.getItem("pending_video_scene");
+      if (singleRaw) {
+        try {
+          const s = JSON.parse(singleRaw);
+          addScene(s.img || "", s.cap || "", s.dur || 4);
+          imported = true;
+        } catch (e) {}
+        localStorage.removeItem("pending_video_scene");
+      }
+      const batchRaw = localStorage.getItem("pending_video_scenes_batch");
+      if (batchRaw) {
+        try {
+          const arr = JSON.parse(batchRaw);
+          if (Array.isArray(arr) && arr.length) {
+            arr.forEach(s => addScene(s.img || "", s.cap || "", s.dur || 4));
+            imported = true;
+          }
+        } catch (e) {}
+        localStorage.removeItem("pending_video_scenes_batch");
+      }
+      if (imported) {
+        saveDraftNow();
+        if (typeof showStatus === "function") showStatus("✅ Diğer stüdyolardan aktarılan içerik sahneye eklendi!");
+      } else if (manual && typeof showStatus === "function") {
+        showStatus("Aktarılacak yeni veri bulunamadı.", true);
+      }
+    }
+
+    if (importBridgeBtn) importBridgeBtn.addEventListener("click", () => consumeBridgeData(true));
+    // Ana DAL portalından gelen görsel/sahne aktarımını sekme açıkken de yakala.
+    window.addEventListener("storage", (event) => {
+      if (event.key === "pending_video_scenes_batch" || event.key === "pending_video_scene") {
+        consumeBridgeData(false);
+      }
+    });
+
+    if (clearDraftBtn) {
+      clearDraftBtn.addEventListener("click", () => {
+        localStorage.removeItem("video_studyo_draft_v1");
+        if (scenesContainer && typeof addScene === "function") {
+          scenesContainer.innerHTML = "";
+          addScene("", "İlk sahne altyazısını buraya yazın", 4);
+        }
+        if (typeof showStatus === "function") showStatus("🗑️ Taslak sıfırlandı.");
+      });
+    }
+
+    // Açılışta taslak veya köprü verisi yükle
+    const savedDraftRaw = localStorage.getItem("video_studyo_draft_v1");
+    if (savedDraftRaw && scenesContainer && typeof addScene === "function") {
+      try {
+        const d = JSON.parse(savedDraftRaw);
+        if (Array.isArray(d.scenes) && d.scenes.length) {
+          scenesContainer.innerHTML = "";
+          d.scenes.forEach(s => addScene(s.img || "", s.cap || "", s.dur || 4, s.timingWeight || "", s.subtitle || ""));
+        }
+        if (d.voice && voiceCodeEl) voiceCodeEl.value = d.voice;
+        if (d.style && subStyleSelect) { subStyleSelect.value = d.style; if (typeof applySubStyle === "function") applySubStyle(); }
+        if (d.transition && transitionSelect) transitionSelect.value = d.transition;
+        if (d.musicUrl && musicUrlInput) { musicUrlInput.value = d.musicUrl; if (typeof bgAudioPlayer !== "undefined") bgAudioPlayer.src = d.musicUrl; }
+        if (d.narrationUrl && narrationUrlInput) { narrationUrlInput.value = d.narrationUrl; narrationPlayer.src = d.narrationUrl; }
+      } catch (e) {}
+    }
+
+    consumeBridgeData(false);
+    refreshSceneTimeline();
+    if (scenesContainer) {
+      scenesContainer.addEventListener("input", () => { saveDraftNow(); refreshSceneTimeline(); });
+      scenesContainer.addEventListener("click", () => setTimeout(() => { saveDraftNow(); refreshSceneTimeline(); }, 50));
+    }
+
+  
+    
+    const videoFormatSelect = document.getElementById("videoFormatSelect");
+    const captionPosSelect = document.getElementById("captionPosSelect");
+    const captionSizeSelect = document.getElementById("captionSizeSelect");
+    const musicVolRange = document.getElementById("musicVolRange");
+    const musicVolLabel = document.getElementById("musicVolLabel");
+    const hookSelect = document.getElementById("hookSelect");
+    const applyHookBtn = document.getElementById("applyHookBtn");
+    const sfxUrlInput = document.getElementById("sfxUrlInput");
+    const sfxPlayer = new Audio();
+
+    function applyFormatAndCaptionStyle() {
+      const previewBox = stageImg ? stageImg.parentElement : null;
+      if (previewBox && videoFormatSelect) {
+        previewBox.classList.remove("w-64", "w-80", "aspect-[9/16]", "aspect-video", "aspect-square");
+        if (videoFormatSelect.value === "16:9") {
+          previewBox.classList.add("w-80", "aspect-video");
+        } else if (videoFormatSelect.value === "1:1") {
+          previewBox.classList.add("w-64", "aspect-square");
+        } else {
+          previewBox.classList.add("w-64", "aspect-[9/16]");
+        }
+      }
+
+      if (stageCaption) {
+        stageCaption.classList.remove("bottom-6", "top-1/2", "-translate-y-1/2", "text-sm", "text-base");
+        if (captionPosSelect && captionPosSelect.value === "center") {
+          stageCaption.classList.add("top-1/2", "-translate-y-1/2");
+        } else {
+          stageCaption.classList.add("bottom-6");
+        }
+        if (captionSizeSelect && captionSizeSelect.value === "large") {
+          stageCaption.classList.add("text-base");
+        } else {
+          stageCaption.classList.add("text-sm");
+        }
+      }
+    }
+
+    if (videoFormatSelect) videoFormatSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    if (captionPosSelect) captionPosSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    if (captionSizeSelect) captionSizeSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    applyFormatAndCaptionStyle();
+
+    if (musicVolRange) {
+      musicVolRange.addEventListener("input", () => {
+        const v = Number(musicVolRange.value);
+        if (musicVolLabel) musicVolLabel.textContent = `${v}%`;
+        if (typeof bgAudioPlayer !== "undefined") bgAudioPlayer.volume = Math.min(1, Math.max(0.05, v / 100));
+      });
+    }
+
+    if (applyHookBtn && hookSelect && typeof addScene === "function") {
+      applyHookBtn.addEventListener("click", () => {
+        const hookText = hookSelect.value;
+        if (scenesContainer && scenesContainer.firstElementChild) {
+          const firstCap = scenesContainer.firstElementChild.querySelector(".scene-cap");
+          if (firstCap) {
+            firstCap.value = hookText;
+            firstCap.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        } else {
+          addScene("", hookText, 3);
+        }
+      });
+    }
+
+    if (previewBtn && sfxUrlInput) {
+      previewBtn.addEventListener("click", () => {
+        applyFormatAndCaptionStyle();
+        const sfx = sfxUrlInput.value.trim();
+        if (sfx) {
+          sfxPlayer.src = sfx;
+          sfxPlayer.play().catch(() => {});
+        }
+      });
+    }
+
+  
+    
+    const tplThinkerBtn = document.getElementById("tplThinkerBtn");
+    const tplNightMotivBtn = document.getElementById("tplNightMotivBtn");
+
+    function applySpecialReelsTemplate(scenesList, styleVal = "classic", transVal = "zoom") {
+      if (typeof loadTemplates === "function") {
+        loadTemplates(scenesList);
+      } else if (scenesContainer && typeof addScene === "function") {
+        scenesContainer.innerHTML = "";
+        scenesList.forEach(s => addScene(s.img, s.cap, s.dur));
+      }
+      if (typeof subStyleSelect !== "undefined" && subStyleSelect) {
+        subStyleSelect.value = styleVal;
+        if (typeof applySubStyle === "function") applySubStyle();
+      }
+      if (typeof transitionSelect !== "undefined" && transitionSelect) {
+        transitionSelect.value = transVal;
+      }
+      if (typeof saveDraftNow === "function") saveDraftNow();
+      if (typeof showStatus === "function") showStatus("✅ Reels şablonu yüklendi! İsterseniz müzik linki ekleyip Önizle veya MP4 Üret diyebilirsiniz.");
+    }
+
+    if (tplThinkerBtn) {
+      tplThinkerBtn.addEventListener("click", () => {
+        applySpecialReelsTemplate([
+          {
+            img: "https://image.pollinations.ai/prompt/stoic%20marble%20philosopher%20bust%20dramatic%20golden%20rim%20light%20dark%20background%208k?width=768&height=1344&nologo=true",
+            cap: "Zihninde huzur kurabilen, dış dünyadaki fırtınadan etkilenmez. — Marcus Aurelius",
+            dur: 5
+          },
+          {
+            img: "https://image.pollinations.ai/prompt/ancient%20roman%20columns%20misty%20morning%20light%20stoic%20mood%208k?width=768&height=1344&nologo=true",
+            cap: "Kontrol edemediğin şeylere değil, tepkilerine hakim ol. — Epiktetos",
+            dur: 5
+          }
+        ], "classic", "zoom");
+      });
+    }
+
+    if (tplNightMotivBtn) {
+      tplNightMotivBtn.addEventListener("click", () => {
+        applySpecialReelsTemplate([
+          {
+            img: "https://image.pollinations.ai/prompt/lone%20person%20looking%20at%20rainy%20city%20lights%20at%20night%20cinematic%20moody%208k?width=768&height=1344&nologo=true",
+            cap: "Herkes uyurken sessizce çalışanlar, yarının hikayesini yazar.",
+            dur: 4
+          },
+          {
+            img: "https://image.pollinations.ai/prompt/glowing%20desk%20lamp%20notebook%20late%20night%20focus%20cinematic%208k?width=768&height=1344&nologo=true",
+            cap: "Küçük bir adımı bugün atmak, yarınki pişmanlıktan iyidir.",
+            dur: 4
+          }
+        ], "neon", "pan");
+      });
+    }
+
+  
+    
+    (function() {
+      const dlLink = document.getElementById("downloadMp4Link");
+      if (!dlLink) return;
+
+      const freshLink = dlLink.cloneNode(true);
+      dlLink.parentNode.replaceChild(freshLink, dlLink);
+
+      freshLink.addEventListener("click", async (e) => {
+        const href = freshLink.getAttribute("href");
+        if (!href || href === "#") return;
+        if (href.startsWith("blob:")) return;
+
+        e.preventDefault();
+        const origText = freshLink.textContent;
+        freshLink.textContent = "⏳ İndiriliyor...";
+        try {
+          const resp = await fetch(href);
+          if (!resp.ok) throw new Error("Ağ yanıtı hatası: " + resp.status);
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = freshLink.getAttribute("download") || "ai_video.mp4";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          freshLink.textContent = "✅ İndirildi";
+        } catch (err) {
+          window.open(href, "_blank", "noopener");
+          freshLink.textContent = origText;
+        } finally {
+          setTimeout(() => { freshLink.textContent = origText; }, 2500);
+        }
+      });
+    })();
+
+
+    
+    // DAL proje kayıt sistemi: mevcut video taslağını koruyarak ayrı proje arşivi oluşturur.
+    (function initDalProjectManager() {
+      const STORAGE_KEY = "dal_video_projects_v1";
+      const nameEl = document.getElementById("dalProjectName");
+      const selectEl = document.getElementById("dalProjectSelect");
+      const fileEl = document.getElementById("dalProjectFileInput");
+      const saveBtn = document.getElementById("dalSaveProjectBtn");
+      const loadBtn = document.getElementById("dalLoadProjectBtn");
+      const deleteBtn = document.getElementById("dalDeleteProjectBtn");
+      const exportBtn = document.getElementById("dalExportProjectBtn");
+      const importBtn = document.getElementById("dalImportProjectBtn");
+      if (!nameEl || !selectEl || !saveBtn) return;
+
+      function readProjects() {
+        try {
+          const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(value) ? value.filter(p => p && p.id && p.data) : [];
+        } catch (_) { return []; }
+      }
+      function writeProjects(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      }
+      function collectProject(name) {
+        const scenes = [...scenesContainer.querySelectorAll(".scene-card")].map(card => ({
+          img: card.querySelector(".scene-img")?.value.trim() || "",
+          cap: card.querySelector(".scene-cap")?.value.trim() || "",
+          dur: Number(card.querySelector(".scene-dur")?.value) || 4,
+          timingWeight: Number(card.querySelector(".scene-time-weight")?.value) || "",
+          subtitle: card.querySelector(".scene-subtitle")?.value.trim() || ""
+        }));
+        return {
+          schema: "dal-video-project-v1",
+          name,
+          updatedAt: new Date().toISOString(),
+          data: {
+            scenes,
+            renderApiUrl: renderApiUrlEl?.value || "",
+            voice: voiceCodeEl?.value || "tr-TR-AhmetNeural",
+            style: subStyleSelect?.value || "classic",
+            transition: transitionSelect?.value || "zoom",
+            musicUrl: musicUrlInput?.value || "",
+            narrationUrl: narrationUrlInput?.value || "",
+            videoFormat: videoFormatSelect?.value || "9:16",
+            captionPosition: captionPosSelect?.value || "bottom",
+            captionSize: captionSizeSelect?.value || "normal",
+            musicVolume: musicVolRange?.value || "25",
+            hook: hookSelect?.value || "",
+            sfxUrl: sfxUrlInput?.value || ""
+          }
+        };
+      }
+      function refreshList(selectedId = "") {
+        const projects = readProjects().sort((a,b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+        selectEl.innerHTML = '<option value="">Kayıtlı proje seçin</option>';
+        projects.forEach(project => {
+          const option = document.createElement("option");
+          option.value = project.id;
+          option.textContent = project.name || "İsimsiz proje";
+          selectEl.appendChild(option);
+        });
+        if (selectedId) selectEl.value = selectedId;
+      }
+      function selectedProject() {
+        return readProjects().find(p => p.id === selectEl.value);
+      }
+      function applyProject(project) {
+        const d = project && project.data;
+        if (!d || !Array.isArray(d.scenes)) throw new Error("Proje dosyası geçerli değil veya sahneler bulunamadı.");
+        scenesContainer.innerHTML = "";
+        d.scenes.forEach(scene => addScene(scene.img || "", scene.cap || "", scene.dur || 4, scene.timingWeight || "", scene.subtitle || ""));
+        if (renderApiUrlEl) renderApiUrlEl.value = d.renderApiUrl || "";
+        if (voiceCodeEl) voiceCodeEl.value = d.voice || "tr-TR-AhmetNeural";
+        if (subStyleSelect) subStyleSelect.value = d.style || "classic";
+        if (transitionSelect) transitionSelect.value = d.transition || "zoom";
+        if (musicUrlInput) musicUrlInput.value = d.musicUrl || "";
+        if (narrationUrlInput) narrationUrlInput.value = d.narrationUrl || "";
+        if (videoFormatSelect) videoFormatSelect.value = d.videoFormat || "9:16";
+        if (captionPosSelect) captionPosSelect.value = d.captionPosition || "bottom";
+        if (captionSizeSelect) captionSizeSelect.value = d.captionSize || "normal";
+        if (musicVolRange) musicVolRange.value = d.musicVolume || "25";
+        if (hookSelect && d.hook) hookSelect.value = d.hook;
+        if (sfxUrlInput) sfxUrlInput.value = d.sfxUrl || "";
+        if (typeof bgAudioPlayer !== "undefined") {
+          bgAudioPlayer.pause();
+          bgAudioPlayer.src = d.musicUrl || "";
+          bgAudioPlayer.volume = Math.min(1, Math.max(0.05, Number(d.musicVolume || 25) / 100));
+        }
+        if (typeof narrationPlayer !== "undefined") {
+          narrationPlayer.pause();
+          narrationPlayer.src = d.narrationUrl || "";
+          narrationPlayer.volume = 1;
+        }
+        if (musicVolLabel) musicVolLabel.textContent = (d.musicVolume || "25") + "%";
+        if (typeof applySubStyle === "function") applySubStyle();
+        if (typeof applyFormatAndCaptionStyle === "function") applyFormatAndCaptionStyle();
+        if (typeof updateColabBadge === "function") updateColabBadge();
+        nameEl.value = project.name || "";
+        saveDraftNow();
+        showStatus("✅ “" + (project.name || "Proje") + "” projesi açıldı.");
+      }
+
+      saveBtn.addEventListener("click", () => {
+        const name = nameEl.value.trim();
+        if (!name) { showStatus("Önce projeye bir ad verin.", true); nameEl.focus(); return; }
+        const projects = readProjects();
+        const existing = projects.find(p => p.name.toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR"));
+        const item = collectProject(name);
+        item.id = existing ? existing.id : (Date.now().toString(36) + Math.random().toString(36).slice(2,7));
+        item.createdAt = existing?.createdAt || item.updatedAt;
+        const index = projects.findIndex(p => p.id === item.id);
+        if (index >= 0) projects[index] = item; else projects.push(item);
+        try {
+          writeProjects(projects);
+          refreshList(item.id);
+          saveDraftNow();
+          showStatus("💾 Proje kaydedildi: " + name);
+        } catch (err) { showStatus("Proje kaydedilemedi: tarayıcı depolama alanı dolu olabilir.", true); }
+      });
+
+      if (loadBtn) loadBtn.addEventListener("click", () => {
+        const project = selectedProject();
+        if (!project) { showStatus("Açmak için kayıtlı bir proje seçin.", true); return; }
+        try { applyProject(project); } catch (err) { showStatus(err.message, true); }
+      });
+      if (deleteBtn) deleteBtn.addEventListener("click", () => {
+        const project = selectedProject();
+        if (!project) { showStatus("Silmek için kayıtlı bir proje seçin.", true); return; }
+        if (!window.confirm('"' + project.name + '" projesi silinsin mi?')) return;
+        writeProjects(readProjects().filter(p => p.id !== project.id));
+        refreshList();
+        showStatus("🗑️ Proje silindi.");
+      });
+      if (exportBtn) exportBtn.addEventListener("click", () => {
+        const project = selectedProject() || collectProject(nameEl.value.trim() || "Video Projesi");
+        const blob = new Blob([JSON.stringify(project, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (project.name || "dal-video-projesi").replace(/[^a-z0-9-_ğüşöçıİĞÜŞÖÇ ]/gi, "").trim().replace(/\s+/g, "-") + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showStatus("⬇️ Proje JSON yedeği hazırlandı.");
+      });
+      if (importBtn && fileEl) importBtn.addEventListener("click", () => fileEl.click());
+      if (fileEl) fileEl.addEventListener("change", async () => {
+        const file = fileEl.files && fileEl.files[0];
+        if (!file) return;
+        try {
+          const imported = JSON.parse(await file.text());
+          if (!imported || imported.schema !== "dal-video-project-v1" || !imported.data || !Array.isArray(imported.data.scenes)) {
+            throw new Error("Bu dosya desteklenen DAL video proje yedeği değil.");
+          }
+          const projects = readProjects();
+          const name = String(imported.name || file.name.replace(/\.json$/i, "")).trim() || "İçe Aktarılan Proje";
+          const existing = projects.find(p => p.name.toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR"));
+          imported.name = name;
+          imported.id = existing ? existing.id : (Date.now().toString(36) + Math.random().toString(36).slice(2,7));
+          imported.updatedAt = new Date().toISOString();
+          if (existing) imported.createdAt = existing.createdAt;
+          const idx = projects.findIndex(p => p.id === imported.id);
+          if (idx >= 0) projects[idx] = imported; else projects.push(imported);
+          writeProjects(projects);
+          refreshList(imported.id);
+          nameEl.value = name;
+          showStatus("⬆️ Proje içe aktarıldı. Aç düğmesiyle yükleyebilirsiniz.");
+        } catch (err) { showStatus("İçe aktarma hatası: " + err.message, true); }
+        finally { fileEl.value = ""; }
+      });
+      refreshList();
+    })();
+
+  </script>
+</body>
+</html>
