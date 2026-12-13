@@ -111,9 +111,9 @@
   const state = { scenes: [], objectUrls: new Set(), playing: false, timer: null, audio: null, audioUrl: null, previewIndex: 0, recorder: null, chunks: [], saveTimer: null, db: null };
   const imageFiles = $("imageFiles");
   function openProjectDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("dal-video-studio",1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("projects"))req.result.createObjectStore("projects");};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-  async function saveProject(){try{if(!state.db)state.db=await openProjectDB();const project={scenes:state.scenes.map(s=>({blob:s.file||null,name:s.name,duration:s.duration,caption:s.caption||"",transition:s.transition||"fade"})),music:$("musicFile").files[0]||null,settings:{format:$("formatSelect").value,transition:$("transitionSelect").value,defaultDuration:$("defaultDuration").value,bg:$("bgSelect").value,title:$("titleText").value,musicVolume:$("musicVolume").value}};await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readwrite");tx.objectStore("projects").put(project,"autosave");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});$("saveState").textContent="Taslak cihazına kaydedildi";}catch(e){$("saveState").textContent="Otomatik kayıt kullanılamıyor";}}
+  async function saveProject(){try{if(!state.db)state.db=await openProjectDB();const project={scenes:state.scenes.map(s=>({blob:s.file||null,name:s.name,duration:s.duration,caption:s.caption||"",transition:s.transition||"fade",zoom:s.zoom||100,x:s.x||0,y:s.y||0})),music:$("musicFile").files[0]||null,settings:{format:$("formatSelect").value,transition:$("transitionSelect").value,defaultDuration:$("defaultDuration").value,bg:$("bgSelect").value,title:$("titleText").value,musicVolume:$("musicVolume").value}};await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readwrite");tx.objectStore("projects").put(project,"autosave");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});$("saveState").textContent="Taslak cihazına kaydedildi";}catch(e){$("saveState").textContent="Otomatik kayıt kullanılamıyor";}}
   function queueSave(){$("saveState").textContent="Kaydediliyor…";clearTimeout(state.saveTimer);state.saveTimer=setTimeout(saveProject,500);}
-  async function restoreProject(){try{state.db=await openProjectDB();const project=await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readonly");const req=tx.objectStore("projects").get("autosave");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(!project)return;const p=project.settings||{};if(p.format)$("formatSelect").value=p.format;if(p.transition)$("transitionSelect").value=p.transition;if(p.defaultDuration)$("defaultDuration").value=p.defaultDuration;if(p.bg)$("bgSelect").value=p.bg;if(p.title)$("titleText").value=p.title;if(p.musicVolume)$("musicVolume").value=p.musicVolume;$("musicVolumeLabel").textContent=$("musicVolume").value+"%";$("previewTitle").textContent=$("titleText").value;setFormat();state.scenes=(project.scenes||[]).filter(s=>s.blob).map(s=>{const file=new File([s.blob],s.name||"gorsel",{type:s.blob.type||"image/jpeg"});const url=URL.createObjectURL(file);state.objectUrls.add(url);return {file,url,name:s.name||file.name,duration:Number(s.duration)||4,caption:s.caption||"",transition:s.transition||"fade"};});if(project.music){const dt=new DataTransfer();dt.items.add(new File([project.music],project.music.name||"muzik",{type:project.music.type||"audio/mpeg"}));$("musicFile").files=dt.files;}renderScenes();setStatus("Önceki taslağın cihazından geri yüklendi.");}catch(e){console.warn("Taslak geri yüklenemedi",e);}}
+  async function restoreProject(){try{state.db=await openProjectDB();const project=await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readonly");const req=tx.objectStore("projects").get("autosave");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(!project)return;const p=project.settings||{};if(p.format)$("formatSelect").value=p.format;if(p.transition)$("transitionSelect").value=p.transition;if(p.defaultDuration)$("defaultDuration").value=p.defaultDuration;if(p.bg)$("bgSelect").value=p.bg;if(p.title)$("titleText").value=p.title;if(p.musicVolume)$("musicVolume").value=p.musicVolume;$("musicVolumeLabel").textContent=$("musicVolume").value+"%";$("previewTitle").textContent=$("titleText").value;setFormat();state.scenes=(project.scenes||[]).filter(s=>s.blob).map(s=>{const file=new File([s.blob],s.name||"gorsel",{type:s.blob.type||"image/jpeg"});const url=URL.createObjectURL(file);state.objectUrls.add(url);return {file,url,name:s.name||file.name,duration:Number(s.duration)||4,caption:s.caption||"",transition:s.transition||"fade",zoom:Number(s.zoom)||100,x:Number(s.x)||0,y:Number(s.y)||0};});if(project.music){const dt=new DataTransfer();dt.items.add(new File([project.music],project.music.name||"muzik",{type:project.music.type||"audio/mpeg"}));$("musicFile").files=dt.files;}renderScenes();setStatus("Önceki taslağın cihazından geri yüklendi.");}catch(e){console.warn("Taslak geri yüklenemedi",e);}}
 
   function setStatus(message, error=false) {
     $("status").textContent = message;
@@ -155,7 +155,10 @@
       durationLabel.append(value,range);
       const caption=document.createElement("input");caption.type="text";caption.maxLength=180;caption.placeholder="Videoda görünecek sahne yazısı";caption.value=scene.caption||"";caption.className="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs";caption.addEventListener("input",()=>{scene.caption=caption.value;queueSave();});
       const transitionLabel=document.createElement("label");transitionLabel.className="block text-[11px] text-slate-400";transitionLabel.textContent="Bu sahneye geçiş";const transition=document.createElement("select");transition.className="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-xs";[["fade","Yumuşak geçiş"],["slide","Kaydırma"],["zoom","Yakınlaşma"],["cut","Kesme"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;transition.append(o);});transition.value=scene.transition||$("transitionSelect").value;transition.addEventListener("change",()=>{scene.transition=transition.value;queueSave();});
-      body.append(top,durationLabel,caption,transitionLabel,transition);card.append(img,body);$("sceneList").append(card);
+      const editDetails=document.createElement("details");editDetails.className="rounded-lg border border-slate-700 bg-slate-950/60 p-2";const editSummary=document.createElement("summary");editSummary.className="cursor-pointer text-[11px] font-semibold text-amber-200";editSummary.textContent="Görsel kadrajı ve konumu";editDetails.append(editSummary);
+      const addRange=(labelText,key,min,max,step,suffix)=>{const wrap=document.createElement("label");wrap.className="block mt-2 text-[11px] text-slate-400";const line=document.createElement("div");line.className="flex justify-between gap-2";const name=document.createElement("span");name.textContent=labelText;const val=document.createElement("strong");val.className="text-amber-200";val.textContent=(scene[key]??(key==="zoom"?100:0))+suffix;line.append(name,val);const slider=document.createElement("input");slider.type="range";slider.min=String(min);slider.max=String(max);slider.step=String(step);slider.value=String(scene[key]??(key==="zoom"?100:0));slider.className="w-full mt-1";slider.addEventListener("input",()=>{scene[key]=Number(slider.value);val.textContent=scene[key]+suffix;queueSave();if(state.previewIndex===index)showScene(index);});wrap.append(line,slider);editDetails.append(wrap);};
+      addRange("Yakınlaştırma","zoom",100,200,5,"%");addRange("Yatay konum","x",-50,50,5,"%");addRange("Dikey konum","y",-50,50,5,"%");
+      body.append(top,durationLabel,caption,transitionLabel,transition,editDetails);card.append(img,body);$("sceneList").append(card);
     });
     updateSummary();queueSave();
   }
@@ -203,7 +206,7 @@
     $("previewTitle").textContent=$("titleText").value;
     const tr=$("transitionSelect").value;
     $("previewImage").style.transition=tr==="cut"?"none":"opacity .45s ease, transform .65s ease";
-    $("previewImage").style.opacity="1";$("previewImage").style.transform=tr==="zoom"?"scale(1.08)":"scale(1)";
+    $("previewImage").style.opacity="1";$("previewImage").style.objectFit="cover";$("previewImage").style.transform="translate("+((s.x||0)*-0.5)+"%, "+((s.y||0)*-0.5)+"%) scale("+((s.zoom||100)/100)+")";
   }
   function stopPreview() {
     state.playing=false;if(state.timer)clearTimeout(state.timer);state.timer=null;
@@ -230,16 +233,21 @@
     const scale=Math.max(w/img.width,h/img.height),sw=img.width*scale,sh=img.height*scale;
     ctx.drawImage(img,(w-sw)/2,(h-sh)/2,sw,sh);
   }
+  function drawSceneImage(ctx,img,w,h,scene={}) {
+    const base=Math.max(w/img.width,h/img.height),zoom=(Number(scene.zoom)||100)/100,scale=base*zoom,sw=img.width*scale,sh=img.height*scale;
+    const overflowX=Math.max(0,sw-w),overflowY=Math.max(0,sh-h),x=(w-sw)/2-overflowX*(Number(scene.x)||0)/100,y=(h-sh)/2-overflowY*(Number(scene.y)||0)/100;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.drawImage(img,x,y,sw,sh);ctx.restore();
+  }
   async function loadImage(url) {
     return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Görsel açılamadı"));img.src=url;});
   }
   function drawCaption(ctx,text,w,h){if(!text)return;const maxWidth=w*.84,fontSize=Math.max(24,Math.round(w*.045)),lineHeight=fontSize*1.35;ctx.save();ctx.font="600 "+fontSize+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";const words=text.split(/\s+/),lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);const shown=lines.slice(0,4),boxH=shown.length*lineHeight+fontSize,y=h*.78;ctx.fillStyle="rgba(2,6,23,.72)";ctx.beginPath();ctx.roundRect(w*.06,y-boxH/2,w*.88,boxH,Math.max(10,fontSize*.35));ctx.fill();ctx.fillStyle="#fff";shown.forEach((t,i)=>ctx.fillText(t,w/2,y-(shown.length-1)*lineHeight/2+i*lineHeight,maxWidth));ctx.restore();}
-  function transitionDraw(ctx,oldImg,newImg,w,h,progress,type,bg) {
+  function transitionDraw(ctx,oldImg,newImg,w,h,progress,type,bg,oldScene={},newScene={}) {
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-    if(!oldImg||type==="cut"||progress>=1){drawCover(ctx,newImg,w,h);return;}
-    if(type==="fade"){ctx.globalAlpha=1-progress;drawCover(ctx,oldImg,w,h);ctx.globalAlpha=progress;drawCover(ctx,newImg,w,h);ctx.globalAlpha=1;}
-    else if(type==="slide"){drawCover(ctx,oldImg,w,h);ctx.save();ctx.beginPath();ctx.rect(w*progress,0,w*(1-progress),h);ctx.clip();ctx.translate(w*(1-progress),0);drawCover(ctx,newImg,w,h);ctx.restore();}
-    else {drawCover(ctx,newImg,w,h);const k=1+0.035*Math.sin(progress*Math.PI);ctx.globalAlpha=.25*(1-progress);ctx.drawImage(newImg,(w-w*k)/2,(h-h*k)/2,w*k,h*k);ctx.globalAlpha=1;}
+    if(!oldImg||type==="cut"||progress>=1){drawSceneImage(ctx,newImg,w,h,newScene);return;}
+    if(type==="fade"){ctx.globalAlpha=1-progress;drawSceneImage(ctx,oldImg,w,h,oldScene);ctx.globalAlpha=progress;drawSceneImage(ctx,newImg,w,h,newScene);ctx.globalAlpha=1;}
+    else if(type==="slide"){drawSceneImage(ctx,oldImg,w,h,oldScene);ctx.save();ctx.beginPath();ctx.rect(w*progress,0,w*(1-progress),h);ctx.clip();ctx.translate(w*(1-progress),0);drawSceneImage(ctx,newImg,w,h,newScene);ctx.restore();}
+    else {drawSceneImage(ctx,newImg,w,h,newScene);const k=1+0.035*Math.sin(progress*Math.PI);ctx.globalAlpha=.25*(1-progress);ctx.drawImage(newImg,(w-w*k)/2,(h-h*k)/2,w*k,h*k);ctx.globalAlpha=1;}
   }
   async function renderToCanvas(canvas,recordMode=false) {
     const [w,h]=getCanvasSize();canvas.width=w;canvas.height=h;
@@ -278,8 +286,8 @@
       while(performance.now()-start<duration*1000){
         const t=(performance.now()-start)/1000;
         const sceneTransition=state.scenes[i].transition||trans;
-        if(i>0&&t<transitionSec&&sceneTransition!=="cut")transitionDraw(ctx,prev,frames[i],w,h,t/transitionSec,sceneTransition,bg);
-        else{ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);drawCover(ctx,frames[i],w,h);}
+        if(i>0&&t<transitionSec&&sceneTransition!=="cut")transitionDraw(ctx,prev,frames[i],w,h,t/transitionSec,sceneTransition,bg,state.scenes[i-1],state.scenes[i]);
+        else{ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);drawSceneImage(ctx,frames[i],w,h,state.scenes[i]);}
         paintTitle();drawCaption(ctx,state.scenes[i].caption,w,h);await new Promise(r=>setTimeout(r,33));
       }
     }
