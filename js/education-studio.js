@@ -100,11 +100,10 @@
     if (!store()) return;
     const id = activeId();
     const current = await store().getProject(id);
-    if (!current) return;
     await store().saveProject({
       id,
-      name: clean($("edu-title")?.value) || current.name,
-      data: { ...(current.data || {}), educationMeta: meta }
+      name: clean($("edu-title")?.value) || current?.name || "Yeni Eğitim Projesi",
+      data: { ...(current?.data || {}), educationMeta: meta }
     });
   }
 
