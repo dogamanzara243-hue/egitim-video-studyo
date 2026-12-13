@@ -78,6 +78,7 @@
           <img id="previewImage" alt="Video önizlemesi" class="absolute inset-0 w-full h-full object-contain hidden" />
           <div id="previewPlaceholder" class="text-center text-slate-500 p-6"><div class="text-4xl mb-2">▶</div><div class="text-sm">Önizleme burada görünecek</div></div>
           <div id="previewTitle" class="absolute top-4 inset-x-3 text-center text-white text-lg font-black drop-shadow-lg"></div>
+          <div id="previewCaption" class="absolute bottom-10 inset-x-3 mx-auto max-w-[88%] rounded-xl bg-slate-950/75 px-3 py-2 text-center text-sm font-semibold text-white shadow-lg"></div>
           <div id="previewCounter" class="absolute bottom-3 right-3 rounded-full bg-black/60 px-2 py-1 text-[10px] text-white"></div>
         </div>
       </div>
@@ -200,10 +201,10 @@
   $("musicFile").addEventListener("change",queueSave);
 
   function showScene(index) {
-    const s=state.scenes[index];if(!s)return;
+    const s=state.scenes[index];if(!s)return;state.previewIndex=index;
     $("previewImage").src=s.url;$("previewImage").classList.remove("hidden");$("previewPlaceholder").classList.add("hidden");
     $("previewCounter").textContent=(index+1)+" / "+state.scenes.length;
-    $("previewTitle").textContent=$("titleText").value;
+    $("previewTitle").textContent=$("titleText").value;$("previewCaption").textContent=s.caption||"";
     const tr=$("transitionSelect").value;
     $("previewImage").style.transition=tr==="cut"?"none":"opacity .45s ease, transform .65s ease";
     $("previewImage").style.opacity="1";$("previewImage").style.objectFit="cover";$("previewImage").style.transform="translate("+((s.x||0)*-0.5)+"%, "+((s.y||0)*-0.5)+"%) scale("+((s.zoom||100)/100)+")";
@@ -211,7 +212,7 @@
   function stopPreview() {
     state.playing=false;if(state.timer)clearTimeout(state.timer);state.timer=null;
     if(state.audio){state.audio.pause();state.audio.currentTime=0;}
-    $("previewImage").style.opacity="1";$("previewImage").style.transform="scale(1)";
+    $("previewImage").style.opacity="1";$("previewImage").style.transform="scale(1)";$("previewCaption").textContent="";
   }
   $("stopBtn").addEventListener("click",stopPreview);
   $("previewBtn").addEventListener("click",()=>{
@@ -247,7 +248,7 @@
     if(!oldImg||type==="cut"||progress>=1){drawSceneImage(ctx,newImg,w,h,newScene);return;}
     if(type==="fade"){ctx.globalAlpha=1-progress;drawSceneImage(ctx,oldImg,w,h,oldScene);ctx.globalAlpha=progress;drawSceneImage(ctx,newImg,w,h,newScene);ctx.globalAlpha=1;}
     else if(type==="slide"){drawSceneImage(ctx,oldImg,w,h,oldScene);ctx.save();ctx.beginPath();ctx.rect(w*progress,0,w*(1-progress),h);ctx.clip();ctx.translate(w*(1-progress),0);drawSceneImage(ctx,newImg,w,h,newScene);ctx.restore();}
-    else {drawSceneImage(ctx,newImg,w,h,newScene);const k=1+0.035*Math.sin(progress*Math.PI);ctx.globalAlpha=.25*(1-progress);ctx.drawImage(newImg,(w-w*k)/2,(h-h*k)/2,w*k,h*k);ctx.globalAlpha=1;}
+    else {drawSceneImage(ctx,newImg,w,h,newScene);const k=1+0.035*Math.sin(progress*Math.PI);ctx.globalAlpha=.25*(1-progress);ctx.save();ctx.translate(w/2,h/2);ctx.scale(k,k);drawSceneImage(ctx,newImg,w,h,newScene);ctx.restore();ctx.globalAlpha=1;}
   }
   async function renderToCanvas(canvas,recordMode=false) {
     const [w,h]=getCanvasSize();canvas.width=w;canvas.height=h;
