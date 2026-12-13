@@ -1010,18 +1010,18 @@ demo.launch(share=True, debug=False)</code></pre>
 <script type="module">
 
     import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
-    const apiUrlEl = document.getElementById("voice-apiUrl");
-    const voice-loadVoicesBtn = document.getElementById("voice-loadVoicesBtn");
-    const voice-voiceCountInfo = document.getElementById("voice-voiceCountInfo");
-    const voice-voiceSearch = document.getElementById("voice-voiceSearch");
-    const voice-voiceSelect = document.getElementById("voice-voiceSelect");
-    const voice-rateInput = document.getElementById("voice-rateInput");
-    const voice-rateLabel = document.getElementById("voice-rateLabel");
-    const voice-generateBtn = document.getElementById("voice-generateBtn");
-    const voice-statusMsg = document.getElementById("voice-statusMsg");
-    const voice-resultBox = document.getElementById("voice-resultBox");
-    const voice-resultAudio = document.getElementById("voice-resultAudio");
-    const voice-downloadLink = document.getElementById("voice-downloadLink");
+    const apiUrlEl = document.getElementById("${prefix}apiUrl");
+    const loadVoicesBtn = document.getElementById("${prefix}loadVoicesBtn");
+    const voiceCountInfo = document.getElementById("${prefix}voiceCountInfo");
+    const voiceSearch = document.getElementById("${prefix}voiceSearch");
+    const voiceSelect = document.getElementById("${prefix}voiceSelect");
+    const rateInput = document.getElementById("${prefix}rateInput");
+    const rateLabel = document.getElementById("${prefix}rateLabel");
+    const generateBtn = document.getElementById("${prefix}generateBtn");
+    const statusMsg = document.getElementById("${prefix}statusMsg");
+    const resultBox = document.getElementById("${prefix}resultBox");
+    const resultAudio = document.getElementById("${prefix}resultAudio");
+    const downloadLink = document.getElementById("${prefix}downloadLink");
 
     let allVoices = [
       { id: "tr-TR-AhmetNeural", ad: "tr-TR-AhmetNeural (Erkek - Türkçe Doğal)" },
@@ -1031,83 +1031,83 @@ demo.launch(share=True, debug=False)</code></pre>
     function renderVoices(filterText = "") {
       const q = filterText.trim().toLowerCase();
       const filtered = q ? allVoices.filter(v => v.ad.toLowerCase().includes(q) || v.id.toLowerCase().includes(q)) : allVoices;
-      const currentVal = voice-voiceSelect.value;
-      voice-voiceSelect.innerHTML = "";
+      const currentVal = voiceSelect.value;
+      voiceSelect.innerHTML = "";
       filtered.forEach(v => {
         const opt = document.createElement("option");
         opt.value = v.id;
         opt.textContent = v.ad;
-        voice-voiceSelect.appendChild(opt);
+        voiceSelect.appendChild(opt);
       });
-      if ([...voice-voiceSelect.options].some(o => o.value === currentVal)) voice-voiceSelect.value = currentVal;
+      if ([...voiceSelect.options].some(o => o.value === currentVal)) voiceSelect.value = currentVal;
     }
 
     async function fetchAllVoices() {
       const baseUrl = apiUrlEl.value.trim().replace(/\/+$/, "");
       if (!baseUrl) return;
-      voice-loadVoicesBtn.disabled = true;
-      voice-voiceCountInfo.textContent = "⏳ Tüm ücretsiz sesler sunucudan çekiliyor...";
+      loadVoicesBtn.disabled = true;
+      voiceCountInfo.textContent = "⏳ Tüm ücretsiz sesler sunucudan çekiliyor...";
       try {
         const client = await Client.connect(baseUrl);
         const res = await client.predict("/sesleri_getir", {});
         if (Array.isArray(res.data[0]) && res.data[0].length > 0) {
           allVoices = res.data[0];
-          renderVoices(voice-voiceSearch.value);
-          voice-voiceCountInfo.textContent = `✅ Toplam ${allVoices.length} ücretsiz ses yüklendi!`;
+          renderVoices(voiceSearch.value);
+          voiceCountInfo.textContent = `✅ Toplam ${allVoices.length} ücretsiz ses yüklendi!`;
         }
       } catch (err) {
-        voice-voiceCountInfo.textContent = `⚠️ Ses listesi çekilemedi: ${err.message}`;
+        voiceCountInfo.textContent = `⚠️ Ses listesi çekilemedi: ${err.message}`;
       } finally {
-        voice-loadVoicesBtn.disabled = false;
+        loadVoicesBtn.disabled = false;
       }
     }
 
     apiUrlEl.value = localStorage.getItem("edge_tts_api_url") || "";
     if (apiUrlEl.value) fetchAllVoices();
     apiUrlEl.addEventListener("change", () => { localStorage.setItem("edge_tts_api_url", apiUrlEl.value.trim()); fetchAllVoices(); });
-    voice-loadVoicesBtn.addEventListener("click", fetchAllVoices);
-    voice-voiceSearch.addEventListener("input", () => renderVoices(voice-voiceSearch.value));
-    voice-rateInput.addEventListener("input", () => { const val = Number(voice-rateInput.value); voice-rateLabel.textContent = val >= 0 ? `+${val}%` : `${val}%`; });
+    loadVoicesBtn.addEventListener("click", fetchAllVoices);
+    voiceSearch.addEventListener("input", () => renderVoices(voiceSearch.value));
+    rateInput.addEventListener("input", () => { const val = Number(rateInput.value); rateLabel.textContent = val >= 0 ? `+${val}%` : `${val}%`; });
 
     function showStatus(msg, isError = false) {
-      voice-statusMsg.textContent = msg;
-      voice-statusMsg.className = `text-sm text-center ${isError ? "text-rose-400" : "text-amber-300"}`;
-      voice-statusMsg.classList.remove("hidden");
+      statusMsg.textContent = msg;
+      statusMsg.className = `text-sm text-center ${isError ? "text-rose-400" : "text-amber-300"}`;
+      statusMsg.classList.remove("hidden");
     }
 
-    voice-generateBtn.addEventListener("click", async () => {
+    generateBtn.addEventListener("click", async () => {
       const baseUrl = apiUrlEl.value.trim().replace(/\/+$/, "");
-      const text = document.getElementById("voice-scriptText").value.trim();
-      const voice = voice-voiceSelect.value;
-      const rateVal = Number(voice-rateInput.value);
+      const text = document.getElementById("${prefix}scriptText").value.trim();
+      const voice = voiceSelect.value;
+      const rateVal = Number(rateInput.value);
       const rateStr = rateVal >= 0 ? `+${rateVal}%` : `${rateVal}%`;
       if (!baseUrl) return showStatus("Lütfen Colab Gradio API adresini girin.", true);
       if (!text) return showStatus("Lütfen seslendirilecek metni yazın.", true);
-      voice-resultBox.classList.add("hidden");
-      voice-generateBtn.disabled = true;
+      resultBox.classList.add("hidden");
+      generateBtn.disabled = true;
       showStatus("⏳ Seslendirme hazırlanıyor...");
       try {
         const client = await Client.connect(baseUrl);
         const result = await client.predict("/ses_uret", { metin: text, ses: voice, hiz: rateStr });
         const audioData = result.data[0];
         const audioUrl = audioData.url || audioData;
-        voice-resultAudio.src = audioUrl;
-        voice-downloadLink.href = audioUrl;
-        voice-resultBox.classList.remove("hidden");
-        voice-statusMsg.classList.add("hidden");
+        resultAudio.src = audioUrl;
+        downloadLink.href = audioUrl;
+        resultBox.classList.remove("hidden");
+        statusMsg.classList.add("hidden");
       } catch (err) {
         showStatus(`❌ Hata: ${err.message}`, true);
       } finally {
-        voice-generateBtn.disabled = false;
+        generateBtn.disabled = false;
       }
     });
   
     
-    const sendScriptBtn = document.getElementById("voice-sendScriptToVideoBtn");
+    const sendScriptBtn = document.getElementById("${prefix}sendScriptToVideoBtn");
     if (sendScriptBtn) {
       sendScriptBtn.addEventListener("click", () => {
-        const txt = document.getElementById("voice-scriptText")?.value.trim() || "";
-        const audioUrl = voice-resultAudio.currentSrc || voice-resultAudio.src || "";
+        const txt = document.getElementById("${prefix}scriptText")?.value.trim() || "";
+        const audioUrl = resultAudio.currentSrc || resultAudio.src || "";
         if (!txt) return showStatus("Önce seslendirilecek metni yazın.", true);
         if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
         // Metin ve ses bağlantısı video modülüne aktarılır.
@@ -1115,12 +1115,13 @@ demo.launch(share=True, debug=False)</code></pre>
         localStorage.setItem("pending_video_audio", JSON.stringify({
           url: audioUrl,
           text: txt,
-          voice: voice-voiceSelect.value,
-          rate: voice-rateInput.value,
+          voice: voiceSelect.value,
+          rate: rateInput.value,
           createdAt: new Date().toISOString()
         }));
         sendScriptBtn.disabled = true;
         sendScriptBtn.textContent = "✅ Metin ve MP3 aktarılıyor…";
+        if (typeof window.DAL_IMPORT_AUDIO === "function") window.DAL_IMPORT_AUDIO();
         document.querySelector('.workspace-tab[data-tab="video"]')?.click();
       });
     }
@@ -1131,22 +1132,22 @@ demo.launch(share=True, debug=False)</code></pre>
 
     import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-    const video-scenesContainer = document.getElementById("video-scenesContainer");
-    const video-addSceneBtn = document.getElementById("video-addSceneBtn");
-    const video-sampleBtn = document.getElementById("video-sampleBtn");
-    const video-sceneSummary = document.getElementById("video-sceneSummary");
-    const renderApiUrlEl = document.getElementById("video-renderApiUrl");
-    const voiceCodeEl = document.getElementById("video-voiceCode");
-    const video-previewBtn = document.getElementById("video-previewBtn");
-    const video-stopBtn = document.getElementById("video-stopBtn");
-    const video-exportMp4Btn = document.getElementById("video-exportMp4Btn");
-    const video-statusMsg = document.getElementById("video-statusMsg");
-    const video-mp4ResultBox = document.getElementById("video-mp4ResultBox");
-    const video-resultVideo = document.getElementById("video-resultVideo");
-    const video-downloadMp4Link = document.getElementById("video-downloadMp4Link");
-    const video-stageImg = document.getElementById("video-stageImg");
-    const video-stageCaption = document.getElementById("video-stageCaption");
-    const video-stageInfo = document.getElementById("video-stageInfo");
+    const scenesContainer = document.getElementById("${prefix}scenesContainer");
+    const addSceneBtn = document.getElementById("${prefix}addSceneBtn");
+    const sampleBtn = document.getElementById("${prefix}sampleBtn");
+    const sceneSummary = document.getElementById("${prefix}sceneSummary");
+    const renderApiUrlEl = document.getElementById("${prefix}renderApiUrl");
+    const voiceCodeEl = document.getElementById("${prefix}voiceCode");
+    const previewBtn = document.getElementById("${prefix}previewBtn");
+    const stopBtn = document.getElementById("${prefix}stopBtn");
+    const exportMp4Btn = document.getElementById("${prefix}exportMp4Btn");
+    const statusMsg = document.getElementById("${prefix}statusMsg");
+    const mp4ResultBox = document.getElementById("${prefix}mp4ResultBox");
+    const resultVideo = document.getElementById("${prefix}resultVideo");
+    const downloadMp4Link = document.getElementById("${prefix}downloadMp4Link");
+    const stageImg = document.getElementById("${prefix}stageImg");
+    const stageCaption = document.getElementById("${prefix}stageCaption");
+    const stageInfo = document.getElementById("${prefix}stageInfo");
 
     let isPlaying = false;
     let playTimer = null;
@@ -1155,20 +1156,20 @@ demo.launch(share=True, debug=False)</code></pre>
     renderApiUrlEl.addEventListener("change", () => localStorage.setItem("video_render_api_url", renderApiUrlEl.value.trim()));
 
     function showStatus(msg, isError = false) {
-      video-statusMsg.textContent = msg;
-      video-statusMsg.className = `text-center text-sm ${isError ? "text-rose-400" : "text-amber-300"}`;
-      video-statusMsg.classList.remove("hidden");
+      statusMsg.textContent = msg;
+      statusMsg.className = `text-center text-sm ${isError ? "text-rose-400" : "text-amber-300"}`;
+      statusMsg.classList.remove("hidden");
     }
 
     function refreshSceneNumbers() {
-      const cards = [...video-scenesContainer.querySelectorAll(".scene-card")];
+      const cards = [...scenesContainer.querySelectorAll(".scene-card")];
       let totalSec = 0;
       cards.forEach((card, i) => {
         card.querySelector(".scene-title").textContent = `Sahne #${i + 1}`;
         const d = Math.max(1, Number(card.querySelector(".scene-dur").value) || 4);
         totalSec += d;
       });
-      video-sceneSummary.textContent = `Toplam: ${cards.length} sahne • Tahmini süre: ${totalSec} sn`;
+      sceneSummary.textContent = `Toplam: ${cards.length} sahne • Tahmini süre: ${totalSec} sn`;
       if (typeof refreshSceneTimeline === "function") refreshSceneTimeline();
     }
 
@@ -1203,13 +1204,13 @@ demo.launch(share=True, debug=False)</code></pre>
       });
       card.querySelector(".move-up").addEventListener("click", () => {
         if (card.previousElementSibling) {
-          video-scenesContainer.insertBefore(card, card.previousElementSibling);
+          scenesContainer.insertBefore(card, card.previousElementSibling);
           refreshSceneNumbers();
         }
       });
       card.querySelector(".move-down").addEventListener("click", () => {
         if (card.nextElementSibling) {
-          video-scenesContainer.insertBefore(card.nextElementSibling, card);
+          scenesContainer.insertBefore(card.nextElementSibling, card);
           refreshSceneNumbers();
         }
       });
@@ -1222,7 +1223,7 @@ demo.launch(share=True, debug=False)</code></pre>
         refreshSceneNumbers();
       });
 
-      video-scenesContainer.appendChild(card);
+      scenesContainer.appendChild(card);
       refreshSceneNumbers();
       refreshSceneTimeline();
     }
@@ -1239,18 +1240,18 @@ demo.launch(share=True, debug=False)</code></pre>
     }
 
     // Görsel zaman çizelgesi: sürükle-bırak sahne sırası ve pay tabanlı süre düzenleme.
-    const video-dalTimelineTrack = document.getElementById("video-dalTimelineTrack");
-    const video-dalTimelineDuration = document.getElementById("video-dalTimelineDuration");
-    const video-dalTimelineHint = document.getElementById("video-dalTimelineHint");
+    const dalTimelineTrack = document.getElementById("${prefix}dalTimelineTrack");
+    const dalTimelineDuration = document.getElementById("${prefix}dalTimelineDuration");
+    const dalTimelineHint = document.getElementById("${prefix}dalTimelineHint");
     let dalDraggingScene = null;
 
     function refreshSceneTimeline() {
-      if (!video-dalTimelineTrack || !video-scenesContainer) return;
-      const cards = [...video-scenesContainer.querySelectorAll(".scene-card")];
-      video-dalTimelineTrack.innerHTML = "";
+      if (!dalTimelineTrack || !scenesContainer) return;
+      const cards = [...scenesContainer.querySelectorAll(".scene-card")];
+      dalTimelineTrack.innerHTML = "";
       if (!cards.length) {
-        video-dalTimelineTrack.innerHTML = '<div class="text-xs text-slate-500 py-4">Henüz sahne eklenmedi.</div>';
-        if (video-dalTimelineDuration) video-dalTimelineDuration.textContent = "0 sahne";
+        dalTimelineTrack.innerHTML = '<div class="text-xs text-slate-500 py-4">Henüz sahne eklenmedi.</div>';
+        if (dalTimelineDuration) dalTimelineDuration.textContent = "0 sahne";
         return;
       }
       const weights = cards.map(card => {
@@ -1295,7 +1296,7 @@ demo.launch(share=True, debug=False)</code></pre>
         item.addEventListener("dragend", () => {
           item.classList.remove("opacity-40");
           dalDraggingScene = null;
-          [...video-dalTimelineTrack.children].forEach(child => child.classList.remove("ring-2", "ring-cyan-400"));
+          [...dalTimelineTrack.children].forEach(child => child.classList.remove("ring-2", "ring-cyan-400"));
         });
         item.addEventListener("dragover", event => {
           event.preventDefault();
@@ -1308,8 +1309,8 @@ demo.launch(share=True, debug=False)</code></pre>
           if (!dalDraggingScene || dalDraggingScene === card) return;
           const rect = item.getBoundingClientRect();
           const insertAfter = event.clientX > rect.left + rect.width / 2;
-          if (insertAfter) video-scenesContainer.insertBefore(dalDraggingScene, card.nextElementSibling);
-          else video-scenesContainer.insertBefore(dalDraggingScene, card);
+          if (insertAfter) scenesContainer.insertBefore(dalDraggingScene, card.nextElementSibling);
+          else scenesContainer.insertBefore(dalDraggingScene, card);
           refreshSceneNumbers();
           refreshSceneTimeline();
           saveDraftNow();
@@ -1320,10 +1321,10 @@ demo.launch(share=True, debug=False)</code></pre>
           refreshSceneTimeline();
           saveDraftNow();
         });
-        video-dalTimelineTrack.appendChild(item);
+        dalTimelineTrack.appendChild(item);
       });
-      if (video-dalTimelineDuration) video-dalTimelineDuration.textContent = `${cards.length} sahne • ${totalDuration.toFixed(1)} sn toplam`;
-      if (video-dalTimelineHint) video-dalTimelineHint.textContent = narrationDuration
+      if (dalTimelineDuration) dalTimelineDuration.textContent = `${cards.length} sahne • ${totalDuration.toFixed(1)} sn toplam`;
+      if (dalTimelineHint) dalTimelineHint.textContent = narrationDuration
         ? "Seslendirme süresi yüklendi. Başlangıç/bitiş değerleri, sahne paylarına göre yaklaşık hesaplanır."
         : "Seslendirme süresi henüz yüklenmedi; süreler sahne sürelerinden tahmin edilir. MP3 yüklendiğinde çizelge otomatik güncellenir.";
     }
@@ -1333,10 +1334,10 @@ demo.launch(share=True, debug=False)</code></pre>
       narrationPlayer.addEventListener("durationchange", refreshSceneTimeline);
     }
 
-    video-addSceneBtn.addEventListener("click", () => addScene("", "", 4));
+    addSceneBtn.addEventListener("click", () => addScene("", "", 4));
 
-    video-sampleBtn.addEventListener("click", () => {
-      video-scenesContainer.innerHTML = "";
+    sampleBtn.addEventListener("click", () => {
+      scenesContainer.innerHTML = "";
       addScene(
         "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20illustration%20of%20a%20cozy%20workshop%20at%20night%208k?width=768&height=1344&nologo=true",
         "Büyük hayaller küçük adımlarla başlar.",
@@ -1352,13 +1353,13 @@ demo.launch(share=True, debug=False)</code></pre>
     function stopPlayback() {
       isPlaying = false;
       if (playTimer) clearTimeout(playTimer);
-      video-stageImg.style.transform = "scale(1)";
-      video-stageInfo.textContent = "Durduruldu.";
+      stageImg.style.transform = "scale(1)";
+      stageInfo.textContent = "Durduruldu.";
     }
 
-    video-stopBtn.addEventListener("click", stopPlayback);
+    stopBtn.addEventListener("click", stopPlayback);
 
-    video-previewBtn.addEventListener("click", () => {
+    previewBtn.addEventListener("click", () => {
       stopPlayback();
       const scenes = collectScenes();
       if (!scenes.length) return showStatus("Önce en az bir sahne ekleyin.", true);
@@ -1378,15 +1379,15 @@ demo.launch(share=True, debug=False)</code></pre>
       function runStep() {
         if (!isPlaying || i >= scenes.length) {
           isPlaying = false;
-          video-stageImg.style.transform = "scale(1)";
-          video-stageInfo.textContent = "Önizleme tamamlandı.";
+          stageImg.style.transform = "scale(1)";
+          stageInfo.textContent = "Önizleme tamamlandı.";
           return;
         }
         const s = scenes[i];
-        if (s.img) video-stageImg.src = s.img;
-        video-stageCaption.textContent = s.subtitle || s.cap;
-        video-stageInfo.textContent = `Oynatılıyor: Sahne ${s.num} / ${scenes.length} (${(previewDurations[i] || s.dur).toFixed(1)} sn)`;
-        video-stageImg.style.transform = "scale(1.08)";
+        if (s.img) stageImg.src = s.img;
+        stageCaption.textContent = s.subtitle || s.cap;
+        stageInfo.textContent = `Oynatılıyor: Sahne ${s.num} / ${scenes.length} (${(previewDurations[i] || s.dur).toFixed(1)} sn)`;
+        stageImg.style.transform = "scale(1.08)";
         const ms = (previewDurations[i] || s.dur) * 1000;
         i++;
         playTimer = setTimeout(runStep, ms);
@@ -1394,7 +1395,7 @@ demo.launch(share=True, debug=False)</code></pre>
       runStep();
     });
 
-    video-exportMp4Btn.addEventListener("click", async () => {
+    exportMp4Btn.addEventListener("click", async () => {
       const baseUrl = renderApiUrlEl.value.trim().replace(/\/+$/, "");
       const scenes = collectScenes();
       const voice = voiceCodeEl.value.trim() || "tr-TR-AhmetNeural";
@@ -1402,8 +1403,8 @@ demo.launch(share=True, debug=False)</code></pre>
       if (!baseUrl) return showStatus("MP4 üretmek için Colab MP4 Render API linkini girin.", true);
       if (!scenes.length) return showStatus("En az bir sahne ekleyin.", true);
 
-      video-exportMp4Btn.disabled = true;
-      video-mp4ResultBox.classList.add("hidden");
+      exportMp4Btn.disabled = true;
+      mp4ResultBox.classList.add("hidden");
       showStatus("⏳ Sahneler seslendirilip MP4 videoya dönüştürülüyor...");
 
       try {
@@ -1412,40 +1413,40 @@ demo.launch(share=True, debug=False)</code></pre>
           scenes_json: JSON.stringify(scenes),
           voice: voice,
           rate: "+5%",
-          sub_style: video-subStyleSelect ? video-subStyleSelect.value : "classic",
-          transition: video-transitionSelect ? video-transitionSelect.value : "zoom",
-          music_url: video-musicUrlInput ? video-musicUrlInput.value.trim() : "",
-          narration_url: video-narrationUrlInput ? video-narrationUrlInput.value.trim() : "",
-          music_volume: video-musicVolRange ? Number(video-musicVolRange.value) / 100 : 0.25
+          sub_style: subStyleSelect ? subStyleSelect.value : "classic",
+          transition: transitionSelect ? transitionSelect.value : "zoom",
+          music_url: musicUrlInput ? musicUrlInput.value.trim() : "",
+          narration_url: narrationUrlInput ? narrationUrlInput.value.trim() : "",
+          music_volume: musicVolRange ? Number(musicVolRange.value) / 100 : 0.25
         });
         const vidData = res.data[0];
         const vidUrl = vidData.url || vidData;
-        video-resultVideo.src = vidUrl;
-        video-downloadMp4Link.href = vidUrl;
+        resultVideo.src = vidUrl;
+        downloadMp4Link.href = vidUrl;
         const srtData = res.data[1];
         const srtUrl = srtData && (srtData.url || srtData.path || srtData);
-        const video-downloadSrtLink = document.getElementById("video-downloadSrtLink");
-        if (srtUrl && video-downloadSrtLink) {
-          video-downloadSrtLink.href = srtUrl;
-          video-downloadSrtLink.classList.remove("hidden");
+        const downloadSrtLink = document.getElementById("${prefix}downloadSrtLink");
+        if (srtUrl && downloadSrtLink) {
+          downloadSrtLink.href = srtUrl;
+          downloadSrtLink.classList.remove("hidden");
         }
-        video-mp4ResultBox.classList.remove("hidden");
-        video-statusMsg.classList.add("hidden");
+        mp4ResultBox.classList.remove("hidden");
+        statusMsg.classList.add("hidden");
       } catch (err) {
         showStatus(`❌ MP4 hatası: ${err.message}`, true);
       } finally {
-        video-exportMp4Btn.disabled = false;
+        exportMp4Btn.disabled = false;
       }
     });
 
     addScene("", "İlk sahne altyazısını buraya yazın", 4);
   
     
-    const video-subStyleSelect = document.getElementById("video-subStyleSelect");
-    const video-transitionSelect = document.getElementById("video-transitionSelect");
-    const video-musicFileInput = document.getElementById("video-musicFileInput");
-    const video-musicUrlInput = document.getElementById("video-musicUrlInput");
-    const video-narrationUrlInput = document.getElementById("video-narrationUrlInput");
+    const subStyleSelect = document.getElementById("${prefix}subStyleSelect");
+    const transitionSelect = document.getElementById("${prefix}transitionSelect");
+    const musicFileInput = document.getElementById("${prefix}musicFileInput");
+    const musicUrlInput = document.getElementById("${prefix}musicUrlInput");
+    const narrationUrlInput = document.getElementById("${prefix}narrationUrlInput");
     const bgAudioPlayer = new Audio();
     const narrationPlayer = new Audio();
     narrationPlayer.loop = false;
@@ -1454,38 +1455,38 @@ demo.launch(share=True, debug=False)</code></pre>
     bgAudioPlayer.volume = 0.25;
 
     function applySubStyle() {
-      if (!video-stageCaption) return;
-      const st = video-subStyleSelect ? video-subStyleSelect.value : "classic";
-      video-stageCaption.className = "absolute bottom-6 inset-x-3 text-center text-sm font-extrabold px-3 py-2 rounded-lg backdrop-blur-sm transition-all";
+      if (!stageCaption) return;
+      const st = subStyleSelect ? subStyleSelect.value : "classic";
+      stageCaption.className = "absolute bottom-6 inset-x-3 text-center text-sm font-extrabold px-3 py-2 rounded-lg backdrop-blur-sm transition-all";
       if (st === "neon") {
-        video-stageCaption.classList.add("bg-indigo-950/85", "text-cyan-300", "border", "border-cyan-400/60");
+        stageCaption.classList.add("bg-indigo-950/85", "text-cyan-300", "border", "border-cyan-400/60");
       } else if (st === "cinema") {
-        video-stageCaption.classList.add("bg-black/85", "text-white", "border", "border-slate-500/50");
+        stageCaption.classList.add("bg-black/85", "text-white", "border", "border-slate-500/50");
       } else {
-        video-stageCaption.classList.add("bg-slate-950/85", "text-amber-300", "border", "border-amber-400/50");
+        stageCaption.classList.add("bg-slate-950/85", "text-amber-300", "border", "border-amber-400/50");
       }
     }
 
-    if (video-subStyleSelect) video-subStyleSelect.addEventListener("change", applySubStyle);
+    if (subStyleSelect) subStyleSelect.addEventListener("change", applySubStyle);
     applySubStyle();
 
-    if (video-musicFileInput) {
-      video-musicFileInput.addEventListener("change", () => {
-        const f = video-musicFileInput.files && video-musicFileInput.files[0];
+    if (musicFileInput) {
+      musicFileInput.addEventListener("change", () => {
+        const f = musicFileInput.files && musicFileInput.files[0];
         if (f) {
           bgAudioPlayer.src = URL.createObjectURL(f);
         }
       });
     }
-    if (video-musicUrlInput) {
-      video-musicUrlInput.addEventListener("change", () => {
-        if (video-musicUrlInput.value.trim()) bgAudioPlayer.src = video-musicUrlInput.value.trim();
+    if (musicUrlInput) {
+      musicUrlInput.addEventListener("change", () => {
+        if (musicUrlInput.value.trim()) bgAudioPlayer.src = musicUrlInput.value.trim();
         saveDraftNow();
       });
     }
-    if (video-narrationUrlInput) {
-      video-narrationUrlInput.addEventListener("change", () => {
-        const url = video-narrationUrlInput.value.trim();
+    if (narrationUrlInput) {
+      narrationUrlInput.addEventListener("change", () => {
+        const url = narrationUrlInput.value.trim();
         if (url && /^https?:\/\//i.test(url)) narrationPlayer.src = url;
         saveDraftNow();
       });
@@ -1499,10 +1500,10 @@ demo.launch(share=True, debug=False)</code></pre>
         const item = JSON.parse(raw);
         const url = String(item.url || "").trim();
         if (!/^https?:\/\//i.test(url)) throw new Error("Geçerli MP3 bağlantısı bulunamadı.");
-        video-narrationUrlInput.value = url;
+        narrationUrlInput.value = url;
         narrationPlayer.src = url;
         if (item.voice && voiceCodeEl) voiceCodeEl.value = item.voice;
-        if (item.text && !video-scenesContainer.querySelector(".scene-card")) {
+        if (item.text && !scenesContainer.querySelector(".scene-card")) {
           const lines = item.text.split(/[.!?\\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
           lines.forEach(line => addScene("", line, 4));
         }
@@ -1514,12 +1515,13 @@ demo.launch(share=True, debug=False)</code></pre>
       }
     }
     importPendingStudioAudio();
+    window.DAL_IMPORT_AUDIO = importPendingStudioAudio;
 
-    if (video-previewBtn && video-stageImg) {
-      video-previewBtn.addEventListener("click", () => {
+    if (previewBtn && stageImg) {
+      previewBtn.addEventListener("click", () => {
         applySubStyle();
-        const tr = video-transitionSelect ? video-transitionSelect.value : "zoom";
-        video-stageImg.style.transform = tr === "zoom" ? "scale(1.08)" : tr === "pan" ? "scale(1.08) translateX(-12px)" : "scale(1)";
+        const tr = transitionSelect ? transitionSelect.value : "zoom";
+        stageImg.style.transform = tr === "zoom" ? "scale(1.08)" : tr === "pan" ? "scale(1.08) translateX(-12px)" : "scale(1)";
         if (bgAudioPlayer.src) bgAudioPlayer.play().catch(() => {});
         if (narrationPlayer.src) {
           narrationPlayer.pause();
@@ -1528,33 +1530,33 @@ demo.launch(share=True, debug=False)</code></pre>
         }
       });
     }
-    if (video-stopBtn) {
-      video-stopBtn.addEventListener("click", () => {
+    if (stopBtn) {
+      stopBtn.addEventListener("click", () => {
         bgAudioPlayer.pause();
         bgAudioPlayer.currentTime = 0;
         narrationPlayer.pause();
         narrationPlayer.currentTime = 0;
-        if (video-stageImg) video-stageImg.style.transform = "scale(1)";
+        if (stageImg) stageImg.style.transform = "scale(1)";
       });
     }
 
   
     
-    const video-tplStoryBtn = document.getElementById("video-tplStoryBtn");
-    const video-tplMotivBtn = document.getElementById("video-tplMotivBtn");
-    const video-importBridgeBtn = document.getElementById("video-importBridgeBtn");
-    const video-clearDraftBtn = document.getElementById("video-clearDraftBtn");
-    const video-colabStatusBadge = document.getElementById("video-colabStatusBadge");
+    const tplStoryBtn = document.getElementById("${prefix}tplStoryBtn");
+    const tplMotivBtn = document.getElementById("${prefix}tplMotivBtn");
+    const importBridgeBtn = document.getElementById("${prefix}importBridgeBtn");
+    const clearDraftBtn = document.getElementById("${prefix}clearDraftBtn");
+    const colabStatusBadge = document.getElementById("${prefix}colabStatusBadge");
 
     function updateColabBadge() {
-      if (!video-colabStatusBadge || !renderApiUrlEl) return;
+      if (!colabStatusBadge || !renderApiUrlEl) return;
       const val = renderApiUrlEl.value.trim();
       if (val.startsWith("http")) {
-        video-colabStatusBadge.textContent = "🟢 Colab API Bağlı";
-        video-colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold";
+        colabStatusBadge.textContent = "🟢 Colab API Bağlı";
+        colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold";
       } else {
-        video-colabStatusBadge.textContent = "🟡 Colab Linki Girilmedi";
-        video-colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold";
+        colabStatusBadge.textContent = "🟡 Colab Linki Girilmedi";
+        colabStatusBadge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold";
       }
     }
 
@@ -1564,8 +1566,8 @@ demo.launch(share=True, debug=False)</code></pre>
     }
 
     function saveDraftNow() {
-      if (!video-scenesContainer) return;
-      const items = [...video-scenesContainer.querySelectorAll(".scene-card")].map(c => ({
+      if (!scenesContainer) return;
+      const items = [...scenesContainer.querySelectorAll(".scene-card")].map(c => ({
         img: c.querySelector(".scene-img")?.value.trim() || "",
         cap: c.querySelector(".scene-cap")?.value.trim() || "",
         dur: Number(c.querySelector(".scene-dur")?.value) || 4,
@@ -1575,31 +1577,31 @@ demo.launch(share=True, debug=False)</code></pre>
       localStorage.setItem("video_studyo_draft_v1", JSON.stringify({
         scenes: items,
         voice: voiceCodeEl?.value || "tr-TR-AhmetNeural",
-        style: video-subStyleSelect?.value || "classic",
-        transition: video-transitionSelect?.value || "zoom",
-        musicUrl: video-musicUrlInput?.value || "",
-        narrationUrl: video-narrationUrlInput?.value || ""
+        style: subStyleSelect?.value || "classic",
+        transition: transitionSelect?.value || "zoom",
+        musicUrl: musicUrlInput?.value || "",
+        narrationUrl: narrationUrlInput?.value || ""
       }));
     }
 
     function loadTemplates(list) {
-      if (!video-scenesContainer || typeof addScene !== "function") return;
-      video-scenesContainer.innerHTML = "";
+      if (!scenesContainer || typeof addScene !== "function") return;
+      scenesContainer.innerHTML = "";
       list.forEach(s => addScene(s.img, s.cap, s.dur));
       saveDraftNow();
       if (typeof showStatus === "function") showStatus("✅ Hazır şablon sahneleri yüklendi.");
     }
 
-    if (video-tplStoryBtn) {
-      video-tplStoryBtn.addEventListener("click", () => loadTemplates([
+    if (tplStoryBtn) {
+      tplStoryBtn.addEventListener("click", () => loadTemplates([
         { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20mysterious%20key%20on%20wooden%20table%20night%208k?width=768&height=1344&nologo=true", cap: "Eski sandığın içinden parlayan bir anahtar çıktı.", dur: 4 },
         { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20ancient%20door%20glowing%20light%208k?width=768&height=1344&nologo=true", cap: "Kapı açıldığında kimsenin bilmediği bir yol göründü.", dur: 4 },
         { img: "https://image.pollinations.ai/prompt/warm%202d%20comic%20book%20hero%20stepping%20into%20sunrise%208k?width=768&height=1344&nologo=true", cap: "Cesaret edenler yeni bir dünyanın kapısını aralar.", dur: 4 }
       ]));
     }
 
-    if (video-tplMotivBtn) {
-      video-tplMotivBtn.addEventListener("click", () => loadTemplates([
+    if (tplMotivBtn) {
+      tplMotivBtn.addEventListener("click", () => loadTemplates([
         { img: "https://image.pollinations.ai/prompt/cinematic%20athlete%20training%20at%20dawn%208k?width=768&height=1344&nologo=true", cap: "Kimse görmezken attığın adımlar geleceğini kurar.", dur: 4 },
         { img: "https://image.pollinations.ai/prompt/stoic%20marble%20sculpture%20golden%20light%208k?width=768&height=1344&nologo=true", cap: "Disiplin, geçici heveslerden çok daha güçlüdür.", dur: 4 },
         { img: "https://image.pollinations.ai/prompt/cinematic%20city%20lights%20at%20night%20success%208k?width=768&height=1344&nologo=true", cap: "Bugün vazgeçmezsen yarın teşekkür edeceksin.", dur: 4 }
@@ -1607,7 +1609,7 @@ demo.launch(share=True, debug=False)</code></pre>
     }
 
     function consumeBridgeData(manual = false) {
-      if (!video-scenesContainer || typeof addScene !== "function") return;
+      if (!scenesContainer || typeof addScene !== "function") return;
       let imported = false;
       const singleRaw = localStorage.getItem("pending_video_scene");
       if (singleRaw) {
@@ -1637,7 +1639,8 @@ demo.launch(share=True, debug=False)</code></pre>
       }
     }
 
-    if (video-importBridgeBtn) video-importBridgeBtn.addEventListener("click", () => consumeBridgeData(true));
+    if (importBridgeBtn) importBridgeBtn.addEventListener("click", () => consumeBridgeData(true));
+    window.DAL_IMPORT_SCENES = consumeBridgeData;
     // Ana DAL portalından gelen görsel/sahne aktarımını sekme açıkken de yakala.
     window.addEventListener("storage", (event) => {
       if (event.key === "pending_video_scenes_batch" || event.key === "pending_video_scene") {
@@ -1645,11 +1648,11 @@ demo.launch(share=True, debug=False)</code></pre>
       }
     });
 
-    if (video-clearDraftBtn) {
-      video-clearDraftBtn.addEventListener("click", () => {
+    if (clearDraftBtn) {
+      clearDraftBtn.addEventListener("click", () => {
         localStorage.removeItem("video_studyo_draft_v1");
-        if (video-scenesContainer && typeof addScene === "function") {
-          video-scenesContainer.innerHTML = "";
+        if (scenesContainer && typeof addScene === "function") {
+          scenesContainer.innerHTML = "";
           addScene("", "İlk sahne altyazısını buraya yazın", 4);
         }
         if (typeof showStatus === "function") showStatus("🗑️ Taslak sıfırlandı.");
@@ -1658,86 +1661,86 @@ demo.launch(share=True, debug=False)</code></pre>
 
     // Açılışta taslak veya köprü verisi yükle
     const savedDraftRaw = localStorage.getItem("video_studyo_draft_v1");
-    if (savedDraftRaw && video-scenesContainer && typeof addScene === "function") {
+    if (savedDraftRaw && scenesContainer && typeof addScene === "function") {
       try {
         const d = JSON.parse(savedDraftRaw);
         if (Array.isArray(d.scenes) && d.scenes.length) {
-          video-scenesContainer.innerHTML = "";
+          scenesContainer.innerHTML = "";
           d.scenes.forEach(s => addScene(s.img || "", s.cap || "", s.dur || 4, s.timingWeight || "", s.subtitle || ""));
         }
         if (d.voice && voiceCodeEl) voiceCodeEl.value = d.voice;
-        if (d.style && video-subStyleSelect) { video-subStyleSelect.value = d.style; if (typeof applySubStyle === "function") applySubStyle(); }
-        if (d.transition && video-transitionSelect) video-transitionSelect.value = d.transition;
-        if (d.musicUrl && video-musicUrlInput) { video-musicUrlInput.value = d.musicUrl; if (typeof bgAudioPlayer !== "undefined") bgAudioPlayer.src = d.musicUrl; }
-        if (d.narrationUrl && video-narrationUrlInput) { video-narrationUrlInput.value = d.narrationUrl; narrationPlayer.src = d.narrationUrl; }
+        if (d.style && subStyleSelect) { subStyleSelect.value = d.style; if (typeof applySubStyle === "function") applySubStyle(); }
+        if (d.transition && transitionSelect) transitionSelect.value = d.transition;
+        if (d.musicUrl && musicUrlInput) { musicUrlInput.value = d.musicUrl; if (typeof bgAudioPlayer !== "undefined") bgAudioPlayer.src = d.musicUrl; }
+        if (d.narrationUrl && narrationUrlInput) { narrationUrlInput.value = d.narrationUrl; narrationPlayer.src = d.narrationUrl; }
       } catch (e) {}
     }
 
     consumeBridgeData(false);
     refreshSceneTimeline();
-    if (video-scenesContainer) {
-      video-scenesContainer.addEventListener("input", () => { saveDraftNow(); refreshSceneTimeline(); });
-      video-scenesContainer.addEventListener("click", () => setTimeout(() => { saveDraftNow(); refreshSceneTimeline(); }, 50));
+    if (scenesContainer) {
+      scenesContainer.addEventListener("input", () => { saveDraftNow(); refreshSceneTimeline(); });
+      scenesContainer.addEventListener("click", () => setTimeout(() => { saveDraftNow(); refreshSceneTimeline(); }, 50));
     }
 
   
     
-    const video-videoFormatSelect = document.getElementById("video-videoFormatSelect");
-    const video-captionPosSelect = document.getElementById("video-captionPosSelect");
-    const video-captionSizeSelect = document.getElementById("video-captionSizeSelect");
-    const video-musicVolRange = document.getElementById("video-musicVolRange");
-    const video-musicVolLabel = document.getElementById("video-musicVolLabel");
-    const video-hookSelect = document.getElementById("video-hookSelect");
-    const video-applyHookBtn = document.getElementById("video-applyHookBtn");
-    const video-sfxUrlInput = document.getElementById("video-sfxUrlInput");
+    const videoFormatSelect = document.getElementById("${prefix}videoFormatSelect");
+    const captionPosSelect = document.getElementById("${prefix}captionPosSelect");
+    const captionSizeSelect = document.getElementById("${prefix}captionSizeSelect");
+    const musicVolRange = document.getElementById("${prefix}musicVolRange");
+    const musicVolLabel = document.getElementById("${prefix}musicVolLabel");
+    const hookSelect = document.getElementById("${prefix}hookSelect");
+    const applyHookBtn = document.getElementById("${prefix}applyHookBtn");
+    const sfxUrlInput = document.getElementById("${prefix}sfxUrlInput");
     const sfxPlayer = new Audio();
 
     function applyFormatAndCaptionStyle() {
-      const previewBox = video-stageImg ? video-stageImg.parentElement : null;
-      if (previewBox && video-videoFormatSelect) {
+      const previewBox = stageImg ? stageImg.parentElement : null;
+      if (previewBox && videoFormatSelect) {
         previewBox.classList.remove("w-64", "w-80", "aspect-[9/16]", "aspect-video", "aspect-square");
-        if (video-videoFormatSelect.value === "16:9") {
+        if (videoFormatSelect.value === "16:9") {
           previewBox.classList.add("w-80", "aspect-video");
-        } else if (video-videoFormatSelect.value === "1:1") {
+        } else if (videoFormatSelect.value === "1:1") {
           previewBox.classList.add("w-64", "aspect-square");
         } else {
           previewBox.classList.add("w-64", "aspect-[9/16]");
         }
       }
 
-      if (video-stageCaption) {
-        video-stageCaption.classList.remove("bottom-6", "top-1/2", "-translate-y-1/2", "text-sm", "text-base");
-        if (video-captionPosSelect && video-captionPosSelect.value === "center") {
-          video-stageCaption.classList.add("top-1/2", "-translate-y-1/2");
+      if (stageCaption) {
+        stageCaption.classList.remove("bottom-6", "top-1/2", "-translate-y-1/2", "text-sm", "text-base");
+        if (captionPosSelect && captionPosSelect.value === "center") {
+          stageCaption.classList.add("top-1/2", "-translate-y-1/2");
         } else {
-          video-stageCaption.classList.add("bottom-6");
+          stageCaption.classList.add("bottom-6");
         }
-        if (video-captionSizeSelect && video-captionSizeSelect.value === "large") {
-          video-stageCaption.classList.add("text-base");
+        if (captionSizeSelect && captionSizeSelect.value === "large") {
+          stageCaption.classList.add("text-base");
         } else {
-          video-stageCaption.classList.add("text-sm");
+          stageCaption.classList.add("text-sm");
         }
       }
     }
 
-    if (video-videoFormatSelect) video-videoFormatSelect.addEventListener("change", applyFormatAndCaptionStyle);
-    if (video-captionPosSelect) video-captionPosSelect.addEventListener("change", applyFormatAndCaptionStyle);
-    if (video-captionSizeSelect) video-captionSizeSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    if (videoFormatSelect) videoFormatSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    if (captionPosSelect) captionPosSelect.addEventListener("change", applyFormatAndCaptionStyle);
+    if (captionSizeSelect) captionSizeSelect.addEventListener("change", applyFormatAndCaptionStyle);
     applyFormatAndCaptionStyle();
 
-    if (video-musicVolRange) {
-      video-musicVolRange.addEventListener("input", () => {
-        const v = Number(video-musicVolRange.value);
-        if (video-musicVolLabel) video-musicVolLabel.textContent = `${v}%`;
+    if (musicVolRange) {
+      musicVolRange.addEventListener("input", () => {
+        const v = Number(musicVolRange.value);
+        if (musicVolLabel) musicVolLabel.textContent = `${v}%`;
         if (typeof bgAudioPlayer !== "undefined") bgAudioPlayer.volume = Math.min(1, Math.max(0.05, v / 100));
       });
     }
 
-    if (video-applyHookBtn && video-hookSelect && typeof addScene === "function") {
-      video-applyHookBtn.addEventListener("click", () => {
-        const hookText = video-hookSelect.value;
-        if (video-scenesContainer && video-scenesContainer.firstElementChild) {
-          const firstCap = video-scenesContainer.firstElementChild.querySelector(".scene-cap");
+    if (applyHookBtn && hookSelect && typeof addScene === "function") {
+      applyHookBtn.addEventListener("click", () => {
+        const hookText = hookSelect.value;
+        if (scenesContainer && scenesContainer.firstElementChild) {
+          const firstCap = scenesContainer.firstElementChild.querySelector(".scene-cap");
           if (firstCap) {
             firstCap.value = hookText;
             firstCap.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1748,10 +1751,10 @@ demo.launch(share=True, debug=False)</code></pre>
       });
     }
 
-    if (video-previewBtn && video-sfxUrlInput) {
-      video-previewBtn.addEventListener("click", () => {
+    if (previewBtn && sfxUrlInput) {
+      previewBtn.addEventListener("click", () => {
         applyFormatAndCaptionStyle();
-        const sfx = video-sfxUrlInput.value.trim();
+        const sfx = sfxUrlInput.value.trim();
         if (sfx) {
           sfxPlayer.src = sfx;
           sfxPlayer.play().catch(() => {});
@@ -1761,29 +1764,29 @@ demo.launch(share=True, debug=False)</code></pre>
 
   
     
-    const video-tplThinkerBtn = document.getElementById("video-tplThinkerBtn");
-    const video-tplNightMotivBtn = document.getElementById("video-tplNightMotivBtn");
+    const tplThinkerBtn = document.getElementById("${prefix}tplThinkerBtn");
+    const tplNightMotivBtn = document.getElementById("${prefix}tplNightMotivBtn");
 
     function applySpecialReelsTemplate(scenesList, styleVal = "classic", transVal = "zoom") {
       if (typeof loadTemplates === "function") {
         loadTemplates(scenesList);
-      } else if (video-scenesContainer && typeof addScene === "function") {
-        video-scenesContainer.innerHTML = "";
+      } else if (scenesContainer && typeof addScene === "function") {
+        scenesContainer.innerHTML = "";
         scenesList.forEach(s => addScene(s.img, s.cap, s.dur));
       }
-      if (typeof video-subStyleSelect !== "undefined" && video-subStyleSelect) {
-        video-subStyleSelect.value = styleVal;
+      if (typeof subStyleSelect !== "undefined" && subStyleSelect) {
+        subStyleSelect.value = styleVal;
         if (typeof applySubStyle === "function") applySubStyle();
       }
-      if (typeof video-transitionSelect !== "undefined" && video-transitionSelect) {
-        video-transitionSelect.value = transVal;
+      if (typeof transitionSelect !== "undefined" && transitionSelect) {
+        transitionSelect.value = transVal;
       }
       if (typeof saveDraftNow === "function") saveDraftNow();
       if (typeof showStatus === "function") showStatus("✅ Reels şablonu yüklendi! İsterseniz müzik linki ekleyip Önizle veya MP4 Üret diyebilirsiniz.");
     }
 
-    if (video-tplThinkerBtn) {
-      video-tplThinkerBtn.addEventListener("click", () => {
+    if (tplThinkerBtn) {
+      tplThinkerBtn.addEventListener("click", () => {
         applySpecialReelsTemplate([
           {
             img: "https://image.pollinations.ai/prompt/stoic%20marble%20philosopher%20bust%20dramatic%20golden%20rim%20light%20dark%20background%208k?width=768&height=1344&nologo=true",
@@ -1799,8 +1802,8 @@ demo.launch(share=True, debug=False)</code></pre>
       });
     }
 
-    if (video-tplNightMotivBtn) {
-      video-tplNightMotivBtn.addEventListener("click", () => {
+    if (tplNightMotivBtn) {
+      tplNightMotivBtn.addEventListener("click", () => {
         applySpecialReelsTemplate([
           {
             img: "https://image.pollinations.ai/prompt/lone%20person%20looking%20at%20rainy%20city%20lights%20at%20night%20cinematic%20moody%208k?width=768&height=1344&nologo=true",
@@ -1819,7 +1822,7 @@ demo.launch(share=True, debug=False)</code></pre>
   
     
     (function() {
-      const dlLink = document.getElementById("video-downloadMp4Link");
+      const dlLink = document.getElementById("${prefix}downloadMp4Link");
       if (!dlLink) return;
 
       const freshLink = dlLink.cloneNode(true);
@@ -1860,14 +1863,14 @@ demo.launch(share=True, debug=False)</code></pre>
     // DAL proje kayıt sistemi: mevcut video taslağını koruyarak ayrı proje arşivi oluşturur.
     (function initDalProjectManager() {
       const STORAGE_KEY = "dal_video_projects_v1";
-      const nameEl = document.getElementById("video-dalProjectName");
-      const selectEl = document.getElementById("video-dalProjectSelect");
-      const fileEl = document.getElementById("video-dalProjectFileInput");
-      const saveBtn = document.getElementById("video-dalSaveProjectBtn");
-      const loadBtn = document.getElementById("video-dalLoadProjectBtn");
-      const deleteBtn = document.getElementById("video-dalDeleteProjectBtn");
-      const exportBtn = document.getElementById("video-dalExportProjectBtn");
-      const importBtn = document.getElementById("video-dalImportProjectBtn");
+      const nameEl = document.getElementById("${prefix}dalProjectName");
+      const selectEl = document.getElementById("${prefix}dalProjectSelect");
+      const fileEl = document.getElementById("${prefix}dalProjectFileInput");
+      const saveBtn = document.getElementById("${prefix}dalSaveProjectBtn");
+      const loadBtn = document.getElementById("${prefix}dalLoadProjectBtn");
+      const deleteBtn = document.getElementById("${prefix}dalDeleteProjectBtn");
+      const exportBtn = document.getElementById("${prefix}dalExportProjectBtn");
+      const importBtn = document.getElementById("${prefix}dalImportProjectBtn");
       if (!nameEl || !selectEl || !saveBtn) return;
 
       function readProjects() {
@@ -1880,7 +1883,7 @@ demo.launch(share=True, debug=False)</code></pre>
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       }
       function collectProject(name) {
-        const scenes = [...video-scenesContainer.querySelectorAll(".scene-card")].map(card => ({
+        const scenes = [...scenesContainer.querySelectorAll(".scene-card")].map(card => ({
           img: card.querySelector(".scene-img")?.value.trim() || "",
           cap: card.querySelector(".scene-cap")?.value.trim() || "",
           dur: Number(card.querySelector(".scene-dur")?.value) || 4,
@@ -1893,18 +1896,18 @@ demo.launch(share=True, debug=False)</code></pre>
           updatedAt: new Date().toISOString(),
           data: {
             scenes,
-            video-renderApiUrl: renderApiUrlEl?.value || "",
+            renderApiUrl: renderApiUrlEl?.value || "",
             voice: voiceCodeEl?.value || "tr-TR-AhmetNeural",
-            style: video-subStyleSelect?.value || "classic",
-            transition: video-transitionSelect?.value || "zoom",
-            musicUrl: video-musicUrlInput?.value || "",
-            narrationUrl: video-narrationUrlInput?.value || "",
-            videoFormat: video-videoFormatSelect?.value || "9:16",
-            captionPosition: video-captionPosSelect?.value || "bottom",
-            captionSize: video-captionSizeSelect?.value || "normal",
-            musicVolume: video-musicVolRange?.value || "25",
-            hook: video-hookSelect?.value || "",
-            sfxUrl: video-sfxUrlInput?.value || ""
+            style: subStyleSelect?.value || "classic",
+            transition: transitionSelect?.value || "zoom",
+            musicUrl: musicUrlInput?.value || "",
+            narrationUrl: narrationUrlInput?.value || "",
+            videoFormat: videoFormatSelect?.value || "9:16",
+            captionPosition: captionPosSelect?.value || "bottom",
+            captionSize: captionSizeSelect?.value || "normal",
+            musicVolume: musicVolRange?.value || "25",
+            hook: hookSelect?.value || "",
+            sfxUrl: sfxUrlInput?.value || ""
           }
         };
       }
@@ -1925,20 +1928,20 @@ demo.launch(share=True, debug=False)</code></pre>
       function applyProject(project) {
         const d = project && project.data;
         if (!d || !Array.isArray(d.scenes)) throw new Error("Proje dosyası geçerli değil veya sahneler bulunamadı.");
-        video-scenesContainer.innerHTML = "";
+        scenesContainer.innerHTML = "";
         d.scenes.forEach(scene => addScene(scene.img || "", scene.cap || "", scene.dur || 4, scene.timingWeight || "", scene.subtitle || ""));
-        if (renderApiUrlEl) renderApiUrlEl.value = d.video-renderApiUrl || "";
+        if (renderApiUrlEl) renderApiUrlEl.value = d.renderApiUrl || "";
         if (voiceCodeEl) voiceCodeEl.value = d.voice || "tr-TR-AhmetNeural";
-        if (video-subStyleSelect) video-subStyleSelect.value = d.style || "classic";
-        if (video-transitionSelect) video-transitionSelect.value = d.transition || "zoom";
-        if (video-musicUrlInput) video-musicUrlInput.value = d.musicUrl || "";
-        if (video-narrationUrlInput) video-narrationUrlInput.value = d.narrationUrl || "";
-        if (video-videoFormatSelect) video-videoFormatSelect.value = d.videoFormat || "9:16";
-        if (video-captionPosSelect) video-captionPosSelect.value = d.captionPosition || "bottom";
-        if (video-captionSizeSelect) video-captionSizeSelect.value = d.captionSize || "normal";
-        if (video-musicVolRange) video-musicVolRange.value = d.musicVolume || "25";
-        if (video-hookSelect && d.hook) video-hookSelect.value = d.hook;
-        if (video-sfxUrlInput) video-sfxUrlInput.value = d.sfxUrl || "";
+        if (subStyleSelect) subStyleSelect.value = d.style || "classic";
+        if (transitionSelect) transitionSelect.value = d.transition || "zoom";
+        if (musicUrlInput) musicUrlInput.value = d.musicUrl || "";
+        if (narrationUrlInput) narrationUrlInput.value = d.narrationUrl || "";
+        if (videoFormatSelect) videoFormatSelect.value = d.videoFormat || "9:16";
+        if (captionPosSelect) captionPosSelect.value = d.captionPosition || "bottom";
+        if (captionSizeSelect) captionSizeSelect.value = d.captionSize || "normal";
+        if (musicVolRange) musicVolRange.value = d.musicVolume || "25";
+        if (hookSelect && d.hook) hookSelect.value = d.hook;
+        if (sfxUrlInput) sfxUrlInput.value = d.sfxUrl || "";
         if (typeof bgAudioPlayer !== "undefined") {
           bgAudioPlayer.pause();
           bgAudioPlayer.src = d.musicUrl || "";
@@ -1949,7 +1952,7 @@ demo.launch(share=True, debug=False)</code></pre>
           narrationPlayer.src = d.narrationUrl || "";
           narrationPlayer.volume = 1;
         }
-        if (video-musicVolLabel) video-musicVolLabel.textContent = (d.musicVolume || "25") + "%";
+        if (musicVolLabel) musicVolLabel.textContent = (d.musicVolume || "25") + "%";
         if (typeof applySubStyle === "function") applySubStyle();
         if (typeof applyFormatAndCaptionStyle === "function") applyFormatAndCaptionStyle();
         if (typeof updateColabBadge === "function") updateColabBadge();
