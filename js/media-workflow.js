@@ -191,14 +191,19 @@
 
   function persistVoiceSettings() {
     const ids = ["voice-voiceSelect","voice-rateInput","dal-voice-pitch","dal-voice-volume","dal-voice-preset"];
-    ids.forEach(id => $(id)?.addEventListener("change", async () => {
-      if (!store()) return;
-      try {
-        const projectId=activeId(), p=await store().getProject(projectId);
-        const settings={voice:$("voice-voiceSelect")?.value||"",rate:$("voice-rateInput")?.value||"5",pitch:$("dal-voice-pitch")?.value||"0",volume:$("dal-voice-volume")?.value||"0",preset:$("dal-voice-preset")?.value||"natural",updatedAt:new Date().toISOString()};
-        await store().saveProject({id:projectId,name:p?.name||$("edu-title")?.value||"Yeni Eğitim Projesi",data:{...(p?.data||{}),voiceStudio:{...(p?.data?.voiceStudio||{}),...settings}}});
-      } catch (_) {}
-    }));
+    ids.forEach(id => {
+      const el=$(id);
+      if (!el || el.dataset.dalVoicePersistBound) return;
+      el.dataset.dalVoicePersistBound="1";
+      el.addEventListener("change", async () => {
+        if (!store()) return;
+        try {
+          const projectId=activeId(), p=await store().getProject(projectId);
+          const settings={voice:$("voice-voiceSelect")?.value||"",rate:$("voice-rateInput")?.value||"5",pitch:$("dal-voice-pitch")?.value||"0",volume:$("dal-voice-volume")?.value||"0",preset:$("dal-voice-preset")?.value||"natural",updatedAt:new Date().toISOString()};
+          await store().saveProject({id:projectId,name:p?.name||$("edu-title")?.value||"Yeni Eğitim Projesi",data:{...(p?.data||{}),voiceStudio:{...(p?.data?.voiceStudio||{}),...settings}}});
+        } catch (_) {}
+      });
+    });
   }
 
   function init() {
