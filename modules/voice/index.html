@@ -344,9 +344,8 @@ demo.launch(share=True)</code></pre>
         const audioUrl = resultAudio.currentSrc || resultAudio.src || "";
         if (!txt) return showStatus("Önce seslendirilecek metni yazın.", true);
         if (!audioUrl || !/^https?:\/\//i.test(audioUrl)) return showStatus("Önce seslendirmeyi oluşturun; aktarılabilir MP3 bağlantısı bulunamadı.", true);
-        const lines = txt.split(/[.!?\\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
-        const scenes = lines.map(line => ({ img: "", cap: line, dur: 4 }));
-        localStorage.setItem("pending_video_scenes_batch", JSON.stringify(scenes));
+        // Metin ve ses bağlantısı video modülüne aktarılır.
+        // Görsel sahneler ana portalda zaten seçildiyse boş sahnelerle üzerine yazılmaz.
         localStorage.setItem("pending_video_audio", JSON.stringify({
           url: audioUrl,
           text: txt,
