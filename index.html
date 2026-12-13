@@ -344,7 +344,8 @@ $("applySceneCaptions").addEventListener("click",()=>{
  state.media.forEach(m=>{const scene=state.storyboard[m.sceneIndex];if(scene){m.caption=scene.heading;changed++}});
  refreshMedia();status("mappingStatus",changed+" medya dosyasının ekran açıklaması bağlı sahne başlığıyla güncellendi.","ok");
 });
-\nfunction refreshDuration(){$("durationInfo").textContent=state.media.length+" sahne · "+formatTime(state.media.reduce((a,m)=>a+m.duration,0));refreshTimeline();}
+
+function refreshDuration(){$("durationInfo").textContent=state.media.length+" sahne · "+formatTime(state.media.reduce((a,m)=>a+m.duration,0));refreshTimeline();}
 function refreshTimeline(){
  const root=$("timeline");if(!root)return;root.replaceChildren();const total=state.media.reduce((a,m)=>a+m.duration,0)||1;
  state.media.forEach((m,i)=>{const clip=document.createElement("div");clip.className="timeline-clip";clip.draggable=true;clip.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="move"});clip.addEventListener("dragover",e=>{e.preventDefault();clip.style.outline="2px solid var(--gold)"});clip.addEventListener("dragleave",()=>clip.style.outline="");clip.addEventListener("drop",e=>{e.preventDefault();clip.style.outline="";const from=Number(e.dataTransfer.getData("text/plain"));if(!Number.isInteger(from)||from===i||!state.media[from])return;const moved=state.media.splice(from,1)[0];state.media.splice(i,0,moved);refreshMedia()});clip.style.width=Math.max(110,Math.min(220,110+(m.duration/total)*110))+"px";const title=document.createElement("strong");title.textContent=(i+1)+". "+(m.file?.name||"Medya");const meta=document.createElement("span");meta.textContent=m.duration+" sn · "+(m.type.startsWith("video/")?"Video":"Görsel");const track=document.createElement("div");track.className="timeline-track";const fill=document.createElement("i");fill.style.width=(m.duration/total*100)+"%";track.append(fill);clip.append(title,meta,track);clip.addEventListener("click",()=>{const cards=$("mediaList").children;if(cards[i])cards[i].scrollIntoView({behavior:"smooth",block:"center"})});root.append(clip)});
@@ -411,7 +412,8 @@ $("generateSceneAudio").addEventListener("click",async()=>{
  }catch(e){status("audioStatus","Sahne seslendirme hatası: "+e.message,"err")}
  finally{b.disabled=false;b.textContent="▤ Sahne sahne seslendir"}
 });
-\n$("generateSpeech").addEventListener("click",async()=>{
+
+$("generateSpeech").addEventListener("click",async()=>{
  const text=$("narrationText").value.trim();if(!text){status("audioStatus","Önce seslendirilecek metni yaz.","err");return}
  const b=$("generateSpeech");b.disabled=true;b.textContent="Ses oluşturuluyor…";
  try{status("audioStatus","MP3 seslendirme hazırlanıyor…");const client=await gradioClient();const result=await client.predict("/ses_uret",{metin:text,ses:$("voiceSelect").value,hiz:(Number($("voiceRate").value)>=0?"+":"")+Number($("voiceRate").value)+"%",pitch:(Number($("voicePitch").value)>=0?"+":"")+Number($("voicePitch").value)+"Hz",volume:(Number($("voiceVolume").value)>=0?"+":"")+Number($("voiceVolume").value)+"%"});
