@@ -174,9 +174,11 @@
     frame.classList.remove("aspect-[9/16]","aspect-video","aspect-square");
     frame.classList.add(f==="16:9"?"aspect-video":f==="1:1"?"aspect-square":"aspect-[9/16]");
   }
-  $("formatSelect").addEventListener("change",setFormat);setFormat();
-  $("titleText").addEventListener("input",()=>$("previewTitle").textContent=$("titleText").value);
-  $("musicVolume").addEventListener("input",()=>$("musicVolumeLabel").textContent=$("musicVolume").value+"%");
+  $("formatSelect").addEventListener("change",()=>{setFormat();queueSave();});setFormat();
+  ["transitionSelect","defaultDuration","bgSelect"].forEach(id=>$(id).addEventListener("change",queueSave));
+  $("titleText").addEventListener("input",()=>{$("previewTitle").textContent=$("titleText").value;queueSave();});
+  $("musicVolume").addEventListener("input",()=>{$("musicVolumeLabel").textContent=$("musicVolume").value+"%";queueSave();});
+  $("musicFile").addEventListener("change",queueSave);
 
   function showScene(index) {
     const s=state.scenes[index];if(!s)return;
