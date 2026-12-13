@@ -48,3 +48,13 @@ Veritabanı: `dal-education-studio`, sürüm 1.
 - PowerPoint dışa aktarma, PptxGenJS kütüphanesini CDN üzerinden dinamik yükler; internet bağlantısı gerekir.
 - Sınav soruları, seçenekleri, doğru cevapları ve zorluk düzeyleri `data.exam.questions` altında saklanır.
 - Üretilen çıktıların içerikleri kullanıcı tarafından kontrol edilip düzenlenmelidir.
+
+
+## Aşama 4 — Ses ve video üretim akışı
+- `js/media-workflow.js` eğitim metnini düzenlenebilir video sahnelerine böler; sahne yoğunluğu, hedef süre ve mevcut sahneleri değiştirme/sonuna ekleme seçilebilir.
+- Ses stüdyosunda ses listesi filtreleri (Türkçe, kadın, erkek), anlatım karakteri, konuşma hızı, ton/perde ve ses seviyesi ayarları sunulur.
+- Güncellenen Colab Edge-TTS örnek kodu hız, perde ve ses seviyesi değerlerini `/ses_uret` uç noktasına alır. Kod değiştiği için mevcut Colab oturumu eskiyse yeni kodla yeniden başlatılmalıdır.
+- Üretilen MP3, CORS/erişim izinleri elverdiğinde ortak IndexedDB varlık deposuna kaydedilir; dosya erişimi engellenirse indirme bağlantısı kullanılabilir.
+- Ses ayarları ve MP3 varlık bilgisi `data.voiceStudio` altında, video sahneleri ise mevcut `data.videoStudio` alanında tutulur.
+- Ses/video aktarımı mevcut `pending_video_audio`, `DAL_IMPORT_AUDIO` ve video sahne oluşturma akışlarıyla uyumludur.
+- Metinden sahne üretimi yerel ve kural tabanlıdır; otomatik görsel üretimi veya bulut AI hizmeti değildir. Her sahneye görsel bağlantısı eklenmeli ve çıktıdan önce gözden geçirilmelidir.
