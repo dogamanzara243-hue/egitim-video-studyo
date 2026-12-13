@@ -368,7 +368,7 @@ async function makeVideo(){
    const m=state.media[i],item=loaded[i],duration=m.duration,started=performance.now();if(item.kind==="video"){item.el.currentTime=Math.min(m.trimStart||0,Math.max(0,(item.el.duration||1)-0.1));await item.el.play().catch(()=>{})}
    while(performance.now()-started<duration*1000){
     const progress=Math.min(1,(performance.now()-started)/(duration*1000));ctx.fillStyle="#020617";ctx.fillRect(0,0,w,h);
-    const zoom=m.zoom==="zoom-in"?1+progress*.12:m.zoom==="zoom-out"?1.12-progress*.12:1;if(item.kind==="video"&&item.el.readyState>=2)drawCover(ctx,item.el,w,h,zoom);else drawCover(ctx,item.el,w,h,zoom);
+    const zoom=m.zoom==="zoom-in"?1+progress*.12:m.zoom==="zoom-out"?1.12-progress*.12:1;ctx.save();if(transition==="slide")ctx.translate((1-progress)*w,0);if(item.kind==="video"&&item.el.readyState>=2)drawCover(ctx,item.el,w,h,zoom);else drawCover(ctx,item.el,w,h,zoom);ctx.restore();
     if(title){ctx.font="bold "+Math.round(w*.045)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="top";ctx.lineWidth=5;ctx.strokeStyle="#000b";ctx.fillStyle="#fff";ctx.strokeText(title,w/2,h*.05,w*.88);ctx.fillText(title,w/2,h*.05,w*.88)}
     const cap=m.caption||subtitles[Math.min(subtitles.length-1,i)]||"";drawText(ctx,cap,w,h);if(transition==="fade"){const fade=Math.min(1,progress/.45,(1-progress)/.45);ctx.fillStyle="rgba(0,0,0,"+(1-Math.max(0,fade))+")";ctx.fillRect(0,0,w,h)}
     await new Promise(r=>setTimeout(r,33));
