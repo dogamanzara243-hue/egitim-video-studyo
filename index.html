@@ -22,6 +22,7 @@ main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20
 .footer{text-align:center;color:#61748c;font-size:11px;padding:22px 0}
 @media(max-width:650px){main{padding:15px 12px 48px}.panel{padding:14px;border-radius:16px}.grid{grid-template-columns:1fr}.preview-wrap{grid-template-columns:1fr}.preview{max-width:260px;margin:auto}.steps{gap:5px}.step{font-size:10px;padding:9px 3px}.hero{padding-top:12px}}
 
+.subtitle-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.subtitle-preview{background:#081423;border:1px solid var(--line);border-radius:12px;padding:12px;color:#fff;text-align:center;font-weight:800}.subtitle-preview span{display:inline-block;background:#000b;padding:7px 12px;border-radius:8px}.subtitle-tools .field{min-width:0}@media(max-width:650px){.subtitle-tools{grid-template-columns:1fr}}
 .story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scene-output{background:#081423;border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}.scene-output textarea{min-height:105px;font-size:12px}.scene-output .prompt{min-height:95px}.scene-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.scene-no{font-weight:900;color:var(--gold)}
 @media(max-width:650px){.story-grid{grid-template-columns:1fr}}
 </style>
@@ -164,6 +165,56 @@ demo.queue().launch(share=True, show_error=True)</textarea>
       <div class="hint">Her klibin süresi, başlangıç noktası ve görüntü hareketi medya kartından düzenlenir. Değişiklikler videoyu oluştururken uygulanır.</div>
     </div>
     <div class="field" style="margin-top:12px"><label for="subtitleText">Ekranda gösterilecek altyazı / açıklama (isteğe bağlı)</label><textarea id="subtitleText" rows="3" placeholder="Her satır bir altyazı olarak kullanılır. Boş bırakırsan yalnızca sahne açıklamaları görünür."></textarea></div>
+    <div class="audio-box" style="margin-top:12px">
+      <strong>🎙 Otomatik altyazı ve zamanlama</strong>
+      <p class="hint">Anlatım sesini Whisper ile yazıya çevir. Zaman kodları videoda senkron kullanılır. Otomatik işlem için Whisper Colab sunucusunu çalıştırıp bağlantıyı gir.</p>
+      <div class="field"><label for="whisperEndpoint">Whisper / Colab bağlantısı</label><input class="input" id="whisperEndpoint" type="url" placeholder="https://xxxx.gradio.live"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="transcribeAudio">✦ Sesi otomatik yazıya çevir</button><label class="btn secondary" for="srtFile" style="display:inline-flex;align-items:center">SRT dosyası yükle<input id="srtFile" type="file" accept=".srt,.txt" style="display:none"></label><button class="btn secondary" id="downloadSrt">SRT indir</button></div>
+      <div class="status" id="subtitleStatus" role="status"></div>
+      <div class="field" style="margin-top:10px"><label for="srtText">Zaman kodlu altyazı (SRT)</label><textarea id="srtText" rows="8" placeholder="1&#10;00:00:00,000 --> 00:00:03,500&#10;Ekranda görünecek altyazı..."></textarea></div>
+      <div class="subtitle-tools">
+        <div class="field"><label for="subtitleSize">Altyazı boyutu</label><select id="subtitleSize"><option value="0.032">Küçük</option><option value="0.04" selected>Orta</option><option value="0.05">Büyük</option></select></div>
+        <div class="field"><label for="subtitleColor">Yazı rengi</label><select id="subtitleColor"><option value="#ffffff">Beyaz</option><option value="#ffe08a">Sarı</option><option value="#8de4c4">Yeşil</option></select></div>
+      </div>
+      <div class="subtitle-preview"><span id="subtitleSample">Altyazı önizlemesi</span></div>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;color:#ffe0a1;font-weight:800">☁️ Whisper Colab sunucusu kurulum kodu</summary>
+        <ol class="hint" style="padding-left:20px;line-height:1.8"><li><a href="https://colab.research.google.com/" target="_blank" rel="noopener" style="color:#9db8ff">Google Colab</a> açıp yeni not defteri oluştur.</li><li>Aşağıdaki kodu tek hücreye yapıştırıp çalıştır.</li><li>Oluşan gradio.live adresini yukarıya gir.</li></ol>
+        <div class="row" style="justify-content:flex-end;margin:8px 0"><button class="btn secondary" id="copyWhisperCode">Whisper kodunu kopyala</button></div>
+        <textarea id="whisperCode" readonly spellcheck="false" style="min-height:270px;font:11px/1.5 ui-monospace,monospace">!pip -q install -U gradio faster-whisper
+
+import gradio as gr
+from faster_whisper import WhisperModel
+
+model = WhisperModel("small", device="cpu", compute_type="int8")
+
+def transcribe(audio):
+    if not audio:
+        raise gr.Error("Ses dosyası yüklenmedi.")
+    segments, info = model.transcribe(audio, language="tr", word_timestamps=True, vad_filter=True)
+    lines = []
+    for i, seg in enumerate(segments, 1):
+        start, end = max(0, seg.start), max(seg.start + 0.1, seg.end)
+        def stamp(t):
+            ms = int(round(t * 1000))
+            h, ms = divmod(ms, 3600000)
+            m, ms = divmod(ms, 60000)
+            sec, ms = divmod(ms, 1000)
+            return f"{h:02}:{m:02}:{sec:02},{ms:03}"
+        lines += [str(i), f"{stamp(start)} --> {stamp(end)}", seg.text.strip(), ""]
+    return "\n".join(lines)
+
+with gr.Blocks() as demo:
+    gr.Markdown("# DAL · Whisper Otomatik Altyazı")
+    audio = gr.Audio(type="filepath", label="Ses dosyası")
+    output = gr.Textbox(lines=14, label="SRT altyazı")
+    run = gr.Button("Altyazıyı oluştur")
+    run.click(transcribe, inputs=audio, outputs=output, api_name="transcribe")
+
+demo.queue().launch(share=True, show_error=True)</textarea>
+        <p class="hint">İlk çalıştırmada model indirilir. Ücretsiz Colab CPU işleminde uzun seslerde bekleme olabilir. Whisper zamanlamasını yayınlamadan önce kontrol et.</p>
+      </details>
+    </div>
     <div class="grid" style="margin-top:12px">
       <div class="field"><label for="musicFile">Arka plan müziği (isteğe bağlı)</label><input class="input" id="musicFile" type="file" accept="audio/*"></div>
       <div class="field"><label for="musicVolume">Müzik seviyesi <span id="musicLabel">15%</span></label><input class="input" id="musicVolume" type="range" min="0" max="100" value="15"></div>
@@ -184,7 +235,7 @@ demo.queue().launch(share=True, show_error=True)</textarea>
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const state={media:[],storyboard:[],audioBlob:null,audioUrl:null,audioName:"",videoBlob:null,videoUrl:null,previewTimer:null,objectUrls:[],lastMime:""};
+const state={media:[],storyboard:[],audioBlob:null,audioUrl:null,audioName:"",videoBlob:null,videoUrl:null,previewTimer:null,objectUrls:[],lastMime:"",subtitleCues:[]};
 const steps=[...document.querySelectorAll(".step")];
 function setStep(n){steps.forEach((b,i)=>{b.classList.toggle("active",i===n-1);b.classList.toggle("done",i<n-1)});document.querySelector(n===1?"#imagesPanel":n===2?"#audioPanel":"#videoPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 steps.forEach(b=>b.addEventListener("click",()=>setStep(Number(b.dataset.step))));
@@ -344,6 +395,40 @@ $("generateSceneAudio").addEventListener("click",async()=>{
  catch(e){status("audioStatus","Ses üretimi başarısız: "+e.message,"err")}
  finally{b.disabled=false;b.textContent="✦ MP3 oluştur"}
 });
+
+function parseSrt(raw){
+ return raw.replace(/\r/g,"").trim().split(/\n\s*\n/).map(block=>{
+  const lines=block.split("\n"),ti=lines.findIndex(x=>x.includes("-->"));if(ti<0)return null;
+  const parts=lines[ti].split("-->").map(x=>x.trim());
+  const toSec=x=>{const m=x.match(/(\d+):(\d+):(\d+)[,.](\d+)/);return m?Number(m[1])*3600+Number(m[2])*60+Number(m[3])+Number(m[4])/1000:NaN};
+  const start=toSec(parts[0]),end=toSec(parts[1]),text=lines.slice(ti+1).join(" ").trim();
+  return Number.isFinite(start)&&Number.isFinite(end)&&end>start&&text?{start,end,text}:null;
+ }).filter(Boolean).sort((a,b)=>a.start-b.start);
+}
+function activeSubtitle(time){return state.subtitleCues.find(c=>time>=c.start&&time<=c.end)?.text||""}
+function syncSubtitlePreview(){const sample=$("subtitleSample");sample.style.fontSize=(Number($("subtitleSize").value)*100)+"%";sample.style.color=$("subtitleColor").value}
+$("subtitleSize").addEventListener("change",syncSubtitlePreview);$("subtitleColor").addEventListener("change",syncSubtitlePreview);syncSubtitlePreview();
+$("srtText").addEventListener("input",()=>{state.subtitleCues=parseSrt($("srtText").value);status("subtitleStatus",state.subtitleCues.length+" zamanlı altyazı satırı tanındı.",state.subtitleCues.length?"ok":"")});
+$("srtFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;$("srtText").value=await file.text();state.subtitleCues=parseSrt($("srtText").value);status("subtitleStatus",state.subtitleCues.length+" altyazı satırı yüklendi.","ok");e.target.value=""});
+$("downloadSrt").addEventListener("click",()=>{const text=$("srtText").value.trim();if(!text){status("subtitleStatus","Önce altyazı oluştur veya SRT yükle.","err");return}const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="dal-altyazi.srt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("copyWhisperCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("whisperCode").value);status("subtitleStatus","Whisper Colab kodu kopyalandı.","ok")}catch(e){$("whisperCode").select();status("subtitleStatus","Kodu seçip kopyalayabilirsin.")}});
+$("transcribeAudio").addEventListener("click",async()=>{
+ if(!state.audioBlob){status("subtitleStatus","Önce ses üret veya ses dosyanı yükle.","err");return}
+ const endpoint=$("whisperEndpoint").value.trim().replace(/\/+$/,"");if(!endpoint){status("subtitleStatus","Whisper Colab bağlantısını gir.","err");return}
+ const b=$("transcribeAudio");b.disabled=true;b.textContent="Ses çözümleniyor…";
+ try{
+  status("subtitleStatus","Ses Whisper sunucusuna gönderiliyor. Uzun kayıtlarda işlem sürebilir.");
+  const mod=await import("https://cdn.jsdelivr.net/npm/@gradio/client@1.15.0/dist/index.js");
+  const client=await mod.Client.connect(endpoint);
+  const file=new File([state.audioBlob],state.audioName||"narration.wav",{type:state.audioBlob.type||"audio/wav"});
+  const result=await client.predict("/transcribe",{audio:mod.handle_file(file)});
+  const raw=result.data?.[0],srt=typeof raw==="string"?raw:(raw?.text||raw?.value||"");
+  if(!srt||!srt.includes("-->"))throw Error("Sunucudan geçerli SRT alınamadı.");
+  $("srtText").value=srt;state.subtitleCues=parseSrt(srt);
+  status("subtitleStatus",state.subtitleCues.length+" zamanlı altyazı satırı oluşturuldu. Metni kontrol edip düzenleyebilirsin.","ok");
+ }catch(e){status("subtitleStatus","Otomatik altyazı başarısız: "+e.message,"err")}
+ finally{b.disabled=false;b.textContent="✦ Sesi otomatik yazıya çevir"}
+});
 function canvasSize(){const f=$("videoFormat").value;return f==="16:9"?[1280,720]:f==="1:1"?[1080,1080]:[720,1280]}
 function loadMedia(m){return new Promise((resolve,reject)=>{if(m.type.startsWith("image/")){const img=new Image();img.onload=()=>resolve({kind:"image",el:img});img.onerror=reject;img.src=m.url}else{const v=document.createElement("video");v.src=m.url;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>resolve({kind:"video",el:v});v.onerror=reject}})}
 function drawCover(ctx,el,w,h,zoom=1){const iw=el.videoWidth||el.naturalWidth,ih=el.videoHeight||el.naturalHeight;if(!iw||!ih)return;const s=Math.max(w/iw,h/ih)*zoom,dw=iw*s,dh=ih*s;ctx.drawImage(el,(w-dw)/2,(h-dh)/2,dw,dh)}
@@ -363,14 +448,14 @@ async function makeVideo(){
   const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000}),chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
   const done=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:mime}));recorder.onerror=e=>reject(e.error||Error("Kayıt hatası"))});
   recorder.start(250);const title=$("videoTitle").value.trim(),transition=$("transition").value;
-  const subtitles=$("subtitleText").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);let elapsed=0;
+  const subtitles=$("subtitleText").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);state.subtitleCues=parseSrt($("srtText").value);let elapsed=0;
   for(let i=0;i<loaded.length;i++){
    const m=state.media[i],item=loaded[i],duration=m.duration,started=performance.now();if(item.kind==="video"){item.el.currentTime=Math.min(m.trimStart||0,Math.max(0,(item.el.duration||1)-0.1));await item.el.play().catch(()=>{})}
    while(performance.now()-started<duration*1000){
     const progress=Math.min(1,(performance.now()-started)/(duration*1000));ctx.fillStyle="#020617";ctx.fillRect(0,0,w,h);
     const zoom=m.zoom==="zoom-in"?1+progress*.12:m.zoom==="zoom-out"?1.12-progress*.12:1;ctx.save();if(transition==="slide")ctx.translate((1-progress)*w,0);if(item.kind==="video"&&item.el.readyState>=2)drawCover(ctx,item.el,w,h,zoom);else drawCover(ctx,item.el,w,h,zoom);ctx.restore();
     if(title){ctx.font="bold "+Math.round(w*.045)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="top";ctx.lineWidth=5;ctx.strokeStyle="#000b";ctx.fillStyle="#fff";ctx.strokeText(title,w/2,h*.05,w*.88);ctx.fillText(title,w/2,h*.05,w*.88)}
-    const cap=m.caption||subtitles[Math.min(subtitles.length-1,i)]||"";drawText(ctx,cap,w,h);if(transition==="fade"){const fade=Math.min(1,progress/.45,(1-progress)/.45);ctx.fillStyle="rgba(0,0,0,"+(1-Math.max(0,fade))+")";ctx.fillRect(0,0,w,h)}
+    const timed=activeSubtitle(elapsed+progress*duration);const cap=timed||m.caption||subtitles[Math.min(subtitles.length-1,i)]||"";if(timed){const size=Math.round(w*Number($("subtitleSize").value));ctx.font="700 "+size+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";const max=w*.88,words=cap.split(/\s+/),lines=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);const shown=lines.slice(0,3),lh=size*1.3,bh=shown.length*lh+size*.7,y=h*.82;ctx.fillStyle="rgba(0,0,0,.78)";ctx.beginPath();ctx.roundRect(w*.04,y-bh/2,w*.92,bh,size*.22);ctx.fill();ctx.fillStyle=$("subtitleColor").value;shown.forEach((t,j)=>ctx.fillText(t,w/2,y-(shown.length-1)*lh/2+j*lh,max))}else drawText(ctx,cap,w,h);if(transition==="fade"){const fade=Math.min(1,progress/.45,(1-progress)/.45);ctx.fillStyle="rgba(0,0,0,"+(1-Math.max(0,fade))+")";ctx.fillRect(0,0,w,h)}
     await new Promise(r=>setTimeout(r,33));
    }
    if(item.kind==="video")item.el.pause();elapsed+=duration;status("videoStatus","Sahneler birleştiriliyor: "+(i+1)+"/"+loaded.length,"");
