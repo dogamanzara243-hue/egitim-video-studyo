@@ -33,9 +33,9 @@
       <span class="text-[11px] rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-200 px-3 py-1">Mobil kurgu</span>
     </div>
     <div class="max-w-5xl mx-auto px-3 pb-3 grid grid-cols-3 gap-2" role="tablist" aria-label="Stüdyo sekmeleri">
-      <button type="button" class="workspace-tab active-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="editor" role="tab" aria-selected="true"><span class="block text-lg mb-1">🖼️</span>Görsel Kurgu</button>
-      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="voice" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎙️</span>Ses Stüdyosu</button>
-      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="video" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎬</span>Video Kurgu</button>
+      <button type="button" class="workspace-tab active-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="editor" role="tab" aria-selected="true"><span class="block text-lg mb-1">🖼️</span>1. Görseller</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="voice" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎙️</span>2. Ses oluştur</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="video" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎬</span>3. Video oluştur</button>
     </div>
   </nav>
 
@@ -59,6 +59,7 @@
       </label>
       <div class="flex items-center justify-between text-xs text-slate-400">
         <span id="fileSummary">Henüz görsel eklenmedi</span><span id="saveState" class="text-[11px] text-emerald-300 ml-2">Taslak hazır</span>
+        <button id="sendImagesToVideoBtn" class="text-indigo-300 hover:text-indigo-200 underline underline-offset-4">Görselleri videoya aktar</button>
         <button id="clearAllBtn" class="text-rose-300 hover:text-rose-200 underline underline-offset-4">Tümünü kaldır</button>
       </div>
       <p class="text-[11px] text-slate-500">Görseller ve ayarlar tarayıcı hafızasına otomatik kaydedilir. Aynı cihaz ve tarayıcıdan tekrar açtığında taslağın geri yüklenir.</p>
@@ -119,13 +120,13 @@
   <section id="voiceWorkspace" class="workspace-panel hidden w-full" aria-label="Ses Klonlama Stüdyosu">
     <div class="max-w-5xl mx-auto px-2 sm:px-4 py-3">
       <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 mb-3 text-xs text-slate-400">Ses Klonlama Stüdyosu ayrı uygulama olarak açılır. Mevcut ses stüdyosu kodu ve işlevleri korunur.</div>
-      <iframe title="DAL Ses Klonlama Stüdyosu" src="https://dogamanzara243-hue.github.io/ses-klonlama-studyo/" class="studio-frame w-full rounded-xl border border-slate-800 bg-slate-950" allow="autoplay; clipboard-read; clipboard-write" loading="lazy"></iframe>
+      <iframe title="DAL Ses Klonlama Stüdyosu" src="/modules/voice/index.html" class="studio-frame w-full rounded-xl border border-slate-800 bg-slate-950" allow="autoplay; clipboard-read; clipboard-write" loading="lazy"></iframe>
     </div>
   </section>
   <section id="videoWorkspace" class="workspace-panel hidden w-full" aria-label="Video Stüdyosu">
     <div class="max-w-5xl mx-auto px-2 sm:px-4 py-3">
       <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 mb-3 text-xs text-slate-400">Video Stüdyosu ayrı uygulama olarak açılır. Sahne, altyazı, müzik ve MP4 araçları kaynak uygulamadaki haliyle korunur.</div>
-      <iframe title="DAL Video Stüdyosu" src="https://dogamanzara243-hue.github.io/video-studyo/" class="studio-frame w-full rounded-xl border border-slate-800 bg-slate-950" allow="autoplay; clipboard-read; clipboard-write" loading="lazy"></iframe>
+      <iframe title="DAL Video Stüdyosu" src="/modules/video/index.html" class="studio-frame w-full rounded-xl border border-slate-800 bg-slate-950" allow="autoplay; clipboard-read; clipboard-write" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -329,6 +330,25 @@
     try{const client=await Client.connect(url);const res=await client.predict("/mp4_uret",{scenes_json:JSON.stringify(urlScenes),voice:"tr-TR-AhmetNeural",rate:"+5%"});const data=res.data[0];const videoUrl=data.url||data;const a=document.createElement("a");a.href=videoUrl;a.target="_blank";a.rel="noopener";a.textContent="Colab MP4 dosyasını aç";a.className="underline text-emerald-300";$("colabStatus").replaceChildren(document.createTextNode("MP4 hazır: "),a);}catch(e){$("colabStatus").textContent="Colab hatası: "+e.message;}
   });
   window.addEventListener("beforeunload",()=>{stopPreview();state.objectUrls.forEach(u=>URL.revokeObjectURL(u));});
+
+  // Görsel modülünden video modülüne aynı proje içindeki sahneleri aktar.
+  // Blob URL'leri ana sayfa açık kaldığı sürece aynı kaynak altında iframe tarafından kullanılabilir.
+  $("sendImagesToVideoBtn").addEventListener("click", () => {
+    if (!state.scenes.length) { setStatus("Önce en az bir görsel ekle.", true); return; }
+    const batch = state.scenes.map((scene) => ({
+      img: scene.url,
+      cap: scene.caption || "",
+      dur: Number(scene.duration) || 4
+    }));
+    try {
+      localStorage.setItem("pending_video_scenes_batch", JSON.stringify(batch));
+      activateWorkspace("video");
+      setStatus(batch.length + " görsel video stüdyosuna aktarıldı.");
+    } catch (err) {
+      setStatus("Görseller aktarılamadı. Tarayıcı depolama alanını kontrol et.", true);
+    }
+  });
+
   // Portal sekmeleri: mevcut editör ve harici stüdyolar birbirinden bağımsız tutulur.
   const workspaceTabs=[...document.querySelectorAll(".workspace-tab")];
   const workspacePanels={editor:$("editorWorkspace"),voice:$("voiceWorkspace"),video:$("videoWorkspace")};
