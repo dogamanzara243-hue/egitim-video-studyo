@@ -313,8 +313,8 @@ $("generateSceneAudio").addEventListener("click",async()=>{
    const item=result.data?.[0];let url=typeof item==="string"?item:(item?.url||item?.path||item?.name);if(!url)throw Error("Sahne "+(i+1)+" için ses bağlantısı alınamadı.");
    if(url.startsWith("/"))url=$("ttsEndpoint").value.trim().replace(/\/+$/,"")+url;
    const response=await fetch(url);if(!response.ok)throw Error("Sahne "+(i+1)+" ses dosyası indirilemedi.");
-   const audioCtx=new(window.AudioContext||window.webkitAudioContext)();const decoded=await audioCtx.decodeAudioData(await (await response.blob()).arrayBuffer());buffers.push(decoded);await audioCtx.close();
-   const itemBox=document.createElement("div");itemBox.className="scene-audio-item";const label=document.createElement("strong");label.textContent="Sahne "+(i+1)+" · "+scene.heading+" · "+decoded.duration.toFixed(1)+" sn";itemBox.append(label);const player=document.createElement("audio");player.controls=true;player.src=URL.createObjectURL(await response.blob());itemBox.append(player);root.append(itemBox);
+   const audioBlob=await response.blob();const audioCtx=new(window.AudioContext||window.webkitAudioContext)();const decoded=await audioCtx.decodeAudioData(await audioBlob.arrayBuffer());buffers.push(decoded);await audioCtx.close();
+   const itemBox=document.createElement("div");itemBox.className="scene-audio-item";const label=document.createElement("strong");label.textContent="Sahne "+(i+1)+" · "+scene.heading+" · "+decoded.duration.toFixed(1)+" sn";itemBox.append(label);const player=document.createElement("audio");player.controls=true;player.src=URL.createObjectURL(audioBlob);itemBox.append(player);root.append(itemBox);
   }
   const channels=Math.max(...buffers.map(x=>x.numberOfChannels)),rate=buffers[0].sampleRate,total=buffers.reduce((n,x)=>n+x.length,0),offline=new OfflineAudioContext(channels,total,rate);let offset=0;
   for(const buf of buffers){const source=offline.createBufferSource();source.buffer=buf;source.connect(offline.destination);source.start(offset/rate);offset+=buf.length}
