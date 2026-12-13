@@ -14,7 +14,7 @@
     .workspace-tab.active-tab { border-color:#f59e0b; background:rgba(245,158,11,.13); color:#fcd34d; box-shadow:0 0 0 1px rgba(245,158,11,.12) inset; }
     .studio-frame { height:calc(100vh - 160px); min-height:720px; }
     @media(max-width:640px){.studio-frame{height:calc(100vh - 150px);min-height:680px;}}
-    .workspace-panel.hidden { display:none; }
+    .workspace-panel.hidden { display:none; }\n    .module-shell { max-width: 960px; margin: 1.5rem auto; padding: 1.25rem; }\n    .module-card { background:rgba(15,23,42,.88); border:1px solid rgba(148,163,184,.18); border-radius:1rem; padding:1rem; }
     body { background:#020617; }
     .amber-glow { box-shadow:0 0 35px rgba(245,158,11,.12); }
     .dropzone { border:1.5px dashed rgba(245,158,11,.45); background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(15,23,42,.65)); }
@@ -32,10 +32,16 @@
       <a href="#" class="font-black text-lg tracking-tight bg-gradient-to-r from-indigo-300 via-amber-300 to-emerald-300 bg-clip-text text-transparent">✦ DAL • Video Stüdyosu</a>
       <span class="text-[11px] rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-200 px-3 py-1">Mobil kurgu</span>
     </div>
-    <div class="max-w-5xl mx-auto px-3 pb-3 grid grid-cols-3 gap-2" role="tablist" aria-label="Stüdyo sekmeleri">
-      <button type="button" class="workspace-tab active-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="editor" role="tab" aria-selected="true"><span class="block text-lg mb-1">🖼️</span>1. Görseller</button>
-      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="voice" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎙️</span>2. Ses oluştur</button>
-      <button type="button" class="workspace-tab rounded-xl border px-2 py-3 text-xs sm:text-sm font-bold" data-tab="video" role="tab" aria-selected="false"><span class="block text-lg mb-1">🎬</span>3. Video oluştur</button>
+    <div class="max-w-5xl mx-auto px-3 pb-3 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2" role="tablist" aria-label="Eğitim üretim modülleri">
+      <button type="button" class="workspace-tab active-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="editor" role="tab" aria-selected="true"><span class="block text-lg">🖼️</span>Görseller</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="education" role="tab" aria-selected="false"><span class="block text-lg">📚</span>Eğitim</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="voice" role="tab" aria-selected="false"><span class="block text-lg">🎙️</span>Ses</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="video" role="tab" aria-selected="false"><span class="block text-lg">🎬</span>Video</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="subtitles" role="tab" aria-selected="false"><span class="block text-lg">💬</span>Altyazı</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="pdf" role="tab" aria-selected="false"><span class="block text-lg">📄</span>PDF</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="presentation" role="tab" aria-selected="false"><span class="block text-lg">📊</span>Sunum</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="exam" role="tab" aria-selected="false"><span class="block text-lg">📝</span>Sınav</button>
+      <button type="button" class="workspace-tab rounded-xl border px-2 py-2 text-[11px] sm:text-xs font-bold" data-tab="archive" role="tab" aria-selected="false"><span class="block text-lg">🗂️</span>Arşiv</button>
     </div>
   </nav>
 
@@ -116,6 +122,43 @@
 
     <footer class="text-center text-[11px] text-slate-600 py-3">DAL • Eğitim / İçerik Stüdyosu · Görseller cihazında işlenir</footer>
   </main>
+
+  
+  <section id="educationWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Eğitim içerik üreticisi">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 01</p><h1 class="text-2xl font-black mt-1">📚 Eğitim İçerik Üreticisi</h1><p class="text-sm text-slate-400 mt-2">Ders planını, kazanımları ve eğitmen anlatım metnini tek bir eğitim projesinde hazırla.</p></header>
+    <div class="module-card space-y-3">
+      <label class="block text-sm font-semibold" for="edu-title">Eğitim başlığı</label><input id="edu-title" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Örn. Ağır Seviye Arama Kurtarma"/>
+      <label class="block text-sm font-semibold" for="edu-objectives">Eğitimin amacı ve kazanımları</label><textarea id="edu-objectives" rows="4" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Eğitim sonunda katılımcıların kazanacağı bilgi ve beceriler..."></textarea>
+      <label class="block text-sm font-semibold" for="edu-content">Ders içeriği / eğitmen anlatım metni</label><textarea id="edu-content" rows="12" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Ders başlıklarını ve konu anlatımını buraya yaz..."></textarea>
+      <div class="flex flex-wrap gap-2"><button id="edu-save" class="rounded-xl bg-amber-500 text-slate-950 font-bold px-4 py-3 text-sm">Projeye kaydet</button><span id="edu-status" class="text-xs text-slate-400 self-center" role="status">İçerik proje arşivine kaydedilmeye hazır.</span></div>
+    </div>
+    <div class="module-card"><h2 class="font-bold">Sonraki entegrasyon</h2><p class="text-sm text-slate-400 mt-1">Bu içerik ilerleyen aşamada doğrudan seslendirme metnine, video sahne senaryosuna, PDF ders notuna, sunuma ve sınav sorularına aktarılacak.</p></div>
+  </section>
+
+  <section id="subtitlesWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Altyazı merkezi">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 05</p><h1 class="text-2xl font-black mt-1">💬 Altyazı Merkezi</h1><p class="text-sm text-slate-400 mt-2">Ses/video metnini düzenlemek ve zaman kodlu altyazı çıktısı hazırlamak için entegrasyon alanı.</p></header>
+    <div class="module-card space-y-3"><label class="block text-sm font-semibold" for="subtitle-text">Altyazı metni</label><textarea id="subtitle-text" rows="10" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Her satıra bir altyazı cümlesi yazın..."></textarea><div class="flex flex-wrap gap-2"><button id="subtitle-srt" class="rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold">Basit SRT taslağı indir</button><span class="text-xs text-slate-400 self-center">Otomatik konuşma tanıma ve zaman eşleştirme sonraki aşamada eklenecek.</span></div></div>
+  </section>
+
+  <section id="pdfWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="PDF ders notu üreticisi">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 06</p><h1 class="text-2xl font-black mt-1">📄 PDF Ders Notu Üreticisi</h1><p class="text-sm text-slate-400 mt-2">Eğitim projesinin metninden A4 ders notu ve katılımcı föyü üretilecek.</p></header>
+    <div class="module-card space-y-3"><div class="rounded-xl border border-dashed border-slate-700 p-5 text-center"><span class="text-3xl">📘</span><p class="font-bold mt-2">PDF üretim motoru için hazır entegrasyon alanı</p><p class="text-xs text-slate-400 mt-1">Kapak, içindekiler, sayfa numarası, görseller ve kaynakça desteği planlandı.</p></div><button id="pdf-preview-source" class="rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-sm font-bold">Eğitim metnini görüntüle</button><pre id="pdf-source-preview" class="hidden whitespace-pre-wrap text-xs text-slate-300 bg-slate-950 rounded-xl p-3"></pre></div>
+  </section>
+
+  <section id="presentationWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Sunum oluşturucu">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 07</p><h1 class="text-2xl font-black mt-1">📊 Sunum Oluşturucu</h1><p class="text-sm text-slate-400 mt-2">Ders başlıklarını, önemli bilgileri ve görselleri slayt yapısına dönüştürmek için entegrasyon alanı.</p></header>
+    <div class="module-card space-y-3"><label class="block text-sm font-semibold" for="presentation-title">Sunum başlığı</label><input id="presentation-title" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Eğitim sunumunun başlığı"/><div class="rounded-xl border border-dashed border-slate-700 p-5 text-center"><span class="text-3xl">🖥️</span><p class="font-bold mt-2">PPTX slayt üretim motoru için hazır</p><p class="text-xs text-slate-400 mt-1">Şablonlar, slayt düzenleme ve PowerPoint dışa aktarma sonraki aşamada eklenecek.</p></div></div>
+  </section>
+
+  <section id="examWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Sınav ve soru bankası">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 08</p><h1 class="text-2xl font-black mt-1">📝 Sınav ve Soru Bankası</h1><p class="text-sm text-slate-400 mt-2">Eğitim konularına bağlı soru havuzu ve değerlendirme sınavları oluşturulacak.</p></header>
+    <div class="module-card space-y-3"><label class="block text-sm font-semibold" for="exam-question">Örnek soru taslağı</label><textarea id="exam-question" rows="3" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Soru metni..."></textarea><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">{#each ["A","B","C","D"] as choice}<input id="exam-option-{choice}" class="rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Seçenek {choice}"/>{/each}</div><p class="text-xs text-slate-400">Soru bankası, cevap anahtarı, zorluk seviyesi ve PDF sınav çıktısı sonraki aşamada bağlanacak.</p></div>
+  </section>
+
+  <section id="archiveWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Proje arşivi">
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 09</p><h1 class="text-2xl font-black mt-1">🗂️ Proje Arşivi</h1><p class="text-sm text-slate-400 mt-2">Eğitim projelerini cihazında sakla, tekrar aç veya yedek olarak dışa aktar.</p></header>
+    <div class="module-card space-y-3"><div class="flex flex-col sm:flex-row gap-2"><input id="archive-project-name" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Yeni eğitim projesinin adı"/><button id="archive-create" class="rounded-xl bg-amber-500 text-slate-950 px-4 py-3 text-sm font-bold">＋ Proje oluştur</button></div><div class="flex flex-wrap gap-2"><button id="archive-refresh" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold">Listeyi yenile</button><button id="archive-import" class="rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold">Yedek içe aktar</button><input id="archive-import-file" type="file" accept="application/json,.json" class="hidden"/></div><div id="archive-storage" class="text-xs text-slate-500"></div><div id="archive-list" class="space-y-2"><p class="text-sm text-slate-400">Projeler yükleniyor…</p></div></div>
+  </section>
 
   <section id="voiceWorkspace" class="workspace-panel hidden w-full" aria-label="Ses oluşturma stüdyosu"><div id="voice-module-root" class="max-w-5xl mx-auto px-4 py-5 space-y-5">
   
@@ -1007,6 +1050,7 @@ demo.launch(share=True, debug=False)</code></pre>
   
 </div></section>
 
+<script type="module" src="./js/project-store.js"></script>
 <script type="module">
 
 
@@ -2044,7 +2088,7 @@ demo.launch(share=True, debug=False)</code></pre>
   const state = { scenes: [], objectUrls: new Set(), playing: false, timer: null, audio: null, audioUrl: null, previewIndex: 0, recorder: null, chunks: [], saveTimer: null, db: null };
   const imageFiles = $("imageFiles");
   function openProjectDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("dal-video-studio",1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("projects"))req.result.createObjectStore("projects");};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-  async function saveProject(){try{if(!state.db)state.db=await openProjectDB();const project={scenes:state.scenes.map(s=>({blob:s.file||null,name:s.name,duration:s.duration,caption:s.caption||"",transition:s.transition||"fade",zoom:s.zoom||100,x:s.x||0,y:s.y||0})),music:$("musicFile").files[0]||null,settings:{format:$("formatSelect").value,transition:$("transitionSelect").value,defaultDuration:$("defaultDuration").value,bg:$("bgSelect").value,title:$("titleText").value,musicVolume:$("musicVolume").value}};await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readwrite");tx.objectStore("projects").put(project,"autosave");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});$("saveState").textContent="Taslak cihazına kaydedildi";}catch(e){$("saveState").textContent="Otomatik kayıt kullanılamıyor";}}
+  async function saveProject(){try{if(!state.db)state.db=await openProjectDB();const project={scenes:state.scenes.map(s=>({blob:s.file||null,name:s.name,duration:s.duration,caption:s.caption||"",transition:s.transition||"fade",zoom:s.zoom||100,x:s.x||0,y:s.y||0})),music:$("musicFile").files[0]||null,settings:{format:$("formatSelect").value,transition:$("transitionSelect").value,defaultDuration:$("defaultDuration").value,bg:$("bgSelect").value,title:$("titleText").value,musicVolume:$("musicVolume").value}};await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readwrite");tx.objectStore("projects").put(project,"autosave");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});if(window.DALProjectStore){const activeId=localStorage.getItem("dal_active_project_id")||"active";await window.DALProjectStore.saveProject({id:activeId,name:$("titleText").value.trim()||"Adsız Video Projesi",data:{video:project}});localStorage.setItem("dal_active_project_id",activeId);}\n      $("saveState").textContent="Taslak cihazına kaydedildi";}catch(e){$("saveState").textContent="Otomatik kayıt kullanılamıyor";}}
   function queueSave(){$("saveState").textContent="Kaydediliyor…";clearTimeout(state.saveTimer);state.saveTimer=setTimeout(saveProject,500);}
   async function restoreProject(){try{state.db=await openProjectDB();const project=await new Promise((resolve,reject)=>{const tx=state.db.transaction("projects","readonly");const req=tx.objectStore("projects").get("autosave");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(!project)return;const p=project.settings||{};if(p.format)$("formatSelect").value=p.format;if(p.transition)$("transitionSelect").value=p.transition;if(p.defaultDuration)$("defaultDuration").value=p.defaultDuration;if(p.bg)$("bgSelect").value=p.bg;if(p.title)$("titleText").value=p.title;if(p.musicVolume)$("musicVolume").value=p.musicVolume;$("musicVolumeLabel").textContent=$("musicVolume").value+"%";$("previewTitle").textContent=$("titleText").value;setFormat();state.scenes=(project.scenes||[]).filter(s=>s.blob).map(s=>{const file=new File([s.blob],s.name||"gorsel",{type:s.blob.type||"image/jpeg"});const url=URL.createObjectURL(file);state.objectUrls.add(url);return {file,url,name:s.name||file.name,duration:Number(s.duration)||4,caption:s.caption||"",transition:s.transition||"fade",zoom:Number(s.zoom)||100,x:Number(s.x)||0,y:Number(s.y)||0};});if(project.music){const dt=new DataTransfer();dt.items.add(new File([project.music],project.music.name||"muzik",{type:project.music.type||"audio/mpeg"}));$("musicFile").files=dt.files;}renderScenes();setStatus("Önceki taslağın cihazından geri yüklendi.");}catch(e){console.warn("Taslak geri yüklenemedi",e);}}
 
@@ -2259,7 +2303,7 @@ demo.launch(share=True, debug=False)</code></pre>
 
   // Portal sekmeleri: mevcut editör ve harici stüdyolar birbirinden bağımsız tutulur.
   const workspaceTabs=[...document.querySelectorAll(".workspace-tab")];
-  const workspacePanels={editor:$("editorWorkspace"),voice:$("voiceWorkspace"),video:$("videoWorkspace")};
+  const workspacePanels={editor:$("editorWorkspace"),education:$("educationWorkspace"),voice:$("voiceWorkspace"),video:$("videoWorkspace"),subtitles:$("subtitlesWorkspace"),pdf:$("pdfWorkspace"),presentation:$("presentationWorkspace"),exam:$("examWorkspace"),archive:$("archiveWorkspace")};
   function activateWorkspace(name){
     Object.entries(workspacePanels).forEach(([key,panel])=>{if(panel)panel.classList.toggle("hidden",key!==name);});
     workspaceTabs.forEach(tab=>{const active=tab.dataset.tab===name;tab.classList.toggle("active-tab",active);tab.setAttribute("aria-selected",String(active));});
@@ -2267,10 +2311,75 @@ demo.launch(share=True, debug=False)</code></pre>
     try{history.replaceState(null,"",name==="editor"?location.pathname+location.search:"#"+name);}catch(e){}
   }
   workspaceTabs.forEach(tab=>tab.addEventListener("click",()=>activateWorkspace(tab.dataset.tab)));
-  const initialTab=location.hash==="#voice"?"voice":location.hash==="#video"?"video":"editor";
+  const validTabs=new Set(Object.keys(workspacePanels));const hashTab=location.hash.replace(/^#/,"");const initialTab=validTabs.has(hashTab)?hashTab:"editor";
   activateWorkspace(initialTab);
 
   renderScenes();restoreProject();
 </script>
+
+<script type="module">
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = () => window.DALProjectStore;
+  let activeProjectId = localStorage.getItem("dal_active_project_id") || "active";
+  const readEducation = () => ({title:$("edu-title")?.value||"",objectives:$("edu-objectives")?.value||"",content:$("edu-content")?.value||""});
+  async function persistEducation() {
+    if(!store()) throw new Error("Proje arşivi henüz yüklenmedi.");
+    const current=await store().getProject(activeProjectId);
+    await store().saveProject({id:activeProjectId,name:readEducation().title||current?.name||"Yeni Eğitim Projesi",
+      data:{...(current?.data||{}),education:readEducation()}});
+    $("edu-status").textContent="Eğitim içeriği proje arşivine kaydedildi.";
+  }
+  $("edu-save")?.addEventListener("click",()=>persistEducation().catch(e=>$("edu-status").textContent="Kayıt hatası: "+e.message));
+  $("edu-content")?.addEventListener("input",()=>{ $("edu-status").textContent="Kaydedilmemiş değişiklik var."; });
+  $("pdf-preview-source")?.addEventListener("click",async()=>{
+    const p=await store()?.getProject(activeProjectId);const content=p?.data?.education||readEducation();
+    $("pdf-source-preview").textContent=[content.title,content.objectives,content.content].filter(Boolean).join("\n\n");
+    $("pdf-source-preview").classList.toggle("hidden");
+  });
+  $("subtitle-srt")?.addEventListener("click",()=>{
+    const lines=$("subtitle-text").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const stamp=n=>{const ms=n%1000;const sec=Math.floor(n/1000)%60;const min=Math.floor(n/60000)%60;const hr=Math.floor(n/3600000);return [String(hr).padStart(2,"0"),String(min).padStart(2,"0"),String(sec).padStart(2,"0")].join(":")+","+String(ms).padStart(3,"0");};
+    const srt=lines.map((line,i)=>{const start=i*4000;return (i+1)+"\n"+stamp(start)+" --> "+stamp(start+3800)+"\n"+line;}).join("\n\n");
+    const url=URL.createObjectURL(new Blob([srt],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="dal-altyazi-taslagi.srt";a.click();URL.revokeObjectURL(url);
+  });
+  async function refreshArchive() {
+    if(!store()) { $("archive-list").textContent="Proje arşivi yüklenemedi."; return; }
+    const projects=await store().listProjects();$("archive-list").replaceChildren();
+    if(!projects.length){$("archive-list").innerHTML='<p class="text-sm text-slate-400">Henüz kayıtlı proje yok. Yeni bir proje oluşturabilirsin.</p>';}
+    projects.forEach(p=>{
+      const row=document.createElement("div");row.className="rounded-xl border border-slate-700 bg-slate-950/70 p-3 flex flex-col sm:flex-row sm:items-center gap-2";
+      const info=document.createElement("div");info.className="flex-1 min-w-0";
+      const title=document.createElement("div");title.className="font-bold text-sm";title.textContent=p.name;
+      const meta=document.createElement("div");meta.className="text-[11px] text-slate-500";meta.textContent="Güncellendi: "+new Date(p.updatedAt).toLocaleString("tr-TR");
+      info.append(title,meta);
+      const actions=document.createElement("div");actions.className="flex flex-wrap gap-2";
+      const make=(label,fn,style="bg-slate-800")=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className=style+" rounded-lg px-3 py-2 text-xs font-bold";b.addEventListener("click",fn);return b;};
+      actions.append(make("Aç",async()=>{activeProjectId=p.id;localStorage.setItem("dal_active_project_id",p.id);const data=p.data||{};const e=data.education||{};$("edu-title").value=e.title||p.name;$("edu-objectives").value=e.objectives||"";$("edu-content").value=e.content||"";alert("Proje aktif edildi. Eğitim ve arşiv modülleri bu proje üzerinde çalışacak.");document.querySelector('[data-tab="education"]')?.click();},"bg-indigo-600"));
+      actions.append(make("Yedekle",async()=>{const blob=await store().exportProject(p.id);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(p.name||"dal-proje").replace(/[^a-z0-9-_]+/gi,"-")+".dalproject.json";a.click();URL.revokeObjectURL(url);}));
+      actions.append(make("Sil",async()=>{if(confirm('"'+p.name+'" projesi ve ilişkili medya varlıkları silinsin mi?')){await store().deleteProject(p.id);if(activeProjectId===p.id){activeProjectId="active";localStorage.setItem("dal_active_project_id",activeProjectId);}await refreshArchive();}},"bg-rose-900"));
+      row.append(info,actions);$("archive-list").append(row);
+    });
+    try{const e=await store().storageEstimate();$("archive-storage").textContent=e.usage!=null?"Tarayıcı depolaması: "+(e.usage/1024/1024).toFixed(1)+" MB / "+(e.quota/1024/1024).toFixed(0)+" MB":"Tarayıcı depolama bilgisi kullanılamıyor.";}catch{}
+  }
+  $("archive-refresh")?.addEventListener("click",()=>refreshArchive().catch(console.error));
+  $("archive-create")?.addEventListener("click",async()=>{
+    const name=$("archive-project-name").value.trim();if(!name){$("archive-project-name").focus();return;}
+    const id=store().makeId();await store().saveProject({id,name,data:{education:{title:name,objectives:"",content:""}}});
+    activeProjectId=id;localStorage.setItem("dal_active_project_id",id);$("archive-project-name").value="";$("edu-title").value=name;$("edu-objectives").value="";$("edu-content").value="";
+    await refreshArchive();document.querySelector('[data-tab="education"]')?.click();
+  });
+  $("archive-import")?.addEventListener("click",()=>$("archive-import-file").click());
+  $("archive-import-file")?.addEventListener("change",async()=>{
+    const file=$("archive-import-file").files[0];if(!file)return;
+    try{const project=await store().importProject(file);activeProjectId=project.id;localStorage.setItem("dal_active_project_id",project.id);await refreshArchive();alert("Proje yedeği içe aktarıldı.");}
+    catch(e){alert("Yedek içe aktarılamadı: "+e.message);}finally{$("archive-import-file").value="";}
+  });
+  window.addEventListener("dal:project-updated",()=>refreshArchive().catch(console.error));
+  if(store()) refreshArchive().catch(console.error);
+  else window.addEventListener("load",()=>refreshArchive().catch(console.error),{once:true});
+})();
+</script>
+
 </body>
 </html>
