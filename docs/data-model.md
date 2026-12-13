@@ -15,6 +15,15 @@ type DALProject = {
       objectives: string;
       content: string;
     };
+    educationMeta?: {
+      audience?: string;
+      level?: string;
+      duration?: number;
+      mode?: string;
+      prerequisites?: string;
+      topics?: string;
+      purpose?: string;
+    };
     video?: Record<string, unknown>;
     videoStudio?: {
       scenes: Array<{
