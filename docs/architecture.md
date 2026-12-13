@@ -16,7 +16,7 @@ Veritabanı: `dal-education-studio`, sürüm 1.
 - `projects`: eğitim projeleri, modül verileri ve zaman damgaları.
 - `assets`: Blob biçimindeki medya varlıkları; `projectId` ve `kind` indeksleri.
 
-## Modül anahtarları
+## Aşama 2 — Eğitim içerik üreticisi\n- `js/education-studio.js` eğitim taslağı oluşturma arayüzünü yönetir.\n- Eğitim başlığı, hedef kitle, düzey, süre, yöntem, ön koşul, konu başlıkları ve amaç bilgileri alınır.\n- Tarayıcı içinde çalışan şablon tabanlı üretici; amaç/kazanım, konu akışı ve eğitmen anlatım taslağı hazırlar. Harici yapay zekâ servisi çağırmaz.\n- Anlatım metni mevcut Ses ve Altyazı modüllerine aktarılabilir.\n- Oluşturulan metin düzenlenebilir; kaydetme ortak IndexedDB projesine yapılır.\n- Güvenlik-kritik eğitimlerde teknik içerik, yetkili kaynaklar ve eğitmenlerce doğrulanmalıdır.\n\n## Modül anahtarları
 - `education`: eğitim başlığı, amaç/kazanımlar ve ders metni.
 - `video`: mevcut görsel/video editörü taslağı.
 - `videoStudio`: sahne, altyazı metni, anlatıcı ve ses URL ayarları.
