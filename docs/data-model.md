@@ -42,7 +42,16 @@ type DALProject = {
     subtitles?: Record<string, unknown>;
     pdf?: Record<string, unknown>;
     presentation?: Record<string, unknown>;
-    exam?: Record<string, unknown>;
+    exam?: {
+      questions?: Array<{
+        id: string;
+        text: string;
+        options: string[];
+        correct: number;
+        level: string;
+      }>;
+      updatedAt?: string;
+    };
   };
 };
 
