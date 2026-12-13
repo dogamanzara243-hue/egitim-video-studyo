@@ -26,8 +26,8 @@
       content: $("edu-content")?.value || ""
     };
   }
-  function printable(title, body, landscape = false) {
-    const w = window.open("", "_blank");
+  function printable(title, body, landscape = false, targetWindow = null) {
+    const w = targetWindow || window.open("", "_blank");
     if (!w) throw new Error("Yeni pencere açılamadı. Tarayıcıda açılır pencere izni verin.");
     w.document.open();
     w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
@@ -46,9 +46,11 @@
     try {
       const e = education();
       if (!e.content.trim() && !e.objectives.trim()) throw new Error("Önce Eğitim modülünde içerik oluşturun.");
+      const popup = window.open("", "_blank");
+      if (!popup) throw new Error("Yeni pencere açılamadı. Tarayıcıda açılır pencere izni verin.");
       await patchData("pdf", { title:e.title, generatedAt:new Date().toISOString(), format:"A4-print" });
       const body = `<h1>${esc(e.title)}</h1><div class="meta">DAL Eğitim Video Stüdyosu • Ders notu</div><h2>Eğitimin amacı ve kazanımlar</h2><pre>${esc(e.objectives || "Belirtilmedi.")}</pre><h2>Ders içeriği</h2><pre>${esc(e.content || "Belirtilmedi.")}</pre>`;
-      printable(e.title + " - Ders Notu", body);
+      printable(e.title + " - Ders Notu", body, false, popup);
       $("pdf-status").textContent = "Ders notu yazdırma penceresinde açıldı. Yazdır menüsünden PDF olarak kaydedebilirsiniz.";
     } catch(e) { $("pdf-status").textContent = e.message; }
   });
