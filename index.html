@@ -48,6 +48,75 @@ main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20
       <div class="field"><label for="voiceVolume">Ses seviyesi <span id="voiceVolumeLabel">0%</span></label><input class="input" id="voiceVolume" type="range" min="-20" max="20" step="5" value="0"></div>
     </div>
     <div class="field" style="margin-top:12px"><label for="ttsEndpoint">Ses üretim sunucusu (Gradio / Colab bağlantısı)</label><input class="input" id="ttsEndpoint" type="url" placeholder="https://xxxx.gradio.live"><span class="hint">300+ ses listesi ve MP3 üretimi için kendi Edge-TTS Gradio sunucu bağlantını gir. Bağlantı olmadan kendi MP3 dosyanı yükleyebilir veya tarayıcı ses önizlemesini kullanabilirsin.</span></div>
+    <details class="audio-box" id="colabGuide" style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:800;color:#ffe0a1">☁️ Colab ile kendi Gradio ses bağlantını nasıl alırsın?</summary>
+      <p class="hint" style="margin:10px 0">Bu adımlar ücretsiz Google Colab oturumunda Türkçe ses sunucusu başlatır. Hücreyi çalıştırdıktan sonra oluşan <b>https://....gradio.live</b> adresini yukarıdaki “Ses üretim sunucusu” alanına yapıştır.</p>
+      <ol class="hint" style="padding-left:20px;line-height:1.8">
+        <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener" style="color:#9db8ff">Google Colab'ı aç</a> ve Google hesabınla giriş yap.</li>
+        <li>“Yeni not defteri” oluştur.</li>
+        <li>Aşağıdaki kodun tamamını tek hücreye yapıştır.</li>
+        <li>Hücrenin solundaki ▶ düğmesine bas. Kurulum ve başlatma tamamlanana kadar bekle.</li>
+        <li>Çıktıda görünen <b>gradio.live</b> adresini kopyala; buradaki ses sunucusu alanına yapıştır.</li>
+        <li>“300+ sesi yükle” düğmesine bas. Ardından metnini yazıp “MP3 oluştur” seçeneğini kullan.</li>
+      </ol>
+      <div class="row" style="justify-content:space-between;margin:10px 0"><span class="small-label">Google Colab tek hücre kodu</span><button class="btn secondary" id="copyColabCode">Kodu kopyala</button></div>
+      <textarea id="colabCode" readonly spellcheck="false" style="min-height:310px;font:11px/1.5 ui-monospace,monospace">!pip -q install -U gradio edge-tts
+
+import asyncio, tempfile, os
+import gradio as gr
+import edge_tts
+
+async def get_turkish_voices():
+    voices = await edge_tts.list_voices()
+    return [
+        {"name": v["ShortName"], "locale": v["Locale"], "gender": v["Gender"]}
+        for v in voices if v.get("Locale", "").startswith("tr-")
+    ]
+
+def sesleri_getir():
+    return asyncio.run(get_turkish_voices())
+
+async def create_audio(text, voice, rate, pitch, volume):
+    fd, output = tempfile.mkstemp(suffix=".mp3")
+    os.close(fd)
+    communicate = edge_tts.Communicate(
+        text=text, voice=voice, rate=rate, pitch=pitch,
+        volume=volume, output_format="audio-24khz-48kbitrate-mono-mp3"
+    )
+    await communicate.save(output)
+    return output
+
+def ses_uret(metin, ses, hiz, pitch, volume):
+    if not metin.strip():
+        raise gr.Error("Lütfen seslendirilecek metni yazın.")
+    return asyncio.run(create_audio(metin, ses, hiz, pitch, volume))
+
+with gr.Blocks(title="DAL Türkçe Ses Üretim Sunucusu") as demo:
+    gr.Markdown("# DAL · Türkçe Yapay Zekâ Seslendirme")
+    gr.Markdown("Bu arayüz, DAL Mobil Video Stüdyosu için ses üretir.")
+    voice = gr.Dropdown(
+        choices=[v["name"] for v in sesleri_getir()],
+        value="tr-TR-AhmetNeural", label="Türkçe ses"
+    )
+    text = gr.Textbox(lines=8, label="Seslendirilecek metin")
+    rate = gr.Textbox(value="+5%", label="Konuşma hızı")
+    pitch = gr.Textbox(value="+0Hz", label="Ses tonu")
+    volume = gr.Textbox(value="+0%", label="Ses seviyesi")
+    result = gr.Audio(label="Oluşturulan MP3", type="filepath")
+    make = gr.Button("MP3 oluştur", variant="primary")
+    make.click(
+        fn=ses_uret,
+        inputs=[text, voice, rate, pitch, volume],
+        outputs=result,
+        api_name="ses_uret"
+    )
+    voices_button = gr.Button("Ses listesini döndür")
+    voices_button.click(fn=sesleri_getir, inputs=[], outputs=None,
+                        api_name="sesleri_getir")
+
+demo.queue().launch(share=True, show_error=True)</textarea>
+      <p class="hint">Not: Colab sekmesini kapatma ve çalışma oturumunun açık kalmasını sağla. Ücretsiz Colab oturumları zaman aşımına uğrayabilir; oturum kapanınca gradio.live bağlantısı da çalışmaz. Bağlantıyı herkese açık paylaşma; ses hizmeti için yalnızca güvendiğin metinleri gönder.</p>
+    </details>
     <div class="row" style="margin-top:10px"><button class="btn secondary" id="loadVoices">↻ 300+ sesi yükle</button><button class="btn blue" id="previewSpeech">▶ Tarayıcıda dinle</button><button class="btn primary" id="generateSpeech">✦ MP3 oluştur</button></div>
     <div class="status" id="audioStatus" role="status"></div>
     <div class="audio-box"><div class="small-label">Veya kendi ses dosyanı yükle</div><input id="audioFile" type="file" accept="audio/*" class="input" style="margin-top:8px"><div class="hint" id="audioFileInfo">MP3, WAV, M4A veya AAC</div><audio id="audioPlayer" controls class="wide" style="display:none"></audio><div class="row" style="justify-content:space-between;margin-top:8px"><a id="audioDownload" class="hint" download="anlatim.mp3" style="display:none;color:#8de4c4">MP3 dosyasını indir</a><button class="btn danger" id="removeAudio" style="display:none">Sesi kaldır</button></div></div>
@@ -127,6 +196,7 @@ $("previewSpeech").addEventListener("click",()=>{
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=Math.max(.65,Math.min(1.5,1+Number($("voiceRate").value)/100));const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith("tr"));if(v)u.voice=v;speechSynthesis.speak(u);status("audioStatus","Tarayıcı ses önizlemesi oynatılıyor. Bu özellik MP3 dosyası üretmez.","ok");
 });
 async function gradioClient(){const url=$("ttsEndpoint").value.trim().replace(/\/+$/,"");if(!url)throw Error("Önce Gradio / Colab ses sunucusu bağlantısını gir.");const mod=await import("https://cdn.jsdelivr.net/npm/@gradio/client@1.15.0/dist/index.js");return mod.Client.connect(url);}
+$("copyColabCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("colabCode").value);status("audioStatus","Colab kodu panoya kopyalandı.","ok")}catch(e){$("colabCode").focus();$("colabCode").select();status("audioStatus","Kodu seçip kopyalayabilirsin.","")}});
 $("loadVoices").addEventListener("click",async()=>{
  try{status("audioStatus","Ses listesi yükleniyor…");const client=await gradioClient();const res=await client.predict("/sesleri_getir",{});const raw=res.data?.[0]??res.data;const voices=Array.isArray(raw)?raw:(raw?.voices||raw?.data||[]);if(!voices.length)throw Error("Sunucudan ses listesi alınamadı. Varsayılan Türkçe sesler kullanılabilir.");const current=$("voiceSelect").value;$("voiceSelect").replaceChildren();voices.forEach(v=>{const name=typeof v==="string"?v:(v.Name||v.name||v.ShortName||v.short_name);if(!name)return;const locale=typeof v==="object"?(v.Locale||v.locale||""):"";const gender=typeof v==="object"?(v.Gender||v.gender||""):"";const o=document.createElement("option");o.value=name;o.textContent=name+(locale?" · "+locale:"")+(gender?" · "+gender:"");$("voiceSelect").append(o)});if([...$("voiceSelect").options].some(o=>o.value===current))$("voiceSelect").value=current;status("audioStatus",voices.length+" ses listelendi.","ok")}
  catch(e){status("audioStatus","Ses listesi yüklenemedi: "+e.message,"err")}
