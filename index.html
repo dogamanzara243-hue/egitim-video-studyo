@@ -111,7 +111,8 @@ with gr.Blocks(title="DAL Türkçe Ses Üretim Sunucusu") as demo:
         api_name="ses_uret"
     )
     voices_button = gr.Button("Ses listesini döndür")
-    voices_button.click(fn=sesleri_getir, inputs=[], outputs=None,
+    voices_json = gr.JSON(label="Türkçe ses listesi")
+    voices_button.click(fn=sesleri_getir, inputs=[], outputs=voices_json,
                         api_name="sesleri_getir")
 
 demo.queue().launch(share=True, show_error=True)</textarea>
