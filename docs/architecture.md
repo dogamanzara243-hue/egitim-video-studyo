@@ -41,3 +41,10 @@ Veritabanı: `dal-education-studio`, sürüm 1.
 3. Modüller arası veri geçişini ortak proje kimliği ve servis üzerinden yap.
 4. Yeni modülleri ayrı JS/CSS dosyalarına ayır; ana HTML'i büyütmekten kaçın.
 5. Her değişiklikte ID çakışması, JS sözdizimi, mobil görünüm ve proje geri yükleme testlerini çalıştır.
+
+## Aşama 3 — Eğitim çıktıları
+- `js/learning-outputs.js` PDF ders notu, PowerPoint sunumu ve soru bankası akışlarını yönetir.
+- PDF çıktısı, A4 biçimli yazdırma penceresi üzerinden tarayıcının PDF kaydetme özelliğini kullanır.
+- PowerPoint dışa aktarma, PptxGenJS kütüphanesini CDN üzerinden dinamik yükler; internet bağlantısı gerekir.
+- Sınav soruları, seçenekleri, doğru cevapları ve zorluk düzeyleri `data.exam.questions` altında saklanır.
+- Üretilen çıktıların içerikleri kullanıcı tarafından kontrol edilip düzenlenmelidir.
