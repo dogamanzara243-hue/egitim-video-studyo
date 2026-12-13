@@ -2397,7 +2397,7 @@ demo.launch(share=True, debug=False)</code></pre>
       info.append(title,meta);
       const actions=document.createElement("div");actions.className="flex flex-wrap gap-2";
       const make=(label,fn,style="bg-slate-800")=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className=style+" rounded-lg px-3 py-2 text-xs font-bold";b.addEventListener("click",fn);return b;};
-      actions.append(make("Aç",async()=>{activeProjectId=p.id;localStorage.setItem("dal_active_project_id",p.id);const data=p.data||{};const e=data.education||{};$("edu-title").value=e.title||p.name;$("edu-objectives").value=e.objectives||"";$("edu-content").value=e.content||"";if(data.videoStudio&&window.DAL_LOAD_VIDEO_STUDIO_DATA)window.DAL_LOAD_VIDEO_STUDIO_DATA(data.videoStudio);alert("Proje aktif edildi. Eğitim ve arşiv modülleri bu proje üzerinde çalışacak.");document.querySelector('[data-tab="education"]')?.click();},"bg-indigo-600"));
+      actions.append(make("Aç",async()=>{activeProjectId=p.id;localStorage.setItem("dal_active_project_id",p.id);window.dispatchEvent(new Event("dal:project-updated"));const data=p.data||{};const e=data.education||{};$("edu-title").value=e.title||p.name;$("edu-objectives").value=e.objectives||"";$("edu-content").value=e.content||"";if(data.videoStudio&&window.DAL_LOAD_VIDEO_STUDIO_DATA)window.DAL_LOAD_VIDEO_STUDIO_DATA(data.videoStudio);alert("Proje aktif edildi. Eğitim ve arşiv modülleri bu proje üzerinde çalışacak.");document.querySelector('[data-tab="education"]')?.click();},"bg-indigo-600"));
       actions.append(make("Yedekle",async()=>{const blob=await store().exportProject(p.id);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(p.name||"dal-proje").replace(/[^a-z0-9-_]+/gi,"-")+".dalproject.json";a.click();URL.revokeObjectURL(url);}));
       actions.append(make("Sil",async()=>{if(confirm('"'+p.name+'" projesi ve ilişkili medya varlıkları silinsin mi?')){await store().deleteProject(p.id);if(activeProjectId===p.id){activeProjectId="active";localStorage.setItem("dal_active_project_id",activeProjectId);}await refreshArchive();}},"bg-rose-900"));
       row.append(info,actions);$("archive-list").append(row);
@@ -2408,13 +2408,13 @@ demo.launch(share=True, debug=False)</code></pre>
   $("archive-create")?.addEventListener("click",async()=>{
     const name=$("archive-project-name").value.trim();if(!name){$("archive-project-name").focus();return;}
     const id=store().makeId();await store().saveProject({id,name,data:{education:{title:name,objectives:"",content:""}}});
-    activeProjectId=id;localStorage.setItem("dal_active_project_id",id);$("archive-project-name").value="";$("edu-title").value=name;$("edu-objectives").value="";$("edu-content").value="";
+    activeProjectId=id;localStorage.setItem("dal_active_project_id",id);window.dispatchEvent(new Event("dal:project-updated"));$("archive-project-name").value="";$("edu-title").value=name;$("edu-objectives").value="";$("edu-content").value="";
     await refreshArchive();document.querySelector('[data-tab="education"]')?.click();
   });
   $("archive-import")?.addEventListener("click",()=>$("archive-import-file").click());
   $("archive-import-file")?.addEventListener("change",async()=>{
     const file=$("archive-import-file").files[0];if(!file)return;
-    try{const project=await store().importProject(file);activeProjectId=project.id;localStorage.setItem("dal_active_project_id",project.id);await refreshArchive();alert("Proje yedeği içe aktarıldı.");}
+    try{const project=await store().importProject(file);activeProjectId=project.id;localStorage.setItem("dal_active_project_id",project.id);window.dispatchEvent(new Event("dal:project-updated"));await refreshArchive();alert("Proje yedeği içe aktarıldı.");}
     catch(e){alert("Yedek içe aktarılamadı: "+e.message);}finally{$("archive-import-file").value="";}
   });
   window.addEventListener("dal:project-updated",()=>refreshArchive().catch(console.error));
