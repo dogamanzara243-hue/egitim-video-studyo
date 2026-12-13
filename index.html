@@ -71,7 +71,6 @@ main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20
     <div class="preview-wrap" style="margin-top:16px">
       <div><div class="preview" id="preview"><div class="preview-note">Video önizlemesi<br>oluşturulduğunda burada görünür.</div></div><div class="row" style="margin-top:9px"><button class="btn secondary" id="playPreview" style="flex:1">▶ Önizle</button><button class="btn secondary" id="stopPreview">Durdur</button></div></div>
       <div><div class="field"><label>Çıktı ayarları</label><div class="audio-box"><div class="small-label">Önerilen çıktı</div><p style="font-size:13px;margin:5px 0">MP4 · H.264 · 720p/1080p</p><p class="hint">Tarayıcı destekliyorsa doğrudan MP4 kaydedilir. Android Chrome çoğunlukla WebM üretir; bu durumda MP4 dönüştürme seçeneği gösterilir.</p></div></div>
-        <div class="field" style="margin-top:12px"><label for="renderEndpoint">MP4 render sunucusu (isteğe bağlı)</label><input class="input" id="renderEndpoint" type="url" placeholder="https://xxxx.gradio.live"><span class="hint">Mevcut Gradio MP4 motorunun adresi. Bu alan boşsa video cihazında hazırlanır.</span></div>
         <button class="btn primary wide" id="renderVideo" style="margin-top:14px">🎬 Videoyu oluştur ve indir</button>
         <button class="btn secondary wide" id="convertMp4" style="margin-top:8px;display:none">WebM dosyasını MP4'e dönüştür</button>
         <div class="status" id="videoStatus" role="status"></div><a id="videoDownload" download="dal-egitim-video.webm" style="display:none;color:#8de4c4;font-size:13px;font-weight:800">⬇ Hazır videoyu indir</a>
@@ -188,7 +187,6 @@ $("convertMp4").addEventListener("click",async()=>{
  catch(e){status("videoStatus","MP4 dönüştürme başarısız: "+e.message+" · WebM dosyasını kullanabilirsin.","err")}
  finally{b.disabled=false;b.textContent="WebM dosyasını MP4'e dönüştür"}
 });
-$("renderEndpoint").addEventListener("change",()=>{const v=$("renderEndpoint").value.trim();if(v)$("videoStatus").textContent="MP4 sunucu adresi kaydedildi. Yerel dışa aktarma şu anda kullanılabilir."});
 window.addEventListener("beforeunload",()=>{state.media.forEach(m=>URL.revokeObjectURL(m.url));state.objectUrls.forEach(URL.revokeObjectURL);if(state.audioUrl)URL.revokeObjectURL(state.audioUrl)});
 })();
 </script>
