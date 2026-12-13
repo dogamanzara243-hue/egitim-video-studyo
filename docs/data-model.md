@@ -25,6 +25,17 @@ type DALProject = {
       purpose?: string;
     };
     video?: Record<string, unknown>;
+    voiceStudio?: {
+      assetId?: string;
+      name?: string;
+      voice?: string;
+      rate?: string;
+      pitch?: string;
+      volume?: string;
+      preset?: string;
+      savedAt?: string;
+      updatedAt?: string;
+    };
     videoStudio?: {
       scenes: Array<{
         img: string;
@@ -74,3 +85,9 @@ type DALAsset = {
 - Modüller yalnızca kendi veri alanını günceller; diğer modül verileri korunur.
 - Büyük medya dosyaları mümkün olduğunca `Blob` olarak `assets` içinde tutulur.
 - Dışa aktarma, proje kaydı ile bağlı medya varlıklarını tek bir `.dalproject.json` yedeğine paketler.
+
+
+## Aşama 4 medya verileri
+- `data.voiceStudio`: seçilen ses, hız, perde, ses seviyesi, anlatım karakteri ve kaydedilmiş MP3 varlığının kimliği.
+- MP3 dosyasının kendisi `assets` deposunda `kind: "audio"` olarak saklanır; proje yedeğine medya varlığı olarak eklenir.
+- `data.videoStudio.scenes`: eğitim metninden üretilen, sonradan düzenlenebilir sahne metni, görsel URL'si, süre ve altyazı alanlarını taşır.
