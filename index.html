@@ -2242,6 +2242,7 @@ demo.launch(share=True, debug=False)</code></pre>
     }));
     try {
       localStorage.setItem("pending_video_scenes_batch", JSON.stringify(batch));
+      if (typeof window.DAL_IMPORT_SCENES === "function") window.DAL_IMPORT_SCENES(false);
       activateWorkspace("video");
       setStatus(batch.length + " görsel video stüdyosuna aktarıldı.");
     } catch (err) {
