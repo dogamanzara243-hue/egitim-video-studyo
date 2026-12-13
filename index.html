@@ -286,14 +286,15 @@ async def sesleri_getir():
     diger = [s for s in tum_sesler if not s["Locale"].startswith("tr-")]
     return [{"id": s["ShortName"], "ad": f"{s['ShortName']} ({'Kadın' if s['Gender']=='Female' else 'Erkek'} - {s['Locale']})"} for s in (tr + diger)]
 
-async def ses_uret(metin, ses, hiz):
+async def ses_uret(metin, ses, hiz, pitch, volume):
     dosya = "seslendirme.mp3"
-    await edge_tts.Communicate(metin.strip(), ses, rate=hiz).save(dosya)
+    await edge_tts.Communicate(metin.strip(), ses, rate=hiz, pitch=pitch, volume=volume).save(dosya)
     return dosya
 
 with gr.Blocks() as demo:
     m, s, h = gr.Textbox(), gr.Textbox(value="tr-TR-AhmetNeural"), gr.Textbox(value="+5%")
-    gr.Button("Üret").click(fn=ses_uret, inputs=[m, s, h], outputs=gr.Audio(type="filepath"), api_name="ses_uret")
+    p, v = gr.Textbox(value="+0Hz"), gr.Textbox(value="+0%")
+    gr.Button("Üret").click(fn=ses_uret, inputs=[m, s, h, p, v], outputs=gr.Audio(type="filepath"), api_name="ses_uret")
     gr.Button("Liste").click(fn=sesleri_getir, outputs=gr.JSON(), api_name="sesleri_getir")
 
 demo.launch(share=True)</code></pre>
@@ -1079,6 +1080,7 @@ demo.launch(share=True, debug=False)</code></pre>
 </div></section>
 
 <script type="module" src="./js/project-store.js"></script>\n<script type="module" src="./js/education-studio.js"></script>\n<script type="module" src="./js/learning-outputs.js"></script>
+<script type="module" src="./js/media-workflow.js"></script>
 <script type="module">
 
 
@@ -1161,7 +1163,11 @@ demo.launch(share=True, debug=False)</code></pre>
       showStatus("⏳ Seslendirme hazırlanıyor...");
       try {
         const client = await Client.connect(baseUrl);
-        const result = await client.predict("/ses_uret", { metin: text, ses: voice, hiz: rateStr });
+        const pitchVal = Number(document.getElementById("dal-voice-pitch")?.value || 0);
+        const volumeVal = Number(document.getElementById("dal-voice-volume")?.value || 0);
+        const pitchStr = `${pitchVal >= 0 ? "+" : ""}${pitchVal}Hz`;
+        const volumeStr = `${volumeVal >= 0 ? "+" : ""}${volumeVal}%`;
+        const result = await client.predict("/ses_uret", { metin: text, ses: voice, hiz: rateStr, pitch: pitchStr, volume: volumeStr });
         const audioData = result.data[0];
         const audioUrl = audioData.url || audioData;
         resultAudio.src = audioUrl;
@@ -1190,6 +1196,8 @@ demo.launch(share=True, debug=False)</code></pre>
           text: txt,
           voice: voiceSelect.value,
           rate: rateInput.value,
+          pitch: document.getElementById("dal-voice-pitch")?.value || "0",
+          volume: document.getElementById("dal-voice-volume")?.value || "0",
           createdAt: new Date().toISOString()
         }));
         sendScriptBtn.disabled = true;
