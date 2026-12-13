@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>DAL | Mobil Eğitim Video Stüdyosu</title>
+<meta name="description" content="Görsellerini ekle, Türkçe yapay zekâ seslendirme oluştur ve eğitim videonu tek ekranda hazırla.">
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#263a54;--muted:#9aacc2;--text:#f4f7fb;--gold:#f5b942;--blue:#7298ff;--green:#42c99a;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -15%,#20385a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.top{position:sticky;top:0;z-index:20;background:#07111fee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1040px)/2));}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:900;letter-spacing:.02em}.logo b{color:var(--gold)}.tag{font-size:11px;color:#f7d58a;border:1px solid #725b2c;background:#342a17;padding:5px 9px;border-radius:999px}
+main{max-width:1040px;margin:auto;padding:22px 16px 64px}.hero{padding:18px 0 20px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:9px 0}.hero p{color:var(--muted);max-width:680px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px}.step{border:1px solid var(--line);background:#0d1929;color:var(--muted);border-radius:13px;padding:11px 8px;text-align:center;font-size:12px;font-weight:800}.step.active{border-color:#a77d2d;background:#302716;color:#ffe1a0}.step.done{border-color:#286d58;color:#8de4c4}
+.panel{background:linear-gradient(160deg,#122138,#0d1929);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 16px 40px #0002}.panel h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;min-width:0}.field label,.small-label{font-size:12px;color:#bac8d9;font-weight:700}.input,select,textarea{width:100%;min-width:0;background:#081423;border:1px solid #344b67;border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5b9421c}textarea{resize:vertical;min-height:120px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;font-size:13px}.primary{background:linear-gradient(120deg,#f6c75e,#e99a32);color:#201707}.secondary{background:#1b2d46;color:#e6eef9;border:1px solid #344b67}.blue{background:#3559b8;color:white}.green{background:#17694f;color:white}.danger{background:#532335;color:#ffc1cc}.wide{width:100%}.hint{font-size:11px;color:#8194ac}.drop{border:1.5px dashed #8d713b;border-radius:15px;background:#211d16;padding:22px;text-align:center;display:block;cursor:pointer}.drop strong{display:block;color:#ffe0a1}.drop span{color:#b8a57d;font-size:12px}.drop input{display:none}
+.media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}.media-card{background:#081423;border:1px solid var(--line);border-radius:13px;padding:8px;min-width:0}.media-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#17263a}.media-card .name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 0}.media-card input{width:100%;padding:7px;font-size:12px}.media-card button{margin-top:6px;width:100%;padding:6px;font-size:11px}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#b8c8db}.status{font-size:12px;color:#f2d18b;min-height:18px;margin-top:9px}.status.ok{color:#8de4c4}.status.err{color:#ff9eae}
+.audio-box{background:#081423;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px}.audio-box audio{width:100%;margin-top:8px}.range-line{display:flex;gap:10px;align-items:center}.range-line input{flex:1;accent-color:var(--gold)}
+.preview-wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}.preview{width:100%;aspect-ratio:9/16;background:#02060d;border:1px solid #3a506c;border-radius:17px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.preview canvas{width:100%;height:100%;object-fit:contain}.preview-note{color:#71839a;text-align:center;padding:20px}.check{display:flex;gap:9px;align-items:center;color:#bdcadd;font-size:12px}.check input{accent-color:var(--gold)}
+.footer{text-align:center;color:#61748c;font-size:11px;padding:22px 0}
+@media(max-width:650px){main{padding:15px 12px 48px}.panel{padding:14px;border-radius:16px}.grid{grid-template-columns:1fr}.preview-wrap{grid-template-columns:1fr}.preview{max-width:260px;margin:auto}.steps{gap:5px}.step{font-size:10px;padding:9px 3px}.hero{padding-top:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">✦ DAL <b>•</b> Eğitim Video Stüdyosu</div><span class="tag">TEK EKRAN · MOBİL</span></div></header>
+<main>
+  <section class="hero"><div class="eyebrow">Mobil eğitim içerik üretimi</div><h1>Görsel + Ses + Video.<br><span style="color:var(--gold)">Tek projede, tek akışta.</span></h1><p>Telefonundan görselleri yükle, anlatım metnini yapay zekâ ile seslendir veya kendi ses dosyanı ekle. Ardından sahneleri ve sesi birleştirip videonu oluştur.</p></section>
+  <nav class="steps" aria-label="Üretim adımları"><button class="step active" data-step="1">① Görseller</button><button class="step" data-step="2">② Ses oluştur</button><button class="step" data-step="3">③ Video oluştur</button></nav>
+
+  <section class="panel" id="imagesPanel">
+    <h2>① Görsellerini ekle</h2><p class="sub">Galerinden birden fazla fotoğraf veya video seç. Sıralamayı ve sahne süresini düzenle.</p>
+    <label class="drop"><strong>＋ Fotoğraf / video seç</strong><span>JPG · PNG · WEBP · MP4 · MOV</span><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></label>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="pill" id="mediaCount">Henüz medya eklenmedi</span><button class="btn secondary" id="clearMedia">Tümünü kaldır</button></div>
+    <div class="media-list" id="mediaList"></div>
+    <div class="status" id="mediaStatus" role="status"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="toAudio">Ses aşamasına geç →</button></div>
+  </section>
+
+  <section class="panel" id="audioPanel">
+    <h2>② Anlatım sesini oluştur</h2><p class="sub">Metnini Türkçe yapay zekâ sesiyle MP3'e dönüştür veya telefonundan hazır ses dosyası yükle.</p>
+    <div class="field"><label for="narrationText">Seslendirilecek metin</label><textarea id="narrationText" placeholder="Eğitim anlatım metnini buraya yaz..."></textarea></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field"><label for="voiceSelect">Seslendirmen</label><select id="voiceSelect"><option value="tr-TR-AhmetNeural">Türkçe · Ahmet (Erkek)</option><option value="tr-TR-EmelNeural">Türkçe · Emel (Kadın)</option></select></div>
+      <div class="field"><label for="voiceRate">Konuşma hızı <span id="rateLabel">+5%</span></label><input class="input" id="voiceRate" type="range" min="-25" max="35" step="5" value="5"></div>
+      <div class="field"><label for="voicePitch">Ton / perde <span id="pitchLabel">0 Hz</span></label><input class="input" id="voicePitch" type="range" min="-20" max="20" step="2" value="0"></div>
+      <div class="field"><label for="voiceVolume">Ses seviyesi <span id="voiceVolumeLabel">0%</span></label><input class="input" id="voiceVolume" type="range" min="-20" max="20" step="5" value="0"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="ttsEndpoint">Ses üretim sunucusu (Gradio / Colab bağlantısı)</label><input class="input" id="ttsEndpoint" type="url" placeholder="https://xxxx.gradio.live"><span class="hint">300+ ses listesi ve MP3 üretimi için kendi Edge-TTS Gradio sunucu bağlantını gir. Bağlantı olmadan kendi MP3 dosyanı yükleyebilir veya tarayıcı ses önizlemesini kullanabilirsin.</span></div>
+    <details class="audio-box" id="colabGuide" style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:800;color:#ffe0a1">☁️ Colab ile kendi Gradio ses bağlantını nasıl alırsın?</summary>
+      <p class="hint" style="margin:10px 0">Bu adımlar ücretsiz Google Colab oturumunda Türkçe ses sunucusu başlatır. Hücreyi çalıştırdıktan sonra oluşan <b>https://....gradio.live</b> adresini yukarıdaki “Ses üretim sunucusu” alanına yapıştır.</p>
+      <ol class="hint" style="padding-left:20px;line-height:1.8">
+        <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener" style="color:#9db8ff">Google Colab'ı aç</a> ve Google hesabınla giriş yap.</li>
+        <li>“Yeni not defteri” oluştur.</li>
+        <li>Aşağıdaki kodun tamamını tek hücreye yapıştır.</li>
+        <li>Hücrenin solundaki ▶ düğmesine bas. Kurulum ve başlatma tamamlanana kadar bekle.</li>
+        <li>Çıktıda görünen <b>gradio.live</b> adresini kopyala; buradaki ses sunucusu alanına yapıştır.</li>
+        <li>“300+ sesi yükle” düğmesine bas. Ardından metnini yazıp “MP3 oluştur” seçeneğini kullan.</li>
+      </ol>
+      <div class="row" style="justify-content:space-between;margin:10px 0"><span class="small-label">Google Colab tek hücre kodu</span><button class="btn secondary" id="copyColabCode">Kodu kopyala</button></div>
+      <textarea id="colabCode" readonly spellcheck="false" style="min-height:310px;font:11px/1.5 ui-monospace,monospace">!pip -q install -U gradio edge-tts
+
+import asyncio, tempfile, os
+import gradio as gr
+import edge_tts
+
+async def get_turkish_voices():
+    voices = await edge_tts.list_voices()
+    return [
+        {"name": v["ShortName"], "locale": v["Locale"], "gender": v["Gender"]}
+        for v in voices if v.get("Locale", "").startswith("tr-")
+    ]
+
+def sesleri_getir():
+    return asyncio.run(get_turkish_voices())
+
+async def create_audio(text, voice, rate, pitch, volume):
+    fd, output = tempfile.mkstemp(suffix=".mp3")
+    os.close(fd)
+    communicate = edge_tts.Communicate(
+        text=text, voice=voice, rate=rate, pitch=pitch,
+        volume=volume, output_format="audio-24khz-48kbitrate-mono-mp3"
+    )
+    await communicate.save(output)
+    return output
+
+def ses_uret(metin, ses, hiz, pitch, volume):
+    if not metin.strip():
+        raise gr.Error("Lütfen seslendirilecek metni yazın.")
+    return asyncio.run(create_audio(metin, ses, hiz, pitch, volume))
+
+with gr.Blocks(title="DAL Türkçe Ses Üretim Sunucusu") as demo:
+    gr.Markdown("# DAL · Türkçe Yapay Zekâ Seslendirme")
+    gr.Markdown("Bu arayüz, DAL Mobil Video Stüdyosu için ses üretir.")
+    voice = gr.Dropdown(
+        choices=[v["name"] for v in sesleri_getir()],
+        value="tr-TR-AhmetNeural", label="Türkçe ses"
+    )
+    text = gr.Textbox(lines=8, label="Seslendirilecek metin")
+    rate = gr.Textbox(value="+5%", label="Konuşma hızı")
+    pitch = gr.Textbox(value="+0Hz", label="Ses tonu")
+    volume = gr.Textbox(value="+0%", label="Ses seviyesi")
+    result = gr.Audio(label="Oluşturulan MP3", type="filepath")
+    make = gr.Button("MP3 oluştur", variant="primary")
+    make.click(
+        fn=ses_uret,
+        inputs=[text, voice, rate, pitch, volume],
+        outputs=result,
+        api_name="ses_uret"
+    )
+    voices_button = gr.Button("Ses listesini döndür")
+    voices_json = gr.JSON(label="Türkçe ses listesi")
+    voices_button.click(fn=sesleri_getir, inputs=[], outputs=voices_json,
+                        api_name="sesleri_getir")
+
+demo.queue().launch(share=True, show_error=True)</textarea>
+      <p class="hint">Not: Colab sekmesini kapatma ve çalışma oturumunun açık kalmasını sağla. Ücretsiz Colab oturumları zaman aşımına uğrayabilir; oturum kapanınca gradio.live bağlantısı da çalışmaz. Bağlantıyı herkese açık paylaşma; ses hizmeti için yalnızca güvendiğin metinleri gönder.</p>
+    </details>
+    <div class="row" style="margin-top:10px"><button class="btn secondary" id="loadVoices">↻ 300+ sesi yükle</button><button class="btn blue" id="previewSpeech">▶ Tarayıcıda dinle</button><button class="btn primary" id="generateSpeech">✦ MP3 oluştur</button></div>
+    <div class="status" id="audioStatus" role="status"></div>
+    <div class="audio-box"><div class="small-label">Veya kendi ses dosyanı yükle</div><input id="audioFile" type="file" accept="audio/*" class="input" style="margin-top:8px"><div class="hint" id="audioFileInfo">MP3, WAV, M4A veya AAC</div><audio id="audioPlayer" controls class="wide" style="display:none"></audio><div class="row" style="justify-content:space-between;margin-top:8px"><a id="audioDownload" class="hint" download="anlatim.mp3" style="display:none;color:#8de4c4">MP3 dosyasını indir</a><button class="btn danger" id="removeAudio" style="display:none">Sesi kaldır</button></div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="toVideo">Videoyu hazırla →</button></div>
+  </section>
+
+  <section class="panel" id="videoPanel">
+    <h2>③ Videonu oluştur</h2><p class="sub">Görseller, anlatım sesi, altyazı ve arka plan müziğini birleştir. Önizle ve cihazına kaydet.</p>
+    <div class="grid">
+      <div class="field"><label for="videoFormat">Video oranı</label><select id="videoFormat"><option value="9:16">9:16 · Dikey (Shorts / Reels)</option><option value="16:9">16:9 · Yatay (YouTube)</option><option value="1:1">1:1 · Kare</option></select></div>
+      <div class="field"><label for="videoTitle">Video başlığı</label><input class="input" id="videoTitle" maxlength="100" placeholder="Eğitim başlığı"></div>
+      <div class="field"><label for="transition">Sahne geçişi</label><select id="transition"><option value="fade">Yumuşak geçiş</option><option value="slide">Kaydırma</option><option value="cut">Kesme</option></select></div>
+      <div class="field"><label for="sceneDefault">Varsayılan sahne süresi</label><select id="sceneDefault"><option value="4">4 saniye</option><option value="5">5 saniye</option><option value="6">6 saniye</option><option value="8">8 saniye</option><option value="10">10 saniye</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="subtitleText">Ekranda gösterilecek altyazı / açıklama (isteğe bağlı)</label><textarea id="subtitleText" rows="3" placeholder="Her satır bir altyazı olarak kullanılır. Boş bırakırsan yalnızca sahne açıklamaları görünür."></textarea></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field"><label for="musicFile">Arka plan müziği (isteğe bağlı)</label><input class="input" id="musicFile" type="file" accept="audio/*"></div>
+      <div class="field"><label for="musicVolume">Müzik seviyesi <span id="musicLabel">15%</span></label><input class="input" id="musicVolume" type="range" min="0" max="100" value="15"></div>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:space-between"><span class="pill" id="durationInfo">0 sahne · 0 sn</span><label class="check"><input id="includeNarration" type="checkbox" checked> Anlatım sesini videoya ekle</label></div>
+    <div class="preview-wrap" style="margin-top:16px">
+      <div><div class="preview" id="preview"><div class="preview-note">Video önizlemesi<br>oluşturulduğunda burada görünür.</div></div><div class="row" style="margin-top:9px"><button class="btn secondary" id="playPreview" style="flex:1">▶ Önizle</button><button class="btn secondary" id="stopPreview">Durdur</button></div></div>
+      <div><div class="field"><label>Çıktı ayarları</label><div class="audio-box"><div class="small-label">Önerilen çıktı</div><p style="font-size:13px;margin:5px 0">MP4 · H.264 · 720p/1080p</p><p class="hint">Tarayıcı destekliyorsa doğrudan MP4 kaydedilir. Android Chrome çoğunlukla WebM üretir; bu durumda MP4 dönüştürme seçeneği gösterilir.</p></div></div>
+        <button class="btn primary wide" id="renderVideo" style="margin-top:14px">🎬 Videoyu oluştur ve indir</button>
+        <button class="btn secondary wide" id="convertMp4" style="margin-top:8px;display:none">WebM dosyasını MP4'e dönüştür</button>
+        <div class="status" id="videoStatus" role="status"></div><a id="videoDownload" download="dal-egitim-video.webm" style="display:none;color:#8de4c4;font-size:13px;font-weight:800">⬇ Hazır videoyu indir</a>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">DAL • Mobil Eğitim Video Stüdyosu · Proje medyası bu cihazda işlenir.</footer>
+</main>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const state={media:[],audioBlob:null,audioUrl:null,audioName:"",videoBlob:null,videoUrl:null,previewTimer:null,objectUrls:[],lastMime:""};
+const steps=[...document.querySelectorAll(".step")];
+function setStep(n){steps.forEach((b,i)=>{b.classList.toggle("active",i===n-1);b.classList.toggle("done",i<n-1)});document.querySelector(n===1?"#imagesPanel":n===2?"#audioPanel":"#videoPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+steps.forEach(b=>b.addEventListener("click",()=>setStep(Number(b.dataset.step))));
+function status(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status "+type;}
+function formatTime(s){return Math.round(s)+" sn";}
+function refreshMedia(){
+ const list=$("mediaList");list.replaceChildren();
+ state.media.forEach((m,i)=>{
+  const card=document.createElement("div");card.className="media-card";
+  if(m.type.startsWith("image/")){const im=document.createElement("img");im.src=m.url;im.alt=m.file.name;card.append(im)}
+  else{const v=document.createElement("video");v.src=m.url;v.muted=true;v.playsInline=true;v.style.cssText="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px";card.append(v)}
+  const name=document.createElement("div");name.className="name";name.textContent=(i+1)+". "+m.file.name;card.append(name);
+  const lab=document.createElement("label");lab.className="hint";lab.textContent="Süre (sn)";
+  const inp=document.createElement("input");inp.type="number";inp.min="1";inp.max="120";inp.value=m.duration;inp.addEventListener("change",()=>{m.duration=Math.max(1,Math.min(120,Number(inp.value)||4));refreshDuration()});card.append(lab,inp);
+  const cap=document.createElement("input");cap.placeholder="Sahne açıklaması";cap.value=m.caption;cap.addEventListener("input",()=>m.caption=cap.value);card.append(cap);
+  const del=document.createElement("button");del.className="btn danger";del.textContent="Kaldır";del.addEventListener("click",()=>{URL.revokeObjectURL(m.url);state.media.splice(i,1);refreshMedia()});card.append(del);list.append(card);
+ });
+ $("mediaCount").textContent=state.media.length?state.media.length+" medya dosyası":"Henüz medya eklenmedi";refreshDuration();
+}
+function refreshDuration(){$("durationInfo").textContent=state.media.length+" sahne · "+formatTime(state.media.reduce((a,m)=>a+m.duration,0));}
+$("mediaFiles").addEventListener("change",e=>{
+ const files=[...e.target.files];for(const file of files){if(!file.type.startsWith("image/")&&!file.type.startsWith("video/"))continue;const url=URL.createObjectURL(file);state.media.push({file,url,type:file.type,duration:Number($("sceneDefault").value),caption:""});}
+ refreshMedia();status("mediaStatus",state.media.length+" dosya projeye eklendi.","ok");e.target.value="";
+});
+$("clearMedia").addEventListener("click",()=>{state.media.forEach(m=>URL.revokeObjectURL(m.url));state.media=[];refreshMedia();status("mediaStatus","Medya listesi temizlendi.");});
+$("sceneDefault").addEventListener("change",()=>{state.media.forEach(m=>m.duration=Number($("sceneDefault").value));refreshMedia()});
+$("toAudio").addEventListener("click",()=>setStep(2));$("toVideo").addEventListener("click",()=>setStep(3));
+$("voiceRate").addEventListener("input",e=>$("rateLabel").textContent=(Number(e.target.value)>0?"+":"")+e.target.value+"%");
+$("voicePitch").addEventListener("input",e=>$("pitchLabel").textContent=e.target.value+" Hz");
+$("voiceVolume").addEventListener("input",e=>$("voiceVolumeLabel").textContent=e.target.value+"%");
+$("musicVolume").addEventListener("input",e=>$("musicLabel").textContent=e.target.value+"%");
+function setAudio(blob,name){
+ if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioBlob=blob;state.audioName=name||"anlatim.mp3";state.audioUrl=URL.createObjectURL(blob);state.objectUrls.push(state.audioUrl);
+ $("audioPlayer").src=state.audioUrl;$("audioPlayer").style.display="block";$("audioDownload").href=state.audioUrl;$("audioDownload").style.display="inline";$("audioDownload").download=state.audioName;$("removeAudio").style.display="inline-block";$("audioFileInfo").textContent=state.audioName+" · "+(blob.size/1024/1024).toFixed(2)+" MB";
+}
+$("audioFile").addEventListener("change",e=>{const f=e.target.files[0];if(f){setAudio(f,f.name);status("audioStatus","Kendi ses dosyan eklendi.","ok")}});
+$("removeAudio").addEventListener("click",()=>{if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioBlob=null;state.audioUrl=null;$("audioPlayer").removeAttribute("src");$("audioPlayer").style.display="none";$("audioDownload").style.display="none";$("removeAudio").style.display="none";$("audioFile").value="";$("audioFileInfo").textContent="MP3, WAV, M4A veya AAC";status("audioStatus","Ses dosyası kaldırıldı.")});
+$("previewSpeech").addEventListener("click",()=>{
+ const text=$("narrationText").value.trim();if(!text){status("audioStatus","Önce seslendirilecek metni yaz.","err");return}
+ if(!("speechSynthesis"in window)){status("audioStatus","Bu tarayıcı sesli önizlemeyi desteklemiyor.","err");return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="tr-TR";u.rate=Math.max(.65,Math.min(1.5,1+Number($("voiceRate").value)/100));const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith("tr"));if(v)u.voice=v;speechSynthesis.speak(u);status("audioStatus","Tarayıcı ses önizlemesi oynatılıyor. Bu özellik MP3 dosyası üretmez.","ok");
+});
+async function gradioClient(){const url=$("ttsEndpoint").value.trim().replace(/\/+$/,"");if(!url)throw Error("Önce Gradio / Colab ses sunucusu bağlantısını gir.");const mod=await import("https://cdn.jsdelivr.net/npm/@gradio/client@1.15.0/dist/index.js");return mod.Client.connect(url);}
+$("copyColabCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("colabCode").value);status("audioStatus","Colab kodu panoya kopyalandı.","ok")}catch(e){$("colabCode").focus();$("colabCode").select();status("audioStatus","Kodu seçip kopyalayabilirsin.","")}});
+$("loadVoices").addEventListener("click",async()=>{
+ try{status("audioStatus","Ses listesi yükleniyor…");const client=await gradioClient();const res=await client.predict("/sesleri_getir",{});const raw=res.data?.[0]??res.data;const voices=Array.isArray(raw)?raw:(raw?.voices||raw?.data||[]);if(!voices.length)throw Error("Sunucudan ses listesi alınamadı. Varsayılan Türkçe sesler kullanılabilir.");const current=$("voiceSelect").value;$("voiceSelect").replaceChildren();voices.forEach(v=>{const name=typeof v==="string"?v:(v.Name||v.name||v.ShortName||v.short_name);if(!name)return;const locale=typeof v==="object"?(v.Locale||v.locale||""):"";const gender=typeof v==="object"?(v.Gender||v.gender||""):"";const o=document.createElement("option");o.value=name;o.textContent=name+(locale?" · "+locale:"")+(gender?" · "+gender:"");$("voiceSelect").append(o)});if([...$("voiceSelect").options].some(o=>o.value===current))$("voiceSelect").value=current;status("audioStatus",voices.length+" ses listelendi.","ok")}
+ catch(e){status("audioStatus","Ses listesi yüklenemedi: "+e.message,"err")}
+});
+$("generateSpeech").addEventListener("click",async()=>{
+ const text=$("narrationText").value.trim();if(!text){status("audioStatus","Önce seslendirilecek metni yaz.","err");return}
+ const b=$("generateSpeech");b.disabled=true;b.textContent="Ses oluşturuluyor…";
+ try{status("audioStatus","MP3 seslendirme hazırlanıyor…");const client=await gradioClient();const result=await client.predict("/ses_uret",{metin:text,ses:$("voiceSelect").value,hiz:(Number($("voiceRate").value)>=0?"+":"")+Number($("voiceRate").value)+"%",pitch:(Number($("voicePitch").value)>=0?"+":"")+Number($("voicePitch").value)+"Hz",volume:(Number($("voiceVolume").value)>=0?"+":"")+Number($("voiceVolume").value)+"%"});
+ const item=result.data?.[0];let url=typeof item==="string"?item:(item?.url||item?.path||item?.name);if(!url)throw Error("Sunucu ses dosyası bağlantısı döndürmedi.");if(url.startsWith("/"))url=$("ttsEndpoint").value.trim().replace(/\/+$/,"")+url;const response=await fetch(url);if(!response.ok)throw Error("MP3 dosyası indirilemedi.");const blob=await response.blob();setAudio(blob,"dal-anlatim.mp3");status("audioStatus","MP3 seslendirme hazır. Videoya aktarılabilir.","ok")}
+ catch(e){status("audioStatus","Ses üretimi başarısız: "+e.message,"err")}
+ finally{b.disabled=false;b.textContent="✦ MP3 oluştur"}
+});
+function canvasSize(){const f=$("videoFormat").value;return f==="16:9"?[1280,720]:f==="1:1"?[1080,1080]:[720,1280]}
+function loadMedia(m){return new Promise((resolve,reject)=>{if(m.type.startsWith("image/")){const img=new Image();img.onload=()=>resolve({kind:"image",el:img});img.onerror=reject;img.src=m.url}else{const v=document.createElement("video");v.src=m.url;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>resolve({kind:"video",el:v});v.onerror=reject}})}
+function drawCover(ctx,el,w,h){const iw=el.videoWidth||el.naturalWidth,ih=el.videoHeight||el.naturalHeight;if(!iw||!ih)return;const s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;ctx.drawImage(el,(w-dw)/2,(h-dh)/2,dw,dh)}
+function drawText(ctx,text,w,h){if(!text)return;const size=Math.max(22,Math.round(w*.04)),max=w*.84;ctx.font="600 "+size+"px system-ui";const words=text.split(/\s+/),lines=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(ctx.measureText(next).width>max&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);const shown=lines.slice(0,4),lh=size*1.35,bh=shown.length*lh+size;const y=h*.79;ctx.fillStyle="rgba(0,0,0,.66)";ctx.beginPath();ctx.roundRect(w*.06,y-bh/2,w*.88,bh,size*.3);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";shown.forEach((t,i)=>ctx.fillText(t,w/2,y-(shown.length-1)*lh/2+i*lh,max))}
+function paintScene(ctx,el,w,h,m,title,caption){ctx.fillStyle="#020617";ctx.fillRect(0,0,w,h);drawCover(ctx,el,w,h);if(title){ctx.font="bold "+Math.round(w*.045)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="top";ctx.lineWidth=5;ctx.strokeStyle="#000b";ctx.fillStyle="#fff";ctx.strokeText(title,w/2,h*.05,w*.88);ctx.fillText(title,w/2,h*.05,w*.88)}drawText(ctx,caption||m.caption,w,h)}
+async function makeVideo(){
+ if(!state.media.length){status("videoStatus","Önce en az bir görsel veya video ekle.","err");return}
+ const button=$("renderVideo");button.disabled=true;button.textContent="Video hazırlanıyor…";
+ try{
+  status("videoStatus","Medya dosyaları hazırlanıyor…");const loaded=[];for(const m of state.media)loaded.push(await loadMedia(m));
+  const [w,h]=canvasSize(),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");
+  const stream=canvas.captureStream(30);let audioCtx=null,sourceNodes=[];
+  if($("includeNarration").checked&&state.audioBlob){audioCtx=new(window.AudioContext||window.webkitAudioContext)();const dest=audioCtx.createMediaStreamDestination();const narrBuf=await audioCtx.decodeAudioData(await state.audioBlob.arrayBuffer());const narr=audioCtx.createBufferSource();narr.buffer=narrBuf;narr.connect(dest);narr.start();sourceNodes.push(narr);}
+  const music=$("musicFile").files[0];if(music){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();const dest=audioCtx.createMediaStreamDestination();const buf=await audioCtx.decodeAudioData(await music.arrayBuffer());const node=audioCtx.createBufferSource();node.buffer=buf;node.loop=true;const gain=audioCtx.createGain();gain.gain.value=Number($("musicVolume").value)/100;node.connect(gain);gain.connect(dest);node.start();sourceNodes.push(node);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+  if(audioCtx&&sourceNodes.length){if($("includeNarration").checked&&state.audioBlob){const dest=audioCtx.createMediaStreamDestination();const narr=sourceNodes[0];narr.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}await audioCtx.resume()}
+  const types=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];const mime=types.find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw Error("Bu tarayıcıda video kaydı desteklenmiyor.");
+  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000}),chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+  const done=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:mime}));recorder.onerror=e=>reject(e.error||Error("Kayıt hatası"))});
+  recorder.start(250);const title=$("videoTitle").value.trim(),transition=$("transition").value;
+  const subtitles=$("subtitleText").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);let elapsed=0;
+  for(let i=0;i<loaded.length;i++){
+   const m=state.media[i],item=loaded[i],duration=m.duration,started=performance.now();if(item.kind==="video"){item.el.currentTime=0;await item.el.play().catch(()=>{})}
+   while(performance.now()-started<duration*1000){
+    const progress=Math.min(1,(performance.now()-started)/(duration*1000));ctx.fillStyle="#020617";ctx.fillRect(0,0,w,h);
+    if(item.kind==="video"&&item.el.readyState>=2)drawCover(ctx,item.el,w,h);else drawCover(ctx,item.el,w,h);
+    if(title){ctx.font="bold "+Math.round(w*.045)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="top";ctx.lineWidth=5;ctx.strokeStyle="#000b";ctx.fillStyle="#fff";ctx.strokeText(title,w/2,h*.05,w*.88);ctx.fillText(title,w/2,h*.05,w*.88)}
+    const cap=m.caption||subtitles[Math.min(subtitles.length-1,i)]||"";drawText(ctx,cap,w,h);
+    await new Promise(r=>setTimeout(r,33));
+   }
+   if(item.kind==="video")item.el.pause();elapsed+=duration;status("videoStatus","Sahneler birleştiriliyor: "+(i+1)+"/"+loaded.length,"");
+  }
+  recorder.stop();state.videoBlob=await done;state.lastMime=mime;state.videoUrl=URL.createObjectURL(state.videoBlob);state.objectUrls.push(state.videoUrl);
+  const a=$("videoDownload");a.href=state.videoUrl;a.download=mime.includes("mp4")?"dal-egitim-video.mp4":"dal-egitim-video.webm";a.style.display="inline-block";a.textContent="⬇ "+(mime.includes("mp4")?"MP4":"WebM")+" videoyu indir";
+  $("preview").replaceChildren();const v=document.createElement("video");v.src=state.videoUrl;v.controls=true;v.playsInline=true;v.style.cssText="width:100%;height:100%;object-fit:contain";$("preview").append(v);
+  $("convertMp4").style.display=mime.includes("mp4")?"none":"block";status("videoStatus","Video hazır. "+(mime.includes("mp4")?"MP4":"WebM")+" dosyanı indirebilirsin.","ok");
+  stream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();
+ }catch(e){status("videoStatus","Video oluşturulamadı: "+e.message,"err")}
+ finally{button.disabled=false;button.textContent="🎬 Videoyu oluştur ve indir"}
+}
+$("renderVideo").addEventListener("click",makeVideo);
+$("playPreview").addEventListener("click",()=>{if(state.videoUrl){const v=$("preview").querySelector("video");if(v)v.play()}else if(state.media.length){const m=state.media[0];$("preview").replaceChildren();const el=document.createElement(m.type.startsWith("video/")?"video":"img");el.src=m.url;if(el.tagName==="VIDEO"){el.controls=true;el.muted=true;el.playsInline=true}el.style.cssText="width:100%;height:100%;object-fit:contain";$("preview").append(el)}else status("videoStatus","Önce medya ekle.","err")});
+$("stopPreview").addEventListener("click",()=>{const v=$("preview").querySelector("video");if(v)v.pause()});
+$("convertMp4").addEventListener("click",async()=>{
+ if(!state.videoBlob)return;const b=$("convertMp4");b.disabled=true;b.textContent="MP4 dönüştürülüyor…";
+ try{status("videoStatus","MP4 dönüştürme motoru yükleniyor. Bu işlem telefonda yüksek bellek kullanabilir.");const {FFmpeg}=await import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js");const {toBlobURL}=await import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js");const ff=new FFmpeg();const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";await ff.load({coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")});await ff.writeFile("input.webm",new Uint8Array(await state.videoBlob.arrayBuffer()));await ff.exec(["-i","input.webm","-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart","output.mp4"]);const out=await ff.readFile("output.mp4");const blob=new Blob([out.buffer],{type:"video/mp4"});const url=URL.createObjectURL(blob);state.objectUrls.push(url);const a=$("videoDownload");a.href=url;a.download="dal-egitim-video.mp4";a.textContent="⬇ MP4 videoyu indir";status("videoStatus","MP4 dönüştürme tamamlandı.","ok");ff.terminate()}
+ catch(e){status("videoStatus","MP4 dönüştürme başarısız: "+e.message+" · WebM dosyasını kullanabilirsin.","err")}
+ finally{b.disabled=false;b.textContent="WebM dosyasını MP4'e dönüştür"}
+});
+window.addEventListener("beforeunload",()=>{state.media.forEach(m=>URL.revokeObjectURL(m.url));state.objectUrls.forEach(URL.revokeObjectURL);if(state.audioUrl)URL.revokeObjectURL(state.audioUrl)});
+})();
+</script>
+</body></html>
