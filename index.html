@@ -125,14 +125,34 @@
 
   
   <section id="educationWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Eğitim içerik üreticisi">
-    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 01</p><h1 class="text-2xl font-black mt-1">📚 Eğitim İçerik Üreticisi</h1><p class="text-sm text-slate-400 mt-2">Ders planını, kazanımları ve eğitmen anlatım metnini tek bir eğitim projesinde hazırla.</p></header>
+    <header><p class="text-xs uppercase tracking-widest text-amber-300">Modül 01 • Aşama 2</p><h1 class="text-2xl font-black mt-1">📚 Eğitim İçerik Üreticisi</h1><p class="text-sm text-slate-400 mt-2">Ders bilgilerini gir; düzenlenebilir amaç, kazanım, ders akışı ve eğitmen anlatım taslağı oluştur.</p></header>
     <div class="module-card space-y-3">
-      <label class="block text-sm font-semibold" for="edu-title">Eğitim başlığı</label><input id="edu-title" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Örn. Ağır Seviye Arama Kurtarma"/>
-      <label class="block text-sm font-semibold" for="edu-objectives">Eğitimin amacı ve kazanımları</label><textarea id="edu-objectives" rows="4" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Eğitim sonunda katılımcıların kazanacağı bilgi ve beceriler..."></textarea>
-      <label class="block text-sm font-semibold" for="edu-content">Ders içeriği / eğitmen anlatım metni</label><textarea id="edu-content" rows="12" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Ders başlıklarını ve konu anlatımını buraya yaz..."></textarea>
-      <div class="flex flex-wrap gap-2"><button id="edu-save" class="rounded-xl bg-amber-500 text-slate-950 font-bold px-4 py-3 text-sm">Projeye kaydet</button><span id="edu-status" class="text-xs text-slate-400 self-center" role="status">İçerik proje arşivine kaydedilmeye hazır.</span></div>
+      <div><label class="block text-sm font-semibold mb-1" for="edu-title">Eğitim başlığı</label><input id="edu-title" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Örn. Ağır Seviye Arama Kurtarma"/></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-sm font-semibold mb-1" for="edu-audience">Hedef kitle</label><input id="edu-audience" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Örn. Arama timi personeli"/></div>
+        <div><label class="block text-sm font-semibold mb-1" for="edu-level">Eğitim düzeyi</label><select id="edu-level" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm"><option>Temel</option><option>Orta</option><option>İleri</option><option>Tekâmül</option></select></div>
+        <div><label class="block text-sm font-semibold mb-1" for="edu-duration">Toplam süre (dakika)</label><input id="edu-duration" type="number" min="1" max="1440" value="60" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm"/></div>
+        <div><label class="block text-sm font-semibold mb-1" for="edu-mode">Eğitim yöntemi</label><select id="edu-mode" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm"><option>Yüz yüze</option><option>Uzaktan</option><option>Teorik + uygulamalı</option><option>Masa başı / senaryo</option></select></div>
+      </div>
+      <div><label class="block text-sm font-semibold mb-1" for="edu-prerequisites">Ön koşullar / gerekli ön bilgi</label><input id="edu-prerequisites" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Varsa ön koşulları yazın"/></div>
+      <div><label class="block text-sm font-semibold mb-1" for="edu-topics">Ders konu başlıkları</label><textarea id="edu-topics" rows="4" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Her satıra bir konu başlığı yazın. Boş bırakırsanız genel ders akışı taslağı oluşturulur."></textarea></div>
+      <div><label class="block text-sm font-semibold mb-1" for="edu-purpose">Eğitimin amacı (isteğe bağlı)</label><textarea id="edu-purpose" rows="3" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Eğitim sonunda katılımcıların neyi bilmesi veya yapabilmesi bekleniyor?"></textarea></div>
+      <div class="flex flex-wrap gap-2">
+        <button id="edu-generate" type="button" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-3 text-sm">✦ Ders planı oluştur</button>
+        <button id="edu-save" type="button" class="rounded-xl bg-amber-500 text-slate-950 font-bold px-4 py-3 text-sm">Projeye kaydet</button>
+      </div>
+      <p class="text-xs text-slate-400">Oluşturma işlemi tarayıcıda çalışan şablon tabanlı bir taslaktır; harici yapay zekâ servisi kullanmaz. Çıktıyı mutlaka kontrol edip düzenleyin.</p>
     </div>
-    <div class="module-card"><h2 class="font-bold">Sonraki entegrasyon</h2><p class="text-sm text-slate-400 mt-1">Bu içerik ilerleyen aşamada doğrudan seslendirme metnine, video sahne senaryosuna, PDF ders notuna, sunuma ve sınav sorularına aktarılacak.</p></div>
+    <div class="module-card space-y-3">
+      <label class="block text-sm font-semibold" for="edu-objectives">Eğitim amacı ve öğrenme kazanımları</label><textarea id="edu-objectives" rows="8" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Eğitim amacı ve ölçülebilir kazanımlar burada oluşur..."></textarea>
+      <label class="block text-sm font-semibold" for="edu-content">Ders akışı ve eğitmen anlatım metni</label><textarea id="edu-content" rows="18" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Ders planı ve ayrıntılı anlatım metni burada oluşur..."></textarea>
+      <div class="flex flex-wrap gap-2">
+        <button id="edu-send-voice" type="button" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-3 text-sm font-bold">🎙️ Ses modülüne aktar</button>
+        <button id="edu-send-subtitles" type="button" class="rounded-xl bg-slate-800 border border-slate-700 px-4 py-3 text-sm font-bold">💬 Altyazıya aktar</button>
+        <span id="edu-status" class="text-xs text-slate-400 self-center" role="status">Eğitim taslağı oluşturulmaya hazır.</span>
+      </div>
+      <p class="text-[11px] text-amber-200/80">Güvenlik-kritik, askerî, sağlık ve arama-kurtarma eğitimlerinde teknik işlem sıraları, limitler ve ekipman kullanımı yalnızca güncel resmî talimatlar ve yetkili eğitmenler tarafından doğrulanmalıdır.</p>
+    </div>
   </section>
 
   <section id="subtitlesWorkspace" class="workspace-panel hidden module-shell space-y-5" aria-label="Altyazı merkezi">
@@ -1050,7 +1070,7 @@ demo.launch(share=True, debug=False)</code></pre>
   
 </div></section>
 
-<script type="module" src="./js/project-store.js"></script>
+<script type="module" src="./js/project-store.js"></script>\n<script type="module" src="./js/education-studio.js"></script>
 <script type="module">
 
 
